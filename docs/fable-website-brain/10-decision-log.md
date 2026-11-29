@@ -788,3 +788,51 @@ LiftMaster Wi-Fi belt-drive from $450 — kept as two products, confirm or merge
 **Prerender port:** `scripts/prerender.mjs` now listens on any free port (set
 `PRERENDER_PORT` to pin one). Two sessions prerendering at once used to collide on the
 fixed 4178 with EADDRINUSE; a stopped run could also leave an orphan holding the port.
+
+
+## 2026-11-29 — Business Profile lead recovery: review proof, local signals, kit
+
+Owner reported both profiles (Queens, Suffern) quiet "for a while". Branch
+`claude/awesome-thompson-ul7p8l`; verified typecheck → build → prerender 155/155.
+
+**Review counts have one source now.** `src/data/googleReviewsCounts.json` (read
+only through `googleReviewsCounts.ts`) holds per-profile counts with an as-of date:
+Queens 502, Suffern 157, hand-read 2026-11-22. `BUSINESS_INFO.aggregateRating`
+takes whichever is newer, the live sync or that file, so the sync wins again once
+it is repaired. The sync (`googleReviews.generated.json`) has not updated since
+2026-07-03; the cause is in the Post Automation app, not this repo.
+`npm run check:reviews` warns in every build while the data is over 30 days old
+(never fails). `npm run fetch:reviews` now requires `GOOGLE_BUSINESS_LOCATION_ID`
+so it cannot pull Suffern into Queens data. Homepage cards use `FRESHEST_REVIEWS`
+(sync + dated export, newest first) and print month and year.
+
+**Composed reviews removed.** `api/google-reviews.ts` served six invented reviews
+and now returns 410; the six-review fallback in `staticReviews.ts` was composed
+too and is gone. **Still present, not yet removed:** `scripts/update-location-pages.js`
+and `.cjs` contain composed reviewer quotes (unused generators — delete them).
+
+**Queens entity.** The homepage, `/queens-ny/` and `/flushing-ny/` emit the same
+LocalBusiness node (`@id …/queens-ny/#localbusiness`, `url` = homepage because
+the Queens profile links there, `hasMap`, Maps `sameAs`). No geo, hours or rating
+markup: hours are unverified and the Flushing coordinates in `business-info.ts`
+look wrong (about 2 km east of the address) — verify before emitting.
+
+**Location hero on phones.** Rating row above the call button, diagnostic line
+below it, intro clamped to three lines under `md`. Call button measured at y≈562
+on 390×844 for Queens and Suffern (was 793 / 763). Technician heading no longer
+names a hub city except on the technician's own branch page.
+
+**Suffern phone is (845) 262-2034** (owner re-confirmed 2026-11-29). The Suffern
+page shows it in all visible text. **Open:** `ChatWidget.tsx` (lines ~150, ~238)
+hardcodes the 914 number and `AnnouncementBar.tsx` (~31) hardcodes the Queens
+Maps link on every page.
+
+**Dashboard work** is in `../gbp-power-kit-2026-11.md` (supersedes the Q&A section
+of `gbp-playbook.md`: Google retired profile Q&A). It proposes distinct UTM
+campaigns per profile (`gbp-queens-*`, `gbp-suffern-*`), which `classifyChannel`
+already treats as Business Profile traffic.
+
+**Measurement gap.** The Supermetrics connection cannot run queries (trial expired
+2026-07-26), and Business Profile and Search Console are not connected there.
+Google Ads structure was readable: only Local Services is enabled; three Smart
+campaigns are paused; no Search campaign exists; nothing targets Rockland.
