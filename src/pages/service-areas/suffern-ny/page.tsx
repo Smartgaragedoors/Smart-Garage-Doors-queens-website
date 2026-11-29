@@ -1,5 +1,6 @@
 import { LOCATIONS } from '../../../config/branchContacts';
 import LocationPageTemplate from '../../../components/feature/LocationPageTemplate';
+import { PROFILE_REVIEW_COUNTS } from '../../../data/googleReviewsCounts';
 
 export default function LocationPage() {
 
@@ -15,7 +16,7 @@ export default function LocationPage() {
       geo={{ latitude: '41.1148', longitude: '-74.1496' }}
       phone={LOCATIONS.suffern.phone}
       phoneTel={LOCATIONS.suffern.phoneTel}
-      reviewCount={145}
+      reviewCount={PROFILE_REVIEW_COUNTS.suffern.reviewCount}
       reviewLabel="Suffern Google reviews"
       reviewProfileUrl={LOCATIONS.suffern.mapsUrl}
       localIntroduction="Garage door stuck, spring broken, or opener reversing? Call our Suffern line for service in Suffern, Airmont, Montebello and nearby Rockland communities. We confirm availability and the full repair price before work starts."

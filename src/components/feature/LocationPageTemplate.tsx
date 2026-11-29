@@ -293,10 +293,10 @@ export default function LocationPageTemplate(props: LocationPageTemplateProps) {
           style={{ background: 'radial-gradient(circle at 75% 25%, rgba(217,100,31,0.16), transparent 64%)' }}
           aria-hidden="true"
         />
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 md:py-14 lg:py-28">
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 md:py-14 lg:py-28">
           <div className="max-w-3xl mx-auto text-center">
             {/* Eyebrow — green live dot + local label */}
-            <p className="flex items-center justify-center gap-2.5 text-xs md:text-sm font-semibold uppercase tracking-[0.16em] text-[#E8915A] mb-5">
+            <p className="flex items-center justify-center gap-2.5 text-xs md:text-sm font-semibold uppercase tracking-[0.16em] text-[#E8915A] mb-3 md:mb-5">
               <span
                 className="inline-block w-[7px] h-[7px] rounded-full bg-[#3FAE72]"
                 style={{ boxShadow: '0 0 0 4px rgba(63,174,114,0.25)' }}
@@ -305,18 +305,26 @@ export default function LocationPageTemplate(props: LocationPageTemplateProps) {
               {city}, {state} · Licensed &amp; Insured · Live Dispatcher
             </p>
             {/* H1 — keyword + location preserved for local SEO, premium serif */}
-            <h1 className="font-newsreader font-medium text-4xl md:text-5xl lg:text-6xl mb-5 leading-[1.05] tracking-[-0.02em]">
+            <h1 className="font-newsreader font-medium text-4xl md:text-5xl lg:text-6xl mb-3 md:mb-5 leading-[1.05] tracking-[-0.02em]">
               Garage Door Repair in {city}, {state}
             </h1>
-            <p className="text-lg md:text-xl text-gray-200 mb-6 max-w-2xl mx-auto leading-relaxed">
+            {/* Phones: clamped to 3 lines so the call button stays above the fold at
+                390×844. The full text is still in the DOM (SEO) and shows from md up. */}
+            <p className="text-base md:text-xl text-gray-200 mb-4 md:mb-6 max-w-2xl mx-auto leading-relaxed line-clamp-3 md:line-clamp-none">
               {localIntroduction || 'Total-price quotes before work starts and a 1-year warranty on every job. Licensed & insured, with an emergency line for urgent repairs.'}
             </p>
             {/* Featured offer — free written estimate */}
-            <div className="inline-flex items-center gap-3 mb-8 px-5 py-2.5 rounded-full bg-[rgba(217,100,31,0.14)] border border-[rgba(232,145,90,0.45)]">
+            <div className="inline-flex items-center gap-3 mb-4 md:mb-8 px-5 py-2.5 rounded-full bg-[rgba(217,100,31,0.14)] border border-[rgba(232,145,90,0.45)]">
               <span className="font-newsreader italic text-xl text-[#F2B98C] leading-none">Free</span>
               <span className="text-sm font-semibold text-white">written estimate — total price incl. fees &amp; taxes</span>
             </div>
-            <p className="text-sm text-gray-300 mb-5">Ask dispatch about any diagnostic or visit charge before scheduling, including visits where no repair is needed.</p>
+            {/* Phones: Google rating directly above the call button. From md up the
+                same rating sits in the trust row under the buttons (unchanged). */}
+            <p className="md:hidden flex items-center justify-center gap-1.5 mb-3 text-sm text-gray-200">
+              <span className="text-[#F2B98C] text-base leading-none" aria-hidden="true">★★★★★</span>
+              <strong className="text-white">5.0</strong>
+              <span>· {reviewCount} {reviewLabel}</span>
+            </p>
             <div data-hero-cta className="flex flex-col sm:flex-row gap-4 justify-center">
               <a
                 href={`tel:${PHONE_TEL}`}
@@ -335,13 +343,14 @@ export default function LocationPageTemplate(props: LocationPageTemplateProps) {
                 Request a Complimentary Estimate
               </a>
             </div>
+            <p className="text-sm text-gray-300 mt-5 max-w-xl mx-auto">Ask dispatch about any diagnostic or visit charge before scheduling, including visits where no repair is needed.</p>
             {/* Trust row */}
-            <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 mt-7 text-sm text-gray-300">
-              <span className="flex items-center gap-1.5">
+            <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 mt-5 md:mt-7 text-sm text-gray-300">
+              <span className="hidden md:flex items-center gap-1.5">
                 <span className="text-[#F2B98C]" aria-hidden="true">★★★★★</span>
                 <strong className="text-white">5.0</strong> · {reviewCount} {reviewLabel}
               </span>
-              <span aria-hidden="true">·</span>
+              <span className="hidden md:inline" aria-hidden="true">·</span>
               <span>1-year warranty</span>
               <span aria-hidden="true">·</span>
               <span>No call center — local dispatch</span>
@@ -446,9 +455,13 @@ export default function LocationPageTemplate(props: LocationPageTemplateProps) {
               { href: '/garage-door-installation/', label: 'New Door Installation' },
               { href: '/spring-replacement/', label: 'Spring Replacement' },
               { href: '/opener-repair-installation/', label: 'Opener Repair & Install' },
+              { href: '/liftmaster-opener-installation/', label: 'LiftMaster Smart Opener Installation' },
               { href: '/cable-roller-repair/', label: 'Cable & Roller Repair' },
               { href: '/emergency-garage-door-repair/', label: 'Emergency Garage Door Repair' },
+              { href: '/garage-door-insulation/', label: 'Insulated Garage Doors' },
+              { href: '/garage-door-styles/', label: 'Carriage-Style & Custom Doors' },
               { href: '/commercial-garage-door-repair/', label: 'Commercial Garage Doors' },
+              { href: '/photo-estimate/', label: 'Free Photo Estimate' },
             ].map((s) => (
               <a
                 key={s.href}
@@ -552,7 +565,8 @@ export default function LocationPageTemplate(props: LocationPageTemplateProps) {
                     Your {city} Technician
                   </p>
                   <h2 className="text-2xl md:text-3xl font-bold mb-3">
-                    Meet {tech.name} — based in {tech.hub}
+                    {/* Hub city shows only on the technician's own branch page (owner rule). */}
+                    Meet {tech.name}{tech.isHomePage ? ` — based in ${tech.hub}` : ''}
                   </h2>
                   <p className="text-blue-100 leading-relaxed mb-5">{tech.blurb}</p>
                   <a

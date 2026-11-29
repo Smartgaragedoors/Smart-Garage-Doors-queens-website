@@ -3,7 +3,9 @@
  * ------------------------------------------------------------
  * Source: the Queens (Flushing) Google Business Profile's own review manager,
  * read by hand on 2026-11-22 (502 reviews, all 5-star, 466 with text). The
- * Suffern profile (157 reviews) was checked the same day; none of its reviews
+ * Suffern profile (157 reviews) was checked the same day. Those two counts are
+ * recorded for the site in googleReviewsCounts.json (read via
+ * googleReviewsCounts.ts) — change them there, not here. None of Suffern's reviews
  * name a town we have a page for that its own page doesn't already cover.
  *
  * Why this file exists next to googleReviews.generated.json: the synced file
@@ -119,6 +121,12 @@ export const COMPANY_REVIEWS: ExportedReview[] = [
   { id: 'q487', author: 'Wan L.', posted: 'Oct 2023', text: 'Awesome job at a very reasonable price. I was told to replace the entire panel by another company. I decided to give another try with Smart Garage Doors and am so happy that Ben was able to just fix it on the spot. I definitely recommend him.' },
   { id: 'q498', author: 'Yusuf H.', posted: 'Sep 2023', text: 'Dan dropped by within an hour or two with competitive rates and replaced the extension springs on my garage door. Learned a few things speaking to Dan as he fixed the door. Quick service!' },
 ];
+
+/**
+ * Every exported review (place + company), for the homepage's "freshest real
+ * reviews" merge in staticReviews.ts. All are 5-star (see the header).
+ */
+export const ALL_EXPORTED_REVIEWS: ExportedReview[] = [...PLACE_REVIEWS, ...COMPANY_REVIEWS];
 
 export interface DisplayReview {
   key: string;

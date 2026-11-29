@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { useLocation as useRouterLocation } from 'react-router-dom';
 import Hero from '../../components/feature/Hero';
 import CommonProblems from '../../components/feature/CommonProblems';
+import BranchLocations from '../../components/feature/BranchLocations';
 import BookingCTABar from '../../components/conversion/BookingCTABar';
 import Services from '../../components/feature/Services';
 import DoorTypesGallery from '../../components/feature/DoorTypesGallery';
@@ -206,6 +207,8 @@ export default function HomePage() {
           single trust moment up top; repeating it in a second navy band added weight only. */}
       {/* Customer-language symptom links — quick "yes, they fix MY problem" reassurance */}
       <CommonProblems />
+      {/* Queens + Suffern name/address/phone — on-page match for the two Google Business Profiles */}
+      <BranchLocations />
       {/* Trust + real technician photo pulled high (live answer · clear price · trusted) */}
       <WhyChooseUs />
       <BrandsServed />

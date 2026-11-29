@@ -91,7 +91,7 @@ function Contact() {
                 <div className="ml-4">
                   <h3 className="text-lg font-bold text-blue-900 mb-1">Regional Coverage</h3>
                   <p className="text-gray-600">
-                    New York, New Jersey, and Connecticut with location-specific service pages and local dispatch language.
+                    We come to you across New York, New Jersey, and Connecticut. Tell us your town when you call and we will confirm a technician for your area.
                   </p>
                 </div>
               </div>

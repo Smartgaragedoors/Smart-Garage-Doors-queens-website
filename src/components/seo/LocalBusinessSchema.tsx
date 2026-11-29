@@ -26,31 +26,44 @@ const LocalBusinessSchema: React.FC<LocalBusinessSchemaProps> = ({
   slug,
   telephone,
 }) => {
+  // The Queens Google Business Profile (141-24 70th Ave, Flushing) links to the
+  // homepage, so the homepage (no slug), /queens-ny/ and /flushing-ny/ (the
+  // profile's own locality) all describe ONE Queens entity: same @id, same url,
+  // same hasMap / Maps sameAs. Suffern and Manhattan keep their own nodes.
+  const isQueensEntityPage = !slug || slug === '/queens-ny/' || slug === '/flushing-ny/';
   const branch =
-    slug === '/queens-ny/' ? LOCATIONS.queens
+    isQueensEntityPage ? LOCATIONS.queens
     : slug === '/suffern-ny/' ? LOCATIONS.suffern
     : slug === '/manhattan-ny/' ? LOCATIONS.manhattan
     : undefined;
+  const isQueensEntity = branch?.id === 'queens';
   const primaryAddress = branch?.address || BUSINESS_INFO.addresses[0]!;
   const pageUrl = slug
     ? `${BUSINESS_INFO.website}${slug.endsWith('/') ? slug : `${slug}/`}`
     : `${BUSINESS_INFO.website}/`;
+  // Queens entity url = the page its Google profile links to (the homepage);
+  // other branches use their own page.
+  const entityUrl = isQueensEntity ? `${BUSINESS_INFO.website}/` : pageUrl;
   const address = branch?.address || customAddress || {
     streetAddress: primaryAddress.streetAddress,
     addressLocality: primaryAddress.addressLocality,
     addressRegion: primaryAddress.addressRegion,
     postalCode: primaryAddress.postalCode,
   };
+  // The Queens node must read the same on every page that emits it, so it never
+  // takes the page's (or the visitor's detected) city as an extra areaServed.
+  const extraArea = isQueensEntity ? undefined : serviceArea;
+  const entityId = `${BUSINESS_INFO.website}${branch?.path || "/queens-ny/"}#localbusiness`;
 
   const schema = {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
-    "@id": `${BUSINESS_INFO.website}${branch?.path || "/queens-ny/"}#localbusiness`,
+    "@id": entityId,
     "parentOrganization": { "@id": `${BUSINESS_INFO.website}/#organization` },
     "name": BUSINESS_INFO.name,
     "legalName": BUSINESS_INFO.legalName,
     "image": "https://www.smartestgaragedoors.com/hero-van-1280.webp",
-    "url": pageUrl,
+    "url": entityUrl,
     "telephone": branch?.phoneTel || telephone || BUSINESS_INFO.phoneFormatted,
     "priceRange": BUSINESS_INFO.priceRange,
     "paymentAccepted": BUSINESS_INFO.paymentAccepted.join(", "),
@@ -68,11 +81,11 @@ const LocalBusinessSchema: React.FC<LocalBusinessSchemaProps> = ({
       BUSINESS_INFO.socialMedia.instagram,
       ...(branch?.mapsUrl ? [branch.mapsUrl] : []),
     ],
-    "areaServed": serviceArea 
+    "areaServed": extraArea
       ? [
           {
             "@type": "City",
-            "name": serviceArea
+            "name": extraArea
           },
           ...BUSINESS_INFO.serviceAreas.map(area => ({
             "@type": area.type,
@@ -116,20 +129,38 @@ const LocalBusinessSchema: React.FC<LocalBusinessSchemaProps> = ({
     }
   };
 
+  const serviceSchema = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": `${pageUrl}#service`,
+    name: `Garage door service in ${locationName}`,
+    url: pageUrl,
+    serviceType: "Garage door repair and installation",
+    areaServed: { "@type": "Place", name: serviceArea || locationName },
+    // /flushing-ny/ is the Queens profile's own locality: its Service is provided
+    // by the Queens entity (emitted alongside). Other town pages stay Service-only.
+    provider: { "@id": branch ? entityId : `${BUSINESS_INFO.website}/#organization` },
+  };
+  const emitService = Boolean(slug) && (!branch || slug === '/flushing-ny/');
+  const emitBusiness = Boolean(branch);
+
+  // One object per script tag (not an array / @graph) — tooling and
+  // scripts/test-seo-audit.mjs read each node by its top-level @type.
   return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(slug && !branch ? {
-        "@context": "https://schema.org",
-        "@type": "Service",
-        "@id": `${pageUrl}#service`,
-        name: `Garage door service in ${locationName}`,
-        url: pageUrl,
-        serviceType: "Garage door repair and installation",
-        areaServed: { "@type": "Place", name: serviceArea || locationName },
-        provider: { "@id": `${BUSINESS_INFO.website}/#organization` },
-      } : schema) }}
-    />
+    <>
+      {emitBusiness && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+        />
+      )}
+      {emitService && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
+        />
+      )}
+    </>
   );
 };
 

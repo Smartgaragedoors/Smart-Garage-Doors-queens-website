@@ -1,34 +1,14 @@
 import { BUSINESS_INFO } from '../../config/business-info';
-import { STATIC_REVIEWS } from '../../data/staticReviews';
+import { FRESHEST_REVIEWS, type StaticReview } from '../../data/staticReviews';
 
-interface GoogleReview {
-  author_name: string;
-  author_url?: string;
-  profile_photo_url?: string;
-  rating: number;
-  text: string;
-  time: number;
-}
-
-const reviews: GoogleReview[] = [...STATIC_REVIEWS]
-  .sort((a, b) => b.time - a.time)
+// Newest real Google reviews from both sources (live sync + dated export),
+// de-duplicated. Skip one-liners so each card has something to read.
+const MIN_TEXT_LEN = 40;
+const reviews: StaticReview[] = FRESHEST_REVIEWS
+  .filter((r) => r.text.trim().length >= MIN_TEXT_LEN)
   .slice(0, 6);
 
 const Reviews = () => {
-  const formatReviewDate = (timestamp: number): string => {
-    const date = new Date(timestamp * 1000);
-    const now = new Date();
-    const diffInSeconds = Math.floor((now.getTime() - date.getTime()) / 1000);
-
-    if (diffInSeconds < 60) return 'Just now';
-    if (diffInSeconds < 3600) return `${Math.floor(diffInSeconds / 60)} minutes ago`;
-    if (diffInSeconds < 86400) return `${Math.floor(diffInSeconds / 3600)} hours ago`;
-    if (diffInSeconds < 604800) return `${Math.floor(diffInSeconds / 86400)} days ago`;
-    if (diffInSeconds < 2592000) return `${Math.floor(diffInSeconds / 604800)} weeks ago`;
-    if (diffInSeconds < 31536000) return `${Math.floor(diffInSeconds / 2592000)} months ago`;
-    return `${Math.floor(diffInSeconds / 31536000)} years ago`;
-  };
-
   const renderStars = (rating: number) => {
     return Array.from({ length: 5 }, (_, i) => (
       <i
@@ -62,9 +42,9 @@ const Reviews = () => {
           <div
             className="flex md:grid md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6 overflow-x-auto md:overflow-visible snap-x snap-mandatory -mx-4 px-4 md:mx-0 md:px-0 pb-4 md:pb-0 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           >
-            {reviews.map((review, index) => (
+            {reviews.map((review) => (
               <div
-                key={`${review.author_name}-${review.time}-${index}`}
+                key={review.id}
                 className="bg-white rounded-lg border border-gray-200 shadow-sm p-5 md:p-6 hover:shadow-md transition-shadow snap-start shrink-0 w-[82%] sm:w-[55%] md:w-auto"
               >
                 <div className="flex items-start mb-4">
@@ -90,7 +70,7 @@ const Reviews = () => {
                         {renderStars(review.rating)}
                       </div>
                       <span className="ml-2 text-sm text-gray-500">
-                        {formatReviewDate(review.time)}
+                        {review.date_label}
                       </span>
                     </div>
                   </div>

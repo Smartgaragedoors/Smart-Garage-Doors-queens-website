@@ -1,0 +1,15 @@
+{
+  "_readme": "Per-profile Google review counts: the ONE place a count is written down. Edit by hand after reading the number off the Google Business Profile (set asOf to that day, source to \"hand-read\"), or let `npm run fetch:reviews` rewrite it. Read through src/data/googleReviewsCounts.ts - never type a count into page copy.",
+  "queens": {
+    "reviewCount": 502,
+    "ratingValue": "5.0",
+    "asOf": "2026-11-22",
+    "source": "hand-read"
+  },
+  "suffern": {
+    "reviewCount": 157,
+    "ratingValue": null,
+    "asOf": "2026-11-22",
+    "source": "hand-read"
+  }
+}

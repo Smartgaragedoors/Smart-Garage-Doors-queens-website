@@ -1,13 +1,9 @@
 // Centralized business information for NAP consistency and SEO
-import generatedReviews from '../data/googleReviews.generated.json';
+import { SITEWIDE_GOOGLE_RATING } from '../data/googleReviewsCounts';
 
-// aggregateRating.reviewCount/ratingValue are kept live by syncing real Google
-// reviews (see Post Automation's reviewsSyncService -> googleReviews.generated.json).
-// Fall back to a fixed snapshot only if that file hasn't been populated yet.
-const liveReviewCount = (generatedReviews as { reviewCount?: string | null }).reviewCount;
-const rawLiveRatingValue = (generatedReviews as { ratingValue?: string | null }).ratingValue;
-// Always one decimal place ("5" -> "5.0") to match existing "X.X★" display copy sitewide.
-const liveRatingValue = rawLiveRatingValue ? Number(rawLiveRatingValue).toFixed(1) : null;
+// aggregateRating.reviewCount/ratingValue come from src/data/googleReviewsCounts.ts:
+// the newer of the live Google sync (googleReviews.generated.json) and the dated
+// per-profile count (googleReviewsCounts.json). Never type a count here or in copy.
 
 /**
  * Counties and boroughs we dispatch to, grouped by state. Single source for the
@@ -135,8 +131,8 @@ export const BUSINESS_INFO = {
   currenciesAccepted: "USD",
   paymentAccepted: ["Cash", "Credit Card", "Debit Card", "Bank Transfer", "Check"],
   aggregateRating: {
-    ratingValue: liveRatingValue || "5.0",
-    reviewCount: liveReviewCount || "479",
+    ratingValue: SITEWIDE_GOOGLE_RATING.ratingValue,
+    reviewCount: SITEWIDE_GOOGLE_RATING.reviewCount,
     bestRating: "5",
     worstRating: "1",
   },
