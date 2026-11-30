@@ -28,7 +28,6 @@ import { localServiceAreaLabel } from '../../utils/serviceArea';
 const SOCIALS = [
   { href: 'https://www.facebook.com/profile.php?id=61563773137785', icon: 'ri-facebook-fill', label: 'Facebook' },
   { href: 'https://www.instagram.com/smartgaragedoorss/', icon: 'ri-instagram-fill', label: 'Instagram' },
-  { href: 'https://maps.app.goo.gl/GjfsFbH5kQ2smvdU8', icon: 'ri-map-pin-fill', label: 'Queens Google Maps' },
 ];
 
 export default function AnnouncementBar() {
@@ -95,6 +94,18 @@ export default function AnnouncementBar() {
                 <i className={s.icon} aria-hidden="true" />
               </a>
             ))}
+            {/* Maps link follows the branch whose number is shown; hidden when that branch has no profile link. */}
+            {contact.mapsUrl && (
+              <a
+                href={contact.mapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Visit our ${contact.city} Google Maps page`}
+                className="hover:text-white transition-colors"
+              >
+                <i className="ri-map-pin-fill" aria-hidden="true" />
+              </a>
+            )}
           </div>
         </div>
       </div>

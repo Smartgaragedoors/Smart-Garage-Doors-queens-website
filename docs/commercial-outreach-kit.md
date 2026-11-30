@@ -56,7 +56,7 @@ Subject options (pick one, A/B them):
 >
 > [Owner name] — Smart Garage Doors
 > (914) 557-6816 · smartestgaragedoors.com/commercial-garage-door-repair/
-> NYC DCWP #2130164-DCWP · NJ HIC #13VH14195600 · CT HIC #HIC.0704479
+> NYC DCWP #2130164-DCWP · NJ Reg. #13VH14195600 · CT Reg. #HIC.0704479
 
 ## 3. Follow-up cadence (most replies come here)
 
@@ -105,3 +105,96 @@ Subject options (pick one, A/B them):
   the Drive folder (city in the filename)
 - Friday: 15 minutes — mark replies in the CRM, move warm ones to a
   "survey scheduled" column. The baseline survey IS the sales visit.
+
+---
+
+## 8. Addendum 2026-11-30 — which method, in what order
+
+Owner asked: daily emails, hired cold callers, calling himself, or walking in
+with donuts? Ranked by booked surveys per hour spent, for a local trade with
+no commercial brand yet:
+
+1. **Walk in, in person (donuts are fine).** Best first move. Warehouses are
+   run by a shipping/receiving or facility manager who never reads cold email
+   but will talk at the dock for two minutes. Go Tuesday to Thursday,
+   9:30-11:30am (after morning receiving, before lunch). One industrial street
+   = 10-15 buildings in a morning. Arrive in the wrapped truck, in uniform.
+2. **Owner calls the same list.** Second best, and the follow-up to every
+   visit. Ten calls a day is 25 minutes.
+3. **One email a day.** Weakest on its own, strong as the *follow-up* to a
+   visit or call ("we met at the dock Tuesday"). Keep it, but never let it be
+   the only touch.
+4. **Hired cold callers: not yet.** They cost money before the pitch is
+   proven and can't answer door questions. Revisit once the owner has booked
+   ten surveys and knows which lines work; then hand over that exact script.
+
+**The bigger prize is the landlord, not the tenant.** A property manager or
+industrial landlord controls every door in several buildings. Each tenant
+visit should end with: "Who manages the building? Do you call them for the
+doors or handle it yourself?" Write the answer down; that name goes on the
+call list.
+
+### The visit, step by step
+
+- **Look before you walk in.** Count the doors. Spot one real thing: a dented
+  bottom panel, a door propped open with a pallet, a frayed cable, a missing
+  bottom seal. That is your opener.
+- **Ask for** "whoever handles the building or the dock doors."
+- **Say:** "Hi, I'm [name] from Smart Garage Doors, we service overhead and
+  dock doors around here. I'm not selling anything today. We do a free
+  baseline survey: I walk every door, write up its condition, and you keep the
+  report. I noticed [the real thing] on door [number]. Who looks after the
+  doors here?"
+- **Leave behind:** the box, a card, and the one-page sheet (section 9) with
+  the QR to `/commercial-maintenance-contracts/`.
+- **Get:** a name, a direct number or email, how many doors, who they use now.
+- **Same day:** log it in the CRM as a commercial lead, send the "nice to meet
+  you" email, and book the survey if they said yes.
+- **Never** point at a door and say it is unsafe unless you have inspected it.
+
+### Where to go first
+
+Start close to where trucks already are, so a "yes" can be surveyed the same
+week. White Plains itself is mostly offices; the warehouse stock is next door.
+
+| Base | First streets to walk | Why |
+|---|---|---|
+| Suffern | Suffern / Montebello / Mahwah NJ, then Orangeburg, Blauvelt, Congers | Minutes from the Suffern base; the Suffern profile is the one that fell hardest |
+| Westchester | Elmsford, then Mount Vernon and Yonkers industrial blocks | Dense multi-tenant flex buildings; many doors per stop |
+| Queens | Maspeth, College Point, JFK cargo area | Largest door count; most competition |
+
+A researched starter list of named prospects is in
+`docs/commercial-prospects-2026-11.md`.
+
+### Cold email rules (keep it legal and deliverable)
+
+- Send from a real mailbox on the company domain, one at a time, plain text.
+- True subject line; say who you are.
+- Put the business street address in the signature.
+- End with: "If this isn't relevant, reply 'no thanks' and I won't write again."
+  Then honour it: mark the row "do not contact".
+- Only write to addresses the business itself publishes. No bought lists.
+
+### Tracking
+
+Use this link in emails and on the leave-behind so commercial leads are
+countable:
+`https://www.smartestgaragedoors.com/commercial-maintenance-contracts/?utm_source=outreach&utm_medium=email&utm_campaign=commercial-warehouse`
+(swap `utm_medium=flyer` for the printed QR).
+
+## 9. One-page leave-behind (copy for print)
+
+> **Smart Garage Doors — commercial overhead, dock and roll-up doors**
+>
+> **Free baseline door survey.** A technician walks every door and gate,
+> documents its condition, and you keep the written report. No commitment.
+>
+> - Repairs: springs, cables, tracks, operators, sensing edges
+> - Preventive maintenance contracts with per-door records
+> - Priority dispatch for contract accounts, exact ETA when you call
+> - Certificate of insurance on request
+>
+> [OWNER: name] · [OWNER: direct mobile]
+> Suffern (845) 262-2034 · Queens (914) 557-6816
+> [QR to the tracking link above]
+> NYC DCWP #2130164-DCWP · NJ Reg. #13VH14195600 · CT Reg. #HIC.0704479

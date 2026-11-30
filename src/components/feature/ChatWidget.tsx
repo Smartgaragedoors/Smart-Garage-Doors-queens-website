@@ -1,5 +1,7 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
+import { useLocation } from 'react-router-dom';
 import { trackChatSubmit } from '../../utils/analytics';
+import { getLocationContact } from '../../config/branchContacts';
 
 interface Message {
   role: 'user' | 'assistant';
@@ -35,6 +37,9 @@ function loadState(): PersistedState | null {
 
 export default function ChatWidget() {
   const restored = loadState();
+  // Branch pages show their own line (e.g. Suffern's 845), never the Queens number.
+  const { pathname, search } = useLocation();
+  const contact = getLocationContact(pathname, search);
   const [isOpen, setIsOpen]             = useState(restored?.isOpen ?? false);
   const [messages, setMessages]         = useState<Message[]>(restored?.messages ?? []);
   const [input, setInput]               = useState('');
@@ -147,12 +152,12 @@ export default function ChatWidget() {
     } catch {
       setMessages(prev => [
         ...prev,
-        { role: 'assistant', content: "Sorry, something went wrong on my end. Give us a call at (914) 557-6816 and we'll get you sorted!" },
+        { role: 'assistant', content: `Sorry, something went wrong on my end. Give us a call at ${contact.phone} and we'll get you sorted!` },
       ]);
     } finally {
       setIsTyping(false);
     }
-  }, [input, isTyping, leadCollected, messages]);
+  }, [input, isTyping, leadCollected, messages, contact.phone]);
 
   function handleKeyDown(e: React.KeyboardEvent) {
     if (e.key === 'Enter' && !e.shiftKey) {
@@ -235,11 +240,11 @@ export default function ChatWidget() {
             <div className="p-3 bg-white border-t border-gray-200 flex-shrink-0">
               {leadCollected ? (
                 <a
-                  href="tel:+19145576816"
+                  href={`tel:${contact.phoneTel}`}
                   className="flex items-center justify-center gap-2 w-full py-2.5 bg-orange-500 hover:bg-orange-600 text-white text-sm font-bold rounded-xl transition-colors"
                 >
                   <i className="ri-phone-fill" aria-hidden="true" />
-                  Call (914) 557-6816
+                  Call {contact.phone}
                 </a>
               ) : (
                 <div className="flex gap-2">
