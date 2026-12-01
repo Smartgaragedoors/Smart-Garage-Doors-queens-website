@@ -12,7 +12,7 @@ day. Emails came from search snippets, so watch for bounces.
 | Rockland Bakery | Nanuet | Wholesale bakery | sent |
 | Liberty Coca-Cola | Elmsford | Beverage plant | sent |
 | Plaxall | Long Island City | Landlord | sent |
-| 3 past commercial customers (see Gmail Sent; names kept out of the repo) | Queens / LIC / Northvale NJ | Co-op, commercial, industrial | sent |
+| 3 past commercial customers (see Gmail Sent; names kept out of the repo) | Queens / LIC / Northvale NJ | Co-op, commercial, industrial | sent; the Queens co-op REPLIED 2026-12-01 (interested, asked cost; owner is handling) |
 | Fischer Foods | Congers | Food distributor | sent |
 | Big Tows | Spring Valley / Ramsey | Towing, truck repair | sent |
 | Precision Fleet Maintenance | Suffern / Congers | Fleet repair | sent |
@@ -26,16 +26,25 @@ day. Emails came from search snippets, so watch for bounces.
 | Dain's Lumber | Peekskill | Lumber yard | sent |
 | Way Fong | Maspeth | Food wholesale warehouse | sent |
 
+## Sent 2026-12-01
+
+| Prospect | Town | Status |
+|---|---|---|
+| Mahwah Fire Department | Mahwah NJ | sent |
+| Ramsey Fire Department | Ramsey NJ | sent |
+| Allendale Vol. Fire Dept | Allendale NJ | sent |
+| Nanuet Community Ambulance Corps | Nanuet | sent |
+| South Orangetown Ambulance Corps | Orangetown | sent |
+| West Nyack Fire Department | West Nyack | sent |
+| Werwaiss Properties | Long Island City | sent |
+| Otter Moving and Storage | Ridgewood | sent |
+
+No bounces from the 2026-11-30 batch as of this round.
+
 ## Queue (published email found, not yet sent)
 
 | Prospect | Town | Email | Confidence | Note |
 |---|---|---|---|---|
-| Mahwah Fire Department | Mahwah NJ | firechief@mahwahtwp.org | high | |
-| Ramsey Fire Department | Ramsey NJ | info@ramseyfd.com | high | |
-| Allendale Vol. Fire Dept | Allendale NJ | firechief@allendalenj.gov | high | |
-| Nanuet Community Ambulance Corps | Nanuet | chief@nanuetems.org | high | |
-| South Orangetown Ambulance Corps | Orangetown | Chief@SOACEMS.org | high | |
-| West Nyack Fire Department | West Nyack | WNFDCHIEF@Gmail.com | high | |
 | Becker Corp Builders | Suffern | Office@beckercorp.com | high | builder; pitch as door install sub |
 | Peter Brega Inc. | Valley Cottage | info@peterbregainc.com | medium | bus garage |
 | Royal Coach Lines | Yonkers | Steven@RoyalCoachLines.com | medium | bus depot, 1010 Nepperhan Ave |
@@ -45,10 +54,8 @@ day. Emails came from search snippets, so watch for bounces.
 | The Baker Companies | White Plains | properties@thebakercompanies.com | medium | industrial/flex owner |
 | Safe Haven Self Storage | Elmsford | sales@safehavenselfstorage.com | medium (2017 source) | 3 sites |
 | V. Santini Inc. | Mount Vernon | info@vsantini.com | medium | commercial mover |
-| Werwaiss Properties | Long Island City | jaww@werwaiss.com | medium | family industrial landlord, 75+ buildings |
 | Realtegrity Property Management | Sunnyside | Info@RealTegrityNY.com | medium | co-op/condo manager |
 | DELKAP Management | Queens | Pamela@Delkap.com | medium | co-op/condo manager |
-| Otter Moving and Storage | Ridgewood | gm@ottermoving.com | high | |
 | Piece of Cake Moving | Long Island City | gm@mypieceofcakemove.com | high | large mover |
 
 ## Needs a phone call first (no published email)
