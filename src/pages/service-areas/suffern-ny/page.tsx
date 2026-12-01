@@ -7,7 +7,7 @@ export default function LocationPage() {
   return (
     <LocationPageTemplate
       metaTitle="Garage Door Repair in Suffern, NY | Smart Garage Doors"
-      metaDescription="Garage door repair in Suffern, NY — 5.0★ reviews, total-price quotes. Spring replacement, opener repair, emergency line. Licensed & insured. Call (845) 262-2034."
+      metaDescription="Garage door repair in Suffern, NY: 5.0★ Google reviews, total-price quotes, spring and opener repair. Licensed in NY, NJ & CT. Call (845) 262-2034."
       keywords="Suffern garage door repair, garage door installation Suffern, emergency garage door Suffern, spring replacement Suffern"
       slug="/suffern-ny/"
       cityName="Suffern"
