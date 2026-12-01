@@ -41,6 +41,34 @@ const YITZI: TechProfile = {
   blurb: 'Yitzi covers Monmouth, Ocean, Middlesex, and the central NJ shore. Fully stocked truck and total-price quotes before work starts.',
 };
 
+// Amad — owner fact (2026-12-01): Ben and Amad are the Suffern technicians; the
+// Suffern job log credits Amad with recent repairs. Blurb stays to what the job
+// records show. TODO(Dan): a photo of Amad, and anything you'd like said about him.
+const AMAD: TechProfile = {
+  name: 'Amad',
+  initials: 'A',
+  hub: 'Suffern, NY',
+  blurb: 'Amad handles repairs, springs and opener work across the Suffern area alongside Ben.',
+};
+
+/**
+ * Branch pages with more than one technician show "Meet the {city} team".
+ * Suffern-area town pages (see SUFFERN_AREA_SLUGS) share the Suffern team.
+ */
+const TEAM_BY_LOCATION: Record<string, TechProfile[]> = {
+  'suffern-ny': [BEN, AMAD],
+  'monsey-ny': [BEN, AMAD],
+  'spring-valley-ny': [BEN, AMAD],
+  'new-city-ny': [BEN, AMAD],
+  'nanuet-ny': [BEN, AMAD],
+  'chestnut-ridge-ny': [BEN, AMAD],
+  'pomona-ny': [BEN, AMAD],
+  'nyack-ny': [BEN, AMAD],
+  'monroe-ny': [BEN, AMAD],
+  'mahwah-nj': [BEN, AMAD],
+  'ramsey-nj': [BEN, AMAD],
+};
+
 const TECH_BY_LOCATION: Record<string, TechProfile> = {
   // Luka — NYC + Long Island
   'brooklyn-ny': LUKA,
@@ -80,10 +108,23 @@ export interface LocationTech extends TechProfile {
   isHomePage: boolean;
 }
 
+function withPageContext(tech: TechProfile, key: string): LocationTech {
+  const isHomePage = tech.homeSlug === key;
+  return { ...tech, isHomePage, blurb: isHomePage && tech.homeBlurb ? tech.homeBlurb : tech.blurb };
+}
+
 export function getTechForLocation(locationSlug: string): LocationTech | null {
   const key = locationSlug.replace(/^\/+|\/+$/g, '');
   const tech = TECH_BY_LOCATION[key];
   if (!tech) return null;
-  const isHomePage = tech.homeSlug === key;
-  return { ...tech, isHomePage, blurb: isHomePage && tech.homeBlurb ? tech.homeBlurb : tech.blurb };
+  return withPageContext(tech, key);
+}
+
+/** Everyone who covers this page: a team where one is set, else the single tech. */
+export function getTeamForLocation(locationSlug: string): LocationTech[] {
+  const key = locationSlug.replace(/^\/+|\/+$/g, '');
+  const team = TEAM_BY_LOCATION[key];
+  if (team) return team.map((t) => withPageContext(t, key));
+  const single = getTechForLocation(locationSlug);
+  return single ? [single] : [];
 }

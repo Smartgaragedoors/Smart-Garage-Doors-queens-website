@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useId } from 'react';
 import Header from './Header';
 import Footer from './Footer';
 import Breadcrumbs from '../seo/Breadcrumbs';
@@ -49,6 +49,9 @@ function Stars({ count = 5 }: { count?: number }) {
 
 function FAQAccordion({ faqs }: { faqs: ComparisonFAQ[] }) {
   const [open, setOpen] = useState<number | null>(null);
+  // Answers stay in the HTML (hidden while collapsed) so the prerendered page
+  // shows the same text as the FAQPage schema.
+  const faqUid = useId();
   return (
     <div className="space-y-3">
       {faqs.map((faq, i) => (
@@ -57,15 +60,14 @@ function FAQAccordion({ faqs }: { faqs: ComparisonFAQ[] }) {
             className="w-full text-left px-6 py-4 flex items-center justify-between gap-4 font-semibold text-gray-900 hover:bg-gray-50 transition-colors"
             onClick={() => setOpen(open === i ? null : i)}
             aria-expanded={open === i}
+            aria-controls={`${faqUid}-${i}`}
           >
             <span>{faq.question}</span>
             <i className={`ri-arrow-down-s-line text-xl text-orange-500 flex-shrink-0 transition-transform ${open === i ? 'rotate-180' : ''}`} aria-hidden="true" />
           </button>
-          {open === i && (
-            <div className="px-6 pb-5 text-gray-600 leading-relaxed border-t border-gray-100">
+          <div id={`${faqUid}-{i}`} hidden={open !== i} className="px-6 pb-5 text-gray-600 leading-relaxed border-t border-gray-100">
               <p className="pt-4">{faq.answer}</p>
             </div>
-          )}
         </div>
       ))}
     </div>

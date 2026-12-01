@@ -1,4 +1,5 @@
 import { getLocationContact } from '../../config/branchContacts';
+import { BUSINESS_INFO } from '../../config/business-info';
 /**
  * Slim, site-wide top bar rendered ABOVE the sticky <header> (in normal document
  * flow, so it is NOT sticky — it scrolls away and the nav then sticks to top-0).
@@ -26,7 +27,7 @@ import { localServiceAreaLabel } from '../../utils/serviceArea';
 
 
 const SOCIALS = [
-  { href: 'https://www.facebook.com/profile.php?id=61563773137785', icon: 'ri-facebook-fill', label: 'Facebook' },
+  { href: BUSINESS_INFO.socialMedia.facebook, icon: 'ri-facebook-fill', label: 'Facebook' },
   { href: 'https://www.instagram.com/smartgaragedoorss/', icon: 'ri-instagram-fill', label: 'Instagram' },
 ];
 

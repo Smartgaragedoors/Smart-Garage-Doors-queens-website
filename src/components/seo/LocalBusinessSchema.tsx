@@ -54,16 +54,55 @@ const LocalBusinessSchema: React.FC<LocalBusinessSchemaProps> = ({
   // takes the page's (or the visitor's detected) city as an extra areaServed.
   const extraArea = isQueensEntity ? undefined : serviceArea;
   const entityId = `${BUSINESS_INFO.website}${branch?.path || "/queens-ny/"}#localbusiness`;
+  const isSuffernEntity = branch?.id === 'suffern';
+
+  // Suffern serves its own region only (owner 2026-12-01); Queens, Brooklyn,
+  // Ocean County etc. belong to the Queens entity.
+  const SUFFERN_AREA_SERVED = [
+    "Rockland County, NY",
+    "Orange County, NY",
+    "Westchester County, NY",
+    "Bergen County, NJ",
+    "Passaic County, NJ",
+  ].map((name) => ({ "@type": "AdministrativeArea", name }));
+
+  const defaultAreaServed = extraArea
+    ? [
+        { "@type": "City", "name": extraArea },
+        ...BUSINESS_INFO.serviceAreas.map(area => ({ "@type": area.type, "name": area.name })),
+      ]
+    : BUSINESS_INFO.serviceAreas.map(area => ({ "@type": area.type, "name": area.name }));
+
+  // Appointment hours (owner facts 2026-12-01: Sun–Fri 8–5, closed Saturday;
+  // phones answered 24/7). Only the Suffern entity carries them for now —
+  // TODO(Dan): the Queens Google profile lists "Open 24 hours" incl. Saturday;
+  // confirm which hours Queens should publish before adding them there.
+  const suffernHours = [{
+    "@type": "OpeningHoursSpecification",
+    dayOfWeek: BUSINESS_INFO.hours.appointmentDays,
+    opens: BUSINESS_INFO.hours.appointmentOpens,
+    closes: BUSINESS_INFO.hours.appointmentCloses,
+  }];
+
+  const branchAddress = branch?.address as { latitude?: number; longitude?: number } | undefined;
+  const geoNode = branchAddress?.latitude && branchAddress?.longitude
+    ? { "@type": "GeoCoordinates", latitude: branchAddress.latitude, longitude: branchAddress.longitude }
+    : undefined;
 
   const schema = {
     "@context": "https://schema.org",
-    "@type": "LocalBusiness",
+    // HomeAndConstructionBusiness is the LocalBusiness subtype for home-repair
+    // trades. @id unchanged so existing references keep resolving.
+    "@type": "HomeAndConstructionBusiness",
     "@id": entityId,
     "parentOrganization": { "@id": `${BUSINESS_INFO.website}/#organization` },
     "name": BUSINESS_INFO.name,
     "legalName": BUSINESS_INFO.legalName,
     "image": "https://www.smartestgaragedoors.com/hero-van-1280.webp",
+    "logo": BUSINESS_INFO.logo,
     "url": entityUrl,
+    ...(geoNode ? { geo: geoNode } : {}),
+    ...(isSuffernEntity ? { openingHoursSpecification: suffernHours } : {}),
     "telephone": branch?.phoneTel || telephone || BUSINESS_INFO.phoneFormatted,
     "priceRange": BUSINESS_INFO.priceRange,
     "paymentAccepted": BUSINESS_INFO.paymentAccepted.join(", "),
@@ -81,21 +120,7 @@ const LocalBusinessSchema: React.FC<LocalBusinessSchemaProps> = ({
       BUSINESS_INFO.socialMedia.instagram,
       ...(branch?.mapsUrl ? [branch.mapsUrl] : []),
     ],
-    "areaServed": extraArea
-      ? [
-          {
-            "@type": "City",
-            "name": extraArea
-          },
-          ...BUSINESS_INFO.serviceAreas.map(area => ({
-            "@type": area.type,
-            "name": area.name
-          }))
-        ]
-      : BUSINESS_INFO.serviceAreas.map(area => ({
-          "@type": area.type,
-          "name": area.name
-        })),
+    "areaServed": isSuffernEntity ? SUFFERN_AREA_SERVED : defaultAreaServed,
     "hasMap": branch?.mapsUrl,
     "hasOfferCatalog": {
       "@type": "OfferCatalog",

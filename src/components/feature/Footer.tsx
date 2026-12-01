@@ -54,7 +54,7 @@ function Footer() {
               Tri-State garage door repair and replacement with local-feeling dispatch, real reviews, and an emergency line for urgent issues.
             </p>
             <div className="flex space-x-4">
-              <a href="https://www.facebook.com/profile.php?id=61563773137785" target="_blank" rel="noopener noreferrer" aria-label="Visit our Facebook page" className="text-gray-200 hover:text-orange-400 transition-colors">
+              <a href={BUSINESS_INFO.socialMedia.facebook} target="_blank" rel="noopener noreferrer" aria-label="Visit our Facebook page" className="text-gray-200 hover:text-orange-400 transition-colors">
                 <i className="ri-facebook-fill text-xl" aria-hidden="true"></i>
               </a>
               <a href="https://www.instagram.com/smartgaragedoorss/" target="_blank" rel="noopener noreferrer" aria-label="Visit our Instagram page" className="text-gray-200 hover:text-orange-400 transition-colors">

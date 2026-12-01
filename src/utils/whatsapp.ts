@@ -3,7 +3,14 @@
  * Preserves UTM, platform, campaign, and custom params for attribution.
  */
 
-const WHATSAPP_NUMBER = '19145576816';
+import { getLocationContact } from '../config/branchContacts';
+
+// Location-aware: Suffern-area pages open the Suffern line, everything else
+// the Queens line (see LOCATIONS[*].whatsapp). Callers can still pass `number`.
+function defaultWhatsAppNumber(): string {
+  if (typeof window === 'undefined') return '19145576816';
+  return getLocationContact(window.location.pathname, window.location.search).whatsapp;
+}
 const DEFAULT_MESSAGE = 'Hi! I found you on your website and need help with my garage door. Can you help?';
 const MESSAGE_WITH_SOURCE = 'Hi! I found you on your website and need help with my garage door. Can you help?';
 
@@ -16,6 +23,8 @@ export interface WhatsAppOptions {
   campaign?: string;
   /** Override: platform (e.g. instagram, facebook). */
   platform?: string;
+  /** Override the wa.me number (digits only). Defaults to the page's branch line. */
+  number?: string;
 }
 
 /**
@@ -23,7 +32,7 @@ export interface WhatsAppOptions {
  * Reads utm_*, platform, campaign from current URL search params.
  */
 export function buildWhatsAppUrl(options: WhatsAppOptions = {}): string {
-  const { message, appendSource = true, campaign, platform } = options;
+  const { message, appendSource = true, campaign, platform, number } = options;
 
   const params = new URLSearchParams(window.location.search);
   const hasUtm = params.has('utm_source') || params.has('utm_campaign') || params.has('utm_medium');
@@ -44,7 +53,7 @@ export function buildWhatsAppUrl(options: WhatsAppOptions = {}): string {
     if (c) text += ` | Campaign: ${c}`;
   }
 
-  const url = new URL(`https://wa.me/${WHATSAPP_NUMBER}`);
+  const url = new URL(`https://wa.me/${number || defaultWhatsAppNumber()}`);
   url.searchParams.set('text', text);
   return url.toString();
 }

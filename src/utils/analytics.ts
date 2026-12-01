@@ -424,8 +424,30 @@ export function initGlobalClickTracking(): void {
   });
 }
 
+// ─── Google Ads click conversions (tel: / sms: / wa.me) ─────────────────────
+// GA4 already receives call_click, sms_click and whatsapp_click from every link
+// (initGlobalClickTracking). To ALSO count them as Google Ads conversions, the
+// owner creates one "website click" conversion action per kind in Google Ads
+// (account 666-881-4449, tag AW-17709307308) and pastes its send_to value here,
+// e.g. 'AW-17709307308/AbCdEfGhIjK'. Until then these stay null and nothing
+// extra fires. (Alternative with no code: mark the three GA4 events as key
+// events and import them into Google Ads.)
+// TODO(Dan): create the three conversion actions, or tell us to use the GA4 import.
+const ADS_CLICK_CONVERSIONS: Record<'call' | 'sms' | 'whatsapp', string | null> = {
+  call: null,
+  sms: null,
+  whatsapp: null,
+};
+
+function fireAdsClickConversion(kind: keyof typeof ADS_CLICK_CONVERSIONS): void {
+  const sendTo = ADS_CLICK_CONVERSIONS[kind];
+  if (!sendTo || typeof window === 'undefined' || !window.gtag || !shouldTrack()) return;
+  window.gtag('event', 'conversion', { send_to: sendTo });
+}
+
 export const trackPhoneClick = (phoneNumber: string, source?: string) => {
   if (isDuplicate(`call:${phoneNumber.replace(/\D/g, '')}`)) return;
+  fireAdsClickConversion('call');
   const attr = getAttribution();
   trackEvent('call_click', {
     category: 'Contact',
@@ -470,6 +492,7 @@ const LEAD_FORM_TYPES = [
   'hero_quote_form',
   'installation_quote_form',
   'opener_quote_form',
+  'location_quote_form',
   'commercial_lead_form',
   'emergency_garage_door_repair',
 ];
@@ -518,6 +541,7 @@ export const trackFormSubmit = (
 
 export const trackWhatsAppClick = (source?: string) => {
   if (isDuplicate('whatsapp_click')) return;
+  fireAdsClickConversion('whatsapp');
   const attr = getAttribution();
   trackEvent('whatsapp_click', {
     category: 'Contact',
@@ -560,10 +584,16 @@ export const trackChatSubmit = (source?: string) => {
 
 export const trackSmsClick = (source?: string) => {
   if (isDuplicate('sms_click')) return;
+  fireAdsClickConversion('sms');
+  const attr = getAttribution();
   trackEvent('sms_click', {
     category: 'Contact',
     label: source || 'unknown',
     value: 1,
+    landing_page: attr?.landing_page || '',
+    utm_source: attr?.utm_source || '',
+    utm_medium: attr?.utm_medium || '',
+    lead_channel: attr?.channel || '',
   });
 };
 

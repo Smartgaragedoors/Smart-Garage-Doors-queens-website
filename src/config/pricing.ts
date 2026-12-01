@@ -51,6 +51,25 @@ export const PRICING = {
   maintenanceEliteFrom: 299,
 } as const;
 
+/**
+ * Service-call policy — the ONE line location heroes show about visit charges
+ * (replaces the old "Free written estimate" pill + "ask dispatch about any
+ * diagnostic charge" line, which contradicted each other).
+ * Current value follows what the site already published: a $115 visit when
+ * nothing needs repair (diagnosticVisit) and "$0 service call with any repair".
+ * TODO(Dan): confirm the service-call policy (amount, and whether it is waived
+ * when the customer goes ahead with the repair). Change it here only.
+ */
+export const SERVICE_CALL = {
+  fee: PRICING.diagnosticVisit,
+  waivedWithRepair: true,
+} as const;
+
+export const serviceCallLine = (): string =>
+  SERVICE_CALL.waivedWithRepair
+    ? `$${SERVICE_CALL.fee} service call, waived when we do the repair`
+    : `$${SERVICE_CALL.fee} service call`;
+
 export const formatPrice = (n: number): string => `$${n.toLocaleString('en-US')}`;
 
 /** "From $175" — the only way a service price is written on the site. */

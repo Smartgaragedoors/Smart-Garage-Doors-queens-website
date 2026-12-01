@@ -1,7 +1,7 @@
 import { getLocationContact, getBookingHref } from '../../config/branchContacts';
 import { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
-import { trackPhoneClick, trackWhatsAppClick, trackBookNowClick } from '../../utils/analytics';
+import { trackPhoneClick, trackWhatsAppClick, trackBookNowClick, trackSmsClick } from '../../utils/analytics';
 import { getWhatsAppHref } from '../../utils/whatsapp';
 
 /**
@@ -63,38 +63,49 @@ export default function MobileStickyCTA() {
       }}
       aria-hidden={!docked}
     >
-      <div className="flex items-stretch gap-2 px-3 pt-2">
+      <div className="flex items-stretch gap-1.5 px-2 pt-2">
         <a
-          href={getWhatsAppHref({ message: 'Hi! I found you on your website and need help with my garage door. Can you help?' })}
+          href={getWhatsAppHref({ message: 'Hi! I found you on your website and need help with my garage door. Can you help?', number: contact.whatsapp })}
           target="_blank"
           rel="noopener noreferrer"
           onClick={() => trackWhatsAppClick('mobile_sticky_cta')}
-          className="flex-1 flex items-center justify-center gap-1.5 bg-green-500 hover:bg-green-600 active:bg-green-700 text-white font-bold py-3 rounded-xl transition-colors"
+          className="flex-1 flex flex-col min-[380px]:flex-row items-center justify-center gap-0.5 min-[380px]:gap-1.5 bg-green-500 hover:bg-green-600 active:bg-green-700 text-white font-bold py-2.5 rounded-xl transition-colors min-h-[48px]"
           aria-label="Message us on WhatsApp"
           tabIndex={docked ? 0 : -1}
         >
           <i className="ri-whatsapp-fill text-lg" aria-hidden="true" />
-          <span className="text-sm font-bold">WhatsApp</span>
+          <span className="text-xs min-[380px]:text-sm font-bold">WhatsApp</span>
+        </a>
+        {/* Text a photo (owner 2026-12-01) — the branch's own line (Suffern pages → 845). */}
+        <a
+          href={`sms:${contact.sms}`}
+          onClick={() => trackSmsClick('mobile_sticky_cta')}
+          className="flex-1 flex flex-col min-[380px]:flex-row items-center justify-center gap-0.5 min-[380px]:gap-1.5 bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-bold py-2.5 rounded-xl transition-colors min-h-[48px]"
+          aria-label={`Text us a photo at ${contact.phone}`}
+          tabIndex={docked ? 0 : -1}
+        >
+          <i className="ri-chat-3-fill text-lg" aria-hidden="true" />
+          <span className="text-xs min-[380px]:text-sm font-bold">Text</span>
         </a>
         <a
           href={`tel:${contact.phoneTel}`}
           onClick={() => trackPhoneClick(contact.phone, 'mobile_sticky_cta')}
-          className="flex-[1.2] flex items-center justify-center gap-1.5 bg-orange-500 hover:bg-orange-600 active:bg-orange-700 text-white font-bold py-3 rounded-xl shadow-md transition-colors"
-          aria-label="Call Now — Smart Garage Doors"
+          className="flex-[1.2] flex flex-col min-[380px]:flex-row items-center justify-center gap-0.5 min-[380px]:gap-1.5 bg-orange-500 hover:bg-orange-600 active:bg-orange-700 text-white font-bold py-2.5 rounded-xl shadow-md transition-colors min-h-[48px]"
+          aria-label={`Call now — ${contact.phone}`}
           tabIndex={docked ? 0 : -1}
         >
           <i className="ri-phone-fill text-lg" aria-hidden="true" />
-          <span className="text-sm font-bold">Call Now</span>
+          <span className="text-xs min-[380px]:text-sm font-bold">Call Now</span>
         </a>
         <a
           href={bookingHref}
           onClick={() => trackBookNowClick('mobile_sticky_cta')}
-          className="flex-1 flex items-center justify-center gap-1.5 bg-blue-900 hover:bg-blue-800 active:bg-blue-950 text-white font-bold py-3 rounded-xl transition-colors"
+          className="flex-1 flex flex-col min-[380px]:flex-row items-center justify-center gap-0.5 min-[380px]:gap-1.5 bg-blue-900 hover:bg-blue-800 active:bg-blue-950 text-white font-bold py-2.5 rounded-xl transition-colors min-h-[48px]"
           aria-label="Book Now — schedule garage door service online"
           tabIndex={docked ? 0 : -1}
         >
           <i className="ri-calendar-check-line text-lg" aria-hidden="true" />
-          <span className="text-sm font-bold">Book</span>
+          <span className="text-xs min-[380px]:text-sm font-bold">Book</span>
         </a>
       </div>
     </div>

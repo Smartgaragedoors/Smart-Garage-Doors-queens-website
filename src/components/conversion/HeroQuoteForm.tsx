@@ -1,5 +1,6 @@
 import { useId, useRef, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
+import { getLocationContact } from '../../config/branchContacts';
 import { submitForm } from '../../utils/formSubmission';
 import { trackFormStart, trackFormSubmit } from '../../utils/analytics';
 import { classifyLeadType } from '../../utils/leadType';
@@ -51,6 +52,8 @@ interface HeroQuoteFormProps {
   /** Door style picked in the installation gallery; sent with the request. */
   doorStyle?: string;
   onClearDoorStyle?: () => void;
+  /** Submit button text (location pages avoid "complimentary" next to the service-call line). */
+  submitLabel?: string;
 }
 
 const SERVICE_OPTIONS: QuoteServiceOption[] = [
@@ -76,6 +79,7 @@ export default function HeroQuoteForm({
   messagePlaceholder = "e.g. Spring snapped, door won't open",
   doorStyle = '',
   onClearDoorStyle,
+  submitLabel = 'Get My Complimentary Quote',
 }: HeroQuoteFormProps) {
   const [formData, setFormData] = useState({
     name: '',
@@ -89,6 +93,9 @@ export default function HeroQuoteForm({
   const [errorMsg, setErrorMsg] = useState('');
   const formStarted = useRef(false);
   const navigate = useNavigate();
+  // Error copy names the branch line the visitor is on (Suffern pages → 845).
+  const { pathname, search } = useLocation();
+  const contact = getLocationContact(pathname, search);
   // The homepage renders this form twice (mobile + desktop slots); unique ids
   // keep each label tied to its own input.
   const uid = useId();
@@ -133,11 +140,11 @@ export default function HeroQuoteForm({
         });
         navigate('/book-now/thank-you/', { state: { leadType } });
       } else {
-        setErrorMsg(result.error || 'Something went wrong. Please call (914) 557-6816.');
+        setErrorMsg(result.error || `Something went wrong. Please call ${contact.phone}.`);
         setIsSubmitting(false);
       }
     } catch {
-      setErrorMsg('Something went wrong. Please call (914) 557-6816.');
+      setErrorMsg(`Something went wrong. Please call ${contact.phone}.`);
       setIsSubmitting(false);
     }
   };
@@ -309,7 +316,7 @@ export default function HeroQuoteForm({
           ) : (
             <>
               <i className="ri-send-plane-fill" aria-hidden="true" />
-              Get My Complimentary Quote
+              {submitLabel}
             </>
           )}
         </button>

@@ -1,7 +1,7 @@
 import { getLocationContact, getBookingHref } from '../../config/branchContacts';
 import PricingNote from './PricingNote';
 import { mentionsPrice } from '../../config/pricing';
-import { useState } from 'react';
+import { useState, useId } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { formatBlogDate } from '../../utils/blogFormat';
 
@@ -25,6 +25,9 @@ export interface BlogPostTemplateProps {
 
 function FAQAccordion({ faqs }: { faqs: Array<{ question: string; answer: string }> }) {
   const [open, setOpen] = useState<number | null>(0);
+  // Answers stay in the HTML (hidden while collapsed) so the prerendered page
+  // shows the same text as the FAQPage schema.
+  const faqUid = useId();
   return (
     <div className="space-y-3">
       {faqs.map((faq, i) => (
@@ -34,6 +37,7 @@ function FAQAccordion({ faqs }: { faqs: Array<{ question: string; answer: string
             className="w-full text-left px-5 py-4 flex items-center justify-between gap-4 font-semibold text-gray-900 hover:bg-white transition-colors"
             onClick={() => setOpen(open === i ? null : i)}
             aria-expanded={open === i}
+            aria-controls={`${faqUid}-${i}`}
           >
             <span>{faq.question}</span>
             <i
@@ -41,11 +45,9 @@ function FAQAccordion({ faqs }: { faqs: Array<{ question: string; answer: string
               aria-hidden="true"
             />
           </button>
-          {open === i && (
-            <div className="px-5 pb-5 text-gray-600 leading-relaxed border-t border-gray-100 bg-white">
+          <div id={`${faqUid}-{i}`} hidden={open !== i} className="px-5 pb-5 text-gray-600 leading-relaxed border-t border-gray-100 bg-white">
               <p className="pt-4">{faq.answer}</p>
             </div>
-          )}
         </div>
       ))}
     </div>

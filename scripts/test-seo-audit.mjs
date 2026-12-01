@@ -33,11 +33,14 @@ try {
   assert(!(await page.content()).includes('Serving the area since 2010'));
  }
  await visit('/suffern-ny/');
- const branch=(await schemas()).find(s=>s['@type']==='LocalBusiness');
- assert.equal(branch.address.postalCode,'10901'); assert(!branch.hasMap); assert(!branch.aggregateRating);
+ const isBusiness=s=>['LocalBusiness','HomeAndConstructionBusiness'].includes(s['@type']);
+ const branch=(await schemas()).find(isBusiness);
+ assert.equal(branch.address.postalCode,'10901'); assert(!branch.aggregateRating);
+ assert.equal(branch.telephone,'+18452622034'); assert(branch.geo && branch.openingHoursSpecification);
+ assert(!branch.areaServed.some(a=>/Queens|Brooklyn|Ocean/.test(a.name)));
  await visit('/scarsdale-ny/');
  const service=(await schemas()).find(s=>s['@type']==='Service');
- assert(service); assert(!service.address); assert(!(await schemas()).some(s=>s['@type']==='LocalBusiness'));
+ assert(service); assert(!service.address); assert(!(await schemas()).some(isBusiness));
  await visit('/garage-door-installation/');
  const img=await page.$('img[alt="Wood-grain raised-panel garage door with windows at an installation site"]');
  await img.evaluate(el=>el.scrollIntoView());

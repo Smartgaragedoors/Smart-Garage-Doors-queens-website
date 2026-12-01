@@ -72,8 +72,10 @@ export const BUSINESS_INFO = {
       addressRegion: "NY",
       postalCode: "10901",
       addressCountry: "US",
-      latitude: 41.1148,
-      longitude: -74.1496,
+      // US Census geocoder match for "31 DEERWOOD RD, SUFFERN, NY, 10901" (2026-12-01).
+      // The old values (41.1148, -74.1496) were the village center, not the address.
+      latitude: 41.163046,
+      longitude: -74.06232,
     },
     {
       // Manhattan — owner-provided 2026-09-22 (Upper West Side / Manhattan Valley).
@@ -88,8 +90,25 @@ export const BUSINESS_INFO = {
       longitude: -73.9742,
     },
   ],
+  // Absolute logo URL for schema (`logo`). Same file the header shows.
+  logo: "https://www.smartestgaragedoors.com/smart-garage-doors-logo.webp",
+  /**
+   * Owner facts (2026-12-01): phones are answered 24/7; appointments are
+   * Sunday–Friday, 8am–5pm; closed Saturday (observant). `display` is the one
+   * visible line shown next to phone numbers.
+   */
+  hours: {
+    display: "Answering 24/7 · Appointments Sun–Fri 8–5",
+    appointmentDays: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+    appointmentOpens: "08:00",
+    appointmentCloses: "17:00",
+  },
   socialMedia: {
-    facebook: "https://www.facebook.com/smartgaragedoorss",
+    // One canonical Facebook URL sitewide (schema sameAs + visible links). The
+    // numeric profile URL is what the visible links already used.
+    // TODO(Dan): confirm this is the business Page (the old schema value
+    // facebook.com/smartgaragedoorss could not be checked — Facebook blocks bots).
+    facebook: "https://www.facebook.com/profile.php?id=61563773137785",
     instagram: "https://www.instagram.com/smartgaragedoorss/",
     // Existing business profiles verified September 9, 2026; not new listings.
     yelp: "https://www.yelp.com/biz/smart-garage-doors-queens-3",

@@ -1,6 +1,6 @@
-import { useState } from 'react';
+import { useState, useId } from 'react';
 import PricingNote from './PricingNote';
-import { mentionsPrice, fromPrice, PRICING } from '../../config/pricing';
+import { mentionsPrice, fromPrice, PRICING, serviceCallLine } from '../../config/pricing';
 import { getPlaceReviews, getCompanyReviews, type DisplayReview } from '../../data/googleReviewsExport';
 import Header from './Header';
 import Footer from './Footer';
@@ -8,19 +8,22 @@ import Breadcrumbs from '../seo/Breadcrumbs';
 import DynamicMetaTags from '../seo/DynamicMetaTags';
 import FAQSchema from '../seo/FAQSchema';
 import LocalBusinessSchema from '../seo/LocalBusinessSchema';
-import ServiceLinks from '../seo/ServiceLinks';
 import NearbyAreasSection from '../seo/NearbyAreasSection';
 import { buildCanonical } from '../../config/canonical';
 import { BUSINESS_INFO } from '../../config/business-info';
 import { getGuidesForLocation } from '../../data/locationBlogMap';
-import { getTechForLocation } from '../../data/techByLocation';
+import { getTeamForLocation } from '../../data/techByLocation';
 import RecentWork from './RecentWork';
 import LcpImagePreload from '../seo/LcpImagePreload';
 import { trackPhoneClick, trackBookNowClick } from '../../utils/analytics';
+import { getLocationContact } from '../../config/branchContacts';
+import HeroQuoteForm from '../conversion/HeroQuoteForm';
 
 export interface LocationNeighborhood {
   name: string;
   description: string;
+  /** Link to that town's own page, when one exists. */
+  href?: string;
 }
 
 export interface LocationReview {
@@ -88,6 +91,21 @@ export interface LocationPageTemplateProps {
 
   // Hero
   heroImage?: string;
+  /**
+   * A real local photo for the hero (e.g. the branch technician and van). When
+   * set it replaces `heroImage`. Rendered as <picture> with AVIF/WebP srcsets,
+   * explicit width/height, fetchpriority="high" and no lazy-loading (it is the
+   * LCP candidate).
+   */
+  heroPhoto?: {
+    src: string;
+    avifSrcSet?: string;
+    webpSrcSet?: string;
+    sizes?: string;
+    width: number;
+    height: number;
+    alt: string;
+  };
 
   // Location coordinates for service-area context; these are not business-office coordinates
   geo?: { latitude: number | string; longitude: number | string };
@@ -101,6 +119,7 @@ export interface LocationPageTemplateProps {
 
   // Optional
   mapEmbedUrl?: string;
+  /** @deprecated No longer rendered (replaced by the guarantees block, 2026-12-01). */
   comparisonRows?: Array<{ feature: string; ours: string }>;
 
   // Real job photos taken in this specific service area — unique per-page
@@ -133,14 +152,6 @@ const DEFAULT_ADVANTAGES: LocationAdvantage[] = [
   { icon: 'ri-price-tag-3-line',       title: 'Total-Price Quotes',        description: 'You get the full price — including any fees, surcharges, and applicable taxes — before we start.' },
   { icon: 'ri-medal-line',             title: 'Licensed & Insured',        description: 'Fully licensed, fully insured. You\'re protected on every job.' },
   { icon: 'ri-refresh-line',           title: '1-Year Warranty',           description: 'All parts and labor backed by a 1-year warranty. We stand behind our work.' },
-];
-
-const DEFAULT_COMPARISON: Array<{ feature: string; ours: string }> = [
-  { feature: 'Local Dispatch',        ours: 'Yes' },
-  { feature: 'Emergency Line',        ours: 'Available' },
-  { feature: 'Total-Price Quotes',    ours: 'Always' },
-  { feature: '1-Year Warranty',       ours: 'Included' },
-  { feature: 'Licensed in NY/NJ/CT',  ours: 'All Three' },
 ];
 
 // Starting prices shown on every location page — figures come only from
@@ -176,6 +187,9 @@ function Stars({ count = 5 }: { count?: number }) {
 
 function FAQAccordion({ faqs }: { faqs: LocationFAQ[] }) {
   const [open, setOpen] = useState<number | null>(null);
+  // Answers stay in the HTML (hidden while collapsed) so the prerendered page
+  // shows the same text as the FAQPage schema.
+  const faqUid = useId();
   return (
     <div className="space-y-3">
       {faqs.map((faq, i) => (
@@ -184,15 +198,14 @@ function FAQAccordion({ faqs }: { faqs: LocationFAQ[] }) {
             className="w-full text-left px-6 py-4 flex items-center justify-between gap-4 font-semibold text-gray-900 hover:bg-gray-50 transition-colors"
             onClick={() => setOpen(open === i ? null : i)}
             aria-expanded={open === i}
+            aria-controls={`${faqUid}-${i}`}
           >
             <span>{faq.question}</span>
             <i className={`ri-arrow-down-s-line text-xl text-orange-500 flex-shrink-0 transition-transform ${open === i ? 'rotate-180' : ''}`} aria-hidden="true" />
           </button>
-          {open === i && (
-            <div className="px-6 pb-5 text-gray-600 leading-relaxed border-t border-gray-100">
+          <div id={`${faqUid}-{i}`} hidden={open !== i} className="px-6 pb-5 text-gray-600 leading-relaxed border-t border-gray-100">
               <p className="pt-4">{faq.answer}</p>
             </div>
-          )}
         </div>
       ))}
     </div>
@@ -209,12 +222,12 @@ export default function LocationPageTemplate(props: LocationPageTemplateProps) {
     localIntroduction,
     recentJobsPeriod,
     heroImage,
+    heroPhoto,
     geo,
     neighborhoods, reviews, faqs,
     services = DEFAULT_SERVICES,
     advantages = DEFAULT_ADVANTAGES,
     mapEmbedUrl,
-    comparisonRows = DEFAULT_COMPARISON,
     phone = PHONE_DEFAULT,
     phoneTel = PHONE_TEL_DEFAULT,
     localJobPhotos,
@@ -226,6 +239,8 @@ export default function LocationPageTemplate(props: LocationPageTemplateProps) {
   const PHONE     = phone;
   const PHONE_TEL = phoneTel;
   const trust     = BUSINESS_INFO.trust;
+  // Branch contact for texts / WhatsApp (Suffern-area pages → the 845 line).
+  const localContact = getLocationContact(slug);
 
   // Reviews: ones that name a place in this area first, then the page's own
   // curated set (Suffern: its own profile), then company-wide Google reviews —
@@ -250,7 +265,7 @@ export default function LocationPageTemplate(props: LocationPageTemplateProps) {
 
   return (
     <div className="min-h-screen bg-white">
-      <LcpImagePreload href={heroImage} />
+      <LcpImagePreload href={heroPhoto ? undefined : heroImage} />
       <DynamicMetaTags
         title={metaTitle}
         description={metaDescription}
@@ -274,13 +289,36 @@ export default function LocationPageTemplate(props: LocationPageTemplateProps) {
 
       {/* ── HERO (premium ink/serif — matches homepage) ───────────── */}
       <section className="relative bg-[#161D29] text-white overflow-hidden">
-        {heroImage && (
-          <div
-            className="absolute inset-0 bg-cover bg-center opacity-25"
-            style={{ backgroundImage: `url('${heroImage}')` }}
+        {/* Hero photo: a real <img> (not a CSS background) so the browser finds it
+            while parsing — the LCP candidate, so eager + fetchpriority high. */}
+        {heroPhoto ? (
+          <picture>
+            {heroPhoto.avifSrcSet && <source type="image/avif" srcSet={heroPhoto.avifSrcSet} sizes={heroPhoto.sizes ?? '100vw'} />}
+            {heroPhoto.webpSrcSet && <source type="image/webp" srcSet={heroPhoto.webpSrcSet} sizes={heroPhoto.sizes ?? '100vw'} />}
+            <img
+              src={heroPhoto.src}
+              alt={heroPhoto.alt}
+              width={heroPhoto.width}
+              height={heroPhoto.height}
+              loading="eager"
+              decoding="async"
+              fetchPriority="high"
+              className="absolute inset-0 w-full h-full object-cover opacity-40"
+            />
+          </picture>
+        ) : heroImage ? (
+          <img
+            src={heroImage}
+            alt=""
             aria-hidden="true"
+            width={1280}
+            height={720}
+            loading="eager"
+            decoding="async"
+            fetchPriority="high"
+            className="absolute inset-0 w-full h-full object-cover opacity-25"
           />
-        )}
+        ) : null}
         {/* Ink scrim keeps the local hero photo legible */}
         <div
           className="absolute inset-0"
@@ -313,11 +351,14 @@ export default function LocationPageTemplate(props: LocationPageTemplateProps) {
             <p className="text-base md:text-xl text-gray-200 mb-4 md:mb-6 max-w-2xl mx-auto leading-relaxed line-clamp-3 md:line-clamp-none">
               {localIntroduction || 'Total-price quotes before work starts and a 1-year warranty on every job. Licensed & insured, with an emergency line for urgent repairs.'}
             </p>
-            {/* Featured offer — free written estimate */}
-            <div className="inline-flex items-center gap-3 mb-4 md:mb-8 px-5 py-2.5 rounded-full bg-[rgba(217,100,31,0.14)] border border-[rgba(232,145,90,0.45)]">
-              <span className="font-newsreader italic text-xl text-[#F2B98C] leading-none">Free</span>
-              <span className="text-sm font-semibold text-white">written estimate — total price incl. fees &amp; taxes</span>
-            </div>
+            {/* ONE pricing line (owner 2026-12-01): replaces the "Free written estimate"
+                pill and the "ask dispatch about any visit charge" line, which
+                contradicted each other. Policy text lives in pricing.ts (SERVICE_CALL). */}
+            <p className="inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-1 mb-4 md:mb-8 px-5 py-2.5 rounded-2xl md:rounded-full bg-[rgba(217,100,31,0.14)] border border-[rgba(232,145,90,0.45)] text-sm font-semibold text-white">
+              <span>Total price incl. fees &amp; taxes before any work</span>
+              <span className="text-[#F2B98C]" aria-hidden="true">·</span>
+              <span>{serviceCallLine()}</span>
+            </p>
             {/* Phones: Google rating directly above the call button. From md up the
                 same rating sits in the trust row under the buttons (unchanged). */}
             <p className="md:hidden flex items-center justify-center gap-1.5 mb-3 text-sm text-gray-200">
@@ -340,10 +381,14 @@ export default function LocationPageTemplate(props: LocationPageTemplateProps) {
                 className="inline-flex items-center justify-center gap-2 bg-white text-blue-900 px-8 py-4 rounded-xl font-bold text-lg hover:bg-gray-100 transition-colors shadow-lg"
               >
                 <i className="ri-calendar-line" aria-hidden="true" />
-                Request a Complimentary Estimate
+                Book a Service Visit
               </a>
             </div>
-            <p className="text-sm text-gray-300 mt-5 max-w-xl mx-auto">Ask dispatch about any diagnostic or visit charge before scheduling, including visits where no repair is needed.</p>
+            {/* Hours next to the phone (owner facts 2026-12-01) */}
+            <p className="flex items-center justify-center gap-1.5 text-sm text-gray-200 mt-4">
+              <i className="ri-time-line text-[#F2B98C]" aria-hidden="true" />
+              {BUSINESS_INFO.hours.display}
+            </p>
             {/* Trust row */}
             <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 mt-5 md:mt-7 text-sm text-gray-300">
               <span className="hidden md:flex items-center gap-1.5">
@@ -417,6 +462,46 @@ export default function LocationPageTemplate(props: LocationPageTemplateProps) {
           </div>
         </section>
       )}
+
+      {/* ── QUICK QUOTE FORM (owner 2026-12-01) ───────────────────────
+          Reuses HeroQuoteForm: same submitForm() pipeline as /book-now/, the
+          owner-approved SMS consent text, and generate_lead on success (which
+          Google Ads imports). Name + phone are the only hard requirements; the
+          "What's going on?" box takes the problem description. A photo goes by
+          text (sms:) — the form pipeline cannot take file uploads. */}
+      <section id="quote" className="py-8 md:py-12 bg-gray-50 border-b border-gray-100">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-2 gap-8 items-center">
+          <div className="order-2 md:order-1 text-center md:text-left">
+            <p className="text-lg text-gray-700 leading-relaxed mb-5">
+              Tell us what's wrong in {city} and we'll call or text you back with a total price, fees and taxes included, before any work is booked.
+            </p>
+            <a
+              href={`sms:${localContact.sms}`}
+              data-track-source={`location_quote_sms_${cityName}`}
+              className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-3 rounded-xl border-2 border-blue-900 text-blue-900 font-bold hover:bg-blue-50 transition-colors"
+            >
+              <i className="ri-camera-line text-lg" aria-hidden="true" />
+              Text us a photo of the door
+            </a>
+            <p className="mt-4 flex items-center justify-center md:justify-start gap-1.5 text-sm text-gray-600">
+              <i className="ri-time-line text-orange-500" aria-hidden="true" />
+              {BUSINESS_INFO.hours.display}
+            </p>
+          </div>
+          <div className="order-1 md:order-2">
+            <HeroQuoteForm
+              variant="light"
+              heading={`Get a Quote in ${city}`}
+              subheading="Name and phone are all we need. Add what's going on if you can."
+              formName={`Location Quote Form – ${city}, ${state}`}
+              formType="location_quote_form"
+              messageLabel="What's wrong with the door?"
+              messagePlaceholder="e.g. Spring snapped, door won't open"
+              submitLabel="Get My Quote"
+            />
+          </div>
+        </div>
+      </section>
 
       {/* ── SERVICES ──────────────────────────────────────────────── */}
       <section className="py-8 md:py-12 bg-white">
@@ -540,7 +625,64 @@ export default function LocationPageTemplate(props: LocationPageTemplateProps) {
 
       {/* ── MEET YOUR TECHNICIAN ──────────────────────────────────── */}
       {(() => {
-        const tech = getTechForLocation(slug);
+        // Branch pages with more than one technician (Suffern: Ben + Amad) show
+        // the whole team, so the job cards that credit Amad match the section.
+        const team = getTeamForLocation(slug);
+        if (team.length > 1) {
+          const onHomeBranch = team.some((t) => t.isHomePage);
+          return (
+            <section className="py-8 md:py-12 bg-blue-900 text-white">
+              <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div className="text-center mb-8">
+                  <p className="text-orange-400 font-semibold text-sm uppercase tracking-wide mb-1">
+                    Your {city} Technicians
+                  </p>
+                  <h2 className="text-2xl md:text-3xl font-bold">
+                    {onHomeBranch ? `Meet the ${city} Team` : 'Meet the Team Covering ' + city}
+                  </h2>
+                </div>
+                <div className="grid sm:grid-cols-2 gap-6">
+                  {team.map((t) => (
+                    <div key={t.name} className="flex items-start gap-4 rounded-2xl bg-white/5 border border-white/10 p-5">
+                      {t.photo ? (
+                        <img
+                          src={t.photo}
+                          alt={t.photoAlt || `${t.name}, Smart Garage Doors technician`}
+                          className="w-20 h-20 rounded-xl object-cover flex-shrink-0"
+                          width={80}
+                          height={80}
+                          loading="lazy"
+                        />
+                      ) : (
+                        <div className="w-20 h-20 rounded-xl bg-orange-500 flex items-center justify-center text-white text-3xl font-bold flex-shrink-0" aria-hidden="true">
+                          {t.initials}
+                        </div>
+                      )}
+                      <div>
+                        <h3 className="text-lg font-bold">{t.name}</h3>
+                        <p className="text-blue-100 text-sm leading-relaxed mt-1">{t.blurb}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+                <div className="text-center mt-8">
+                  <a
+                    href={`tel:${PHONE_TEL}`}
+                    onClick={() => trackPhoneClick(PHONE, `location_tech_${cityName}`)}
+                    className="inline-flex items-center gap-2 bg-orange-500 hover:bg-orange-600 text-white px-6 py-3 rounded-xl font-bold transition-colors"
+                  >
+                    <i className="ri-phone-fill" aria-hidden="true" />
+                    {`Call the ${onHomeBranch ? `${city} ` : ''}team — ${PHONE}`}
+                  </a>
+                  <p className="text-blue-200 text-sm mt-3">
+                    A real person answers — no call center, no phone tree.
+                  </p>
+                </div>
+              </div>
+            </section>
+          );
+        }
+        const tech = team[0] ?? null;
         if (!tech) return null;
         return (
           <section className="py-8 md:py-12 bg-blue-900 text-white">
@@ -599,16 +741,43 @@ export default function LocationPageTemplate(props: LocationPageTemplateProps) {
             </p>
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {neighborhoods.map((n, i) => (
-              <div key={i} className="bg-gray-50 rounded-xl p-5 border border-gray-100">
-                <h3 className="font-semibold text-gray-900 mb-2 flex items-center gap-2">
-                  <i className="ri-map-pin-2-fill text-orange-500" aria-hidden="true" />
-                  {n.name}
-                </h3>
-                <p className="text-gray-600 text-sm leading-relaxed">{n.description}</p>
-              </div>
-            ))}
+            {neighborhoods.map((n, i) => {
+              const body = (
+                <>
+                  <h3 className="font-semibold text-gray-900 mb-2 flex items-center gap-2">
+                    <i className="ri-map-pin-2-fill text-orange-500" aria-hidden="true" />
+                    {n.name}
+                  </h3>
+                  <p className="text-gray-600 text-sm leading-relaxed">{n.description}</p>
+                  {n.href && (
+                    <span className="mt-2 inline-block text-sm font-semibold text-blue-700">Garage door service in {n.name} →</span>
+                  )}
+                </>
+              );
+              return n.href ? (
+                <a key={i} href={n.href} className="block bg-gray-50 rounded-xl p-5 border border-gray-100 hover:border-orange-300 hover:bg-orange-50 transition-colors">
+                  {body}
+                </a>
+              ) : (
+                <div key={i} className="bg-gray-50 rounded-xl p-5 border border-gray-100">{body}</div>
+              );
+            })}
           </div>
+          {/* Branch map (lazy, below the fold) — only pages with their own profile pass one */}
+          {mapEmbedUrl && (
+            <div className="mt-8 h-72 lg:h-96 w-full overflow-hidden rounded-2xl border border-gray-200">
+              <iframe
+                src={mapEmbedUrl}
+                width="100%"
+                height="100%"
+                style={{ border: 0 }}
+                allowFullScreen
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                title={`Smart Garage Doors ${city}, ${state} on Google Maps`}
+              />
+            </div>
+          )}
         </div>
       </section>
 
@@ -756,39 +925,51 @@ export default function LocationPageTemplate(props: LocationPageTemplateProps) {
         </div>
       </section>
 
-      {/* ── COMPARISON TABLE ──────────────────────────────────────── */}
+      {/* ── OUR GUARANTEES (owner 2026-12-01: replaces the "How We Compare"
+          table whose competitor column only said "Varies"). Owner facts only. ── */}
       <section className="py-8 md:py-12 bg-white">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-10">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-8">
             <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-3">
-              How We Compare in {city}
+              What We Guarantee in {city}
             </h2>
           </div>
-          <div className="rounded-2xl overflow-x-auto border border-gray-200 shadow-sm">
-            <table className="w-full">
-              <thead>
-                <tr className="bg-blue-900 text-white text-sm">
-                  <th className="px-3 sm:px-6 py-4 text-left font-semibold">Feature</th>
-                  <th className="px-3 sm:px-6 py-4 text-center font-semibold">Smart Garage Doors</th>
-                  <th className="px-3 sm:px-6 py-4 text-center font-semibold text-gray-300">Typical Competitor</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-gray-100">
-                {comparisonRows.map((row, i) => (
-                  <tr key={i} className={i % 2 === 1 ? 'bg-gray-50' : 'bg-white'}>
-                    <td className="px-3 sm:px-6 py-4 font-medium text-gray-900 text-sm">{row.feature}</td>
-                    <td className="px-3 sm:px-6 py-4 text-center">
-                      <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-semibold bg-green-100 text-green-800">
-                        <i className="ri-check-line" aria-hidden="true" />
-                        {row.ours}
-                      </span>
-                    </td>
-                    <td className="px-3 sm:px-6 py-4 text-center text-gray-400 text-sm">Varies</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+          <ul className="grid sm:grid-cols-2 gap-4">
+            <li className="flex items-start gap-3 rounded-xl border border-gray-200 p-5">
+              <i className="ri-price-tag-3-line text-2xl text-orange-500 flex-shrink-0" aria-hidden="true" />
+              <span>
+                <strong className="block text-gray-900">One total price before any work</strong>
+                <span className="text-sm text-gray-600">Parts, labor, fees and taxes included in the quote you approve.</span>
+              </span>
+            </li>
+            <li className="flex items-start gap-3 rounded-xl border border-gray-200 p-5">
+              <i className="ri-refresh-line text-2xl text-orange-500 flex-shrink-0" aria-hidden="true" />
+              <span>
+                <strong className="block text-gray-900">1-year parts &amp; labor warranty</strong>
+                <span className="text-sm text-gray-600">On the work we do.</span>
+              </span>
+            </li>
+            <li className="flex items-start gap-3 rounded-xl border border-gray-200 p-5">
+              <i className="ri-shield-check-line text-2xl text-orange-500 flex-shrink-0" aria-hidden="true" />
+              <span>
+                <strong className="block text-gray-900">Licensed and registered in NY, NJ and CT</strong>
+                <span className="text-sm text-gray-600">{BUSINESS_INFO.licenses.map((l) => l.shortLabel).join(' · ')}</span>
+              </span>
+            </li>
+            <li className="flex items-start gap-3 rounded-xl border border-gray-200 p-5">
+              <i className="ri-phone-line text-2xl text-orange-500 flex-shrink-0" aria-hidden="true" />
+              <span>
+                <strong className="block text-gray-900">A person answers, day or night</strong>
+                <span className="text-sm text-gray-600">{BUSINESS_INFO.hours.display}. Closed Saturday.</span>
+              </span>
+            </li>
+          </ul>
+          <p className="text-center text-sm text-gray-600 mt-6">
+            Comparing companies? See how we stack up against{' '}
+            <a href="/vs-precision-garage-door/" className="font-semibold text-blue-700 underline underline-offset-2 hover:text-blue-900">Precision Garage Door</a>
+            {' '}and{' '}
+            <a href="/vs-overhead-door/" className="font-semibold text-blue-700 underline underline-offset-2 hover:text-blue-900">Overhead Door</a>.
+          </p>
         </div>
       </section>
 
@@ -805,24 +986,6 @@ export default function LocationPageTemplate(props: LocationPageTemplateProps) {
           {faqs.some((f) => mentionsPrice(f.answer)) && <PricingNote align="center" className="mt-6" />}
         </div>
       </section>
-
-      {/* ── MAP ───────────────────────────────────────────────────── */}
-      {mapEmbedUrl && (
-        <section className="py-0">
-          <div className="h-72 lg:h-96 w-full overflow-hidden">
-            <iframe
-              src={mapEmbedUrl}
-              width="100%"
-              height="100%"
-              style={{ border: 0 }}
-              allowFullScreen
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              title={`${city}, ${state} Service Area Map`}
-            />
-          </div>
-        </section>
-      )}
 
       {/* ── FINAL CTA ─────────────────────────────────────────────── */}
       <section className="py-8 md:py-12 bg-orange-500 text-white">
@@ -848,9 +1011,10 @@ export default function LocationPageTemplate(props: LocationPageTemplateProps) {
               className="inline-flex items-center justify-center gap-2 bg-orange-600 hover:bg-orange-700 text-white px-8 py-4 rounded-xl font-bold text-lg transition-colors shadow-lg border border-orange-400"
             >
               <i className="ri-calendar-line" aria-hidden="true" />
-              Request a Complimentary Estimate
+              Book a Service Visit
             </a>
           </div>
+          <p className="text-orange-100 text-sm mt-5">{BUSINESS_INFO.hours.display}</p>
         </div>
       </section>
 
@@ -885,11 +1049,9 @@ export default function LocationPageTemplate(props: LocationPageTemplateProps) {
       })()}
 
       <NearbyAreasSection currentPath={slug} cityName={cityName} />
-      <ServiceLinks
-        title={`Complete Garage Door Services in ${city}, ${state}`}
-        showDescription={true}
-        locationPath={slug}
-      />
+      {/* The generic "Complete Garage Door Services in {city}" list was cut
+          (owner 2026-12-01: thin repeated text). Service links stay in the
+          "Garage door services we offer" chips near the top of the page. */}
       <Footer />
     </div>
   );
