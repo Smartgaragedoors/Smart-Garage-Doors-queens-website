@@ -21,6 +21,7 @@ import { trackPhoneClick, trackBookNowClick } from '../../utils/analytics';
 export interface LocationNeighborhood {
   name: string;
   description: string;
+  href?: string; // optional link to that town's own page
 }
 
 export interface LocationReview {
@@ -599,15 +600,24 @@ export default function LocationPageTemplate(props: LocationPageTemplateProps) {
             </p>
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {neighborhoods.map((n, i) => (
-              <div key={i} className="bg-gray-50 rounded-xl p-5 border border-gray-100">
-                <h3 className="font-semibold text-gray-900 mb-2 flex items-center gap-2">
-                  <i className="ri-map-pin-2-fill text-orange-500" aria-hidden="true" />
-                  {n.name}
-                </h3>
-                <p className="text-gray-600 text-sm leading-relaxed">{n.description}</p>
-              </div>
-            ))}
+            {neighborhoods.map((n, i) => {
+              const body = (
+                <>
+                  <h3 className="font-semibold text-gray-900 mb-2 flex items-center gap-2">
+                    <i className="ri-map-pin-2-fill text-orange-500" aria-hidden="true" />
+                    {n.name}
+                  </h3>
+                  <p className="text-gray-600 text-sm leading-relaxed">{n.description}</p>
+                </>
+              );
+              return n.href ? (
+                <a key={i} href={n.href} className="block bg-gray-50 rounded-xl p-5 border border-gray-100 hover:border-orange-300 hover:bg-orange-50 transition-colors">
+                  {body}
+                </a>
+              ) : (
+                <div key={i} className="bg-gray-50 rounded-xl p-5 border border-gray-100">{body}</div>
+              );
+            })}
           </div>
         </div>
       </section>

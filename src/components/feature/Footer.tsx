@@ -24,6 +24,21 @@ function Footer() {
     { name: 'Stamford, CT', href: '/stamford-ct/' }
   ], []);
 
+  // Suffern-branch towns (owner brief 2026-12-01, Part 2).
+  const suffernTowns = useMemo(() => [
+    { name: 'Monsey', href: '/monsey-ny/' },
+    { name: 'Spring Valley', href: '/spring-valley-ny/' },
+    { name: 'New City', href: '/new-city-ny/' },
+    { name: 'Nanuet', href: '/nanuet-ny/' },
+    { name: 'Pearl River', href: '/pearl-river-ny/' },
+    { name: 'Chestnut Ridge', href: '/chestnut-ridge-ny/' },
+    { name: 'Pomona', href: '/pomona-ny/' },
+    { name: 'Nyack', href: '/nyack-ny/' },
+    { name: 'Monroe', href: '/monroe-ny/' },
+    { name: 'Mahwah, NJ', href: '/mahwah-nj/' },
+    { name: 'Ramsey, NJ', href: '/ramsey-nj/' },
+  ], []);
+
   const currentPath = routerLocation.pathname;
   const currentAddress = useMemo(() => {
     // Any branch that publishes an address (Suffern, Manhattan, ...) shows its own.
@@ -108,6 +123,15 @@ function Footer() {
                 </li>
               ))}
             </ul>
+            <h3 className="text-lg font-semibold mb-4 mt-6">Rockland &amp; North Jersey</h3>
+            <p className="text-sm leading-relaxed">
+              {suffernTowns.map((town, i) => (
+                <span key={town.href}>
+                  {i > 0 && <span className="text-gray-400" aria-hidden="true"> · </span>}
+                  <a href={town.href} className="text-gray-200 hover:text-orange-400 transition-colors">{town.name}</a>
+                </span>
+              ))}
+            </p>
             <h3 className="text-lg font-semibold mb-4 mt-6">Guides</h3>
             <ul className="space-y-2">
               <li><a href="/garage-door-replacement-cost-nassau-county/" className="text-gray-200 hover:text-orange-400 transition-colors">Nassau County Cost Guide</a></li>

@@ -1,6 +1,15 @@
 import LocationPageTemplate from '../../../components/feature/LocationPageTemplate';
 
 // Pearl River, NY — Rockland County (Town of Orangetown), directly on the NJ line.
+// 2026-12-01 (owner brief Part 2, "Pearl River if thin"): unsourced house-style claims
+// removed; local facts now sourced — Wikipedia "Pearl River, New York" (hamlet/CDP in
+// Orangetown, ZIP 10965; Pearl River station on the Pascack Valley Line; Blue Hill Plaza,
+// 1972; St. Patrick's Day parade), "NY 304" (starts at the NJ line in Pearl River); US
+// Census ACS 2020–2024 for CDP 3656902 (72.3% detached, 77.4% owner-occupied, median year
+// built 1961, 30.0% built in the 1950s, 12.9% before 1940); Orangetown "Projects that
+// Require a Building Permit" lists window & door replacement.
+// TODO(Dan): Pearl River keeps its own (551) line here. The brief says Suffern-area pages
+// use 845 everywhere — confirm which number Pearl River should show.
 // Phone: (551) 345-5592 — the dedicated Pearl River line, owner-confirmed
 // 2026-08-24. Passed as a prop so the CTAs, the tracking label, and the
 // LocalBusiness schema all match the number the customer actually dials.
@@ -23,20 +32,20 @@ export default function LocationPage() {
       heroImage="https://imagedelivery.net/qHBP5gILWOpC78ZgZPcRpg/251bb224-5425-49d4-7ab9-6fceaf7a3b00/hero"
       neighborhoods={[
         {
-          name: 'Village Center & Central Avenue',
-          description: 'The older core around the train station and Central Avenue — narrow driveways and single detached garages, often with original wood doors and a 7-foot opening. We size replacement doors and openers to fit the existing framing instead of forcing a standard kit.',
+          name: 'Downtown & Central Avenue',
+          description: "The older core around Central Avenue and Pearl River station on NJ Transit's Pascack Valley Line. About one Pearl River home in eight was built before 1940 (US Census), so some garages here were built for smaller doors — we measure the opening and framing before quoting.",
         },
         {
           name: 'Blue Hill',
-          description: 'The streets around Blue Hill Golf Course, where most homes are post-war colonials with attached two-car garages. Quiet belt-drive opener upgrades and insulated door replacements are the two jobs we do most here.',
+          description: 'The Blue Hill side of town, from Blue Hill Plaza (1972) to the residential streets nearby. Three in ten Pearl River homes went up in the 1950s (US Census), so many doors and openers here are on their second or third replacement.',
         },
         {
           name: 'Nauraushaun',
-          description: 'Split-levels and capes on the east side toward Orangeburg. Garages here are usually under living space, so opener noise and door insulation matter more than they do on a detached garage.',
+          description: 'The east side of Pearl River toward Orangeburg. Where a garage sits under or beside living space, opener noise and door insulation matter more — tell us how the garage is used and we will quote to fit.',
         },
         {
           name: 'Sickletown & Crooked Hill Road',
-          description: 'Longer sloped driveways off Sickletown and Crooked Hill mean doors take more weather and more debris in the tracks — rollers, cables, and bottom seals wear faster than average.',
+          description: 'The northern side of the hamlet along Sickletown Road and Crooked Hill Road, toward Nanuet.',
         },
         {
           name: 'Orangeburg & Blauvelt',
@@ -59,7 +68,7 @@ export default function LocationPage() {
         },
         {
           question: 'My Pearl River house has an old single detached garage — can you still fit a modern opener?',
-          answer: 'Almost always. Older village-center garages often have low headroom or a non-standard opening, which is why an off-the-shelf opener kit sometimes will not fit. We measure headroom, backroom, and the door height first, then quote the right opener — including low-headroom rail kits when the ceiling is tight.',
+          answer: 'Almost always. Older garages often have low headroom or a non-standard opening, which is why an off-the-shelf opener kit sometimes will not fit. We measure headroom, backroom, and the door height first, then quote the right opener — including low-headroom rail kits when the ceiling is tight.',
         },
         {
           question: 'Do you do commercial overhead and dock doors in Pearl River?',
@@ -67,7 +76,11 @@ export default function LocationPage() {
         },
         {
           question: 'Is an insulated garage door worth it in Rockland County?',
-          answer: 'If the garage is attached or has living space above it — common in the Nauraushaun and Blue Hill sections — yes. An insulated door meaningfully cuts how cold that room runs in January and how much opener noise carries upstairs. On a detached garage you use for storage, it usually is not worth the upgrade, and we will tell you so.',
+          answer: 'If the garage is attached or has living space above it, yes. An insulated door meaningfully cuts how cold that room runs in January and how much opener noise carries upstairs. On a detached garage you use for storage, it usually is not worth the upgrade, and we will tell you so.',
+        },
+        {
+          question: 'Do I need a permit to replace a garage door in Pearl River?',
+          answer: "The Town of Orangetown lists window and door replacement among projects that need a building permit; it does not name garage doors specifically. A repair doesn't change the opening. Before a full door replacement, check with the Orangetown building department.",
         },
         {
           question: 'What does garage door repair cost in Pearl River?',
@@ -79,7 +92,7 @@ export default function LocationPage() {
         },
         {
           question: 'Is Smart Garage Doors a good choice for garage door repair in Pearl River?',
-          answer: 'We are a licensed and insured company — NYC DCWP #2130164-DCWP and NJ HIC #13VH14195600 — with a 5.0★ average across our Google reviews, upfront total-price quotes, and a 1-year warranty on parts and labor. Call (551) 345-5592 and a dispatcher will check current availability for Pearl River.',
+          answer: 'We hold NYC DCWP license #2130164-DCWP, NJ HIC registration #13VH14195600 and CT HIC registration #HIC.0704479, with a 5.0★ average across our Google reviews, upfront total-price quotes, and a 1-year warranty on parts and labor. Call (551) 345-5592 and a dispatcher will check current availability for Pearl River.',
         },
       ]}
     />

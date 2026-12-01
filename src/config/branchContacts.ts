@@ -13,9 +13,24 @@ export const LOCATIONS = {
   manhattan: { id: 'manhattan', city: 'Manhattan, NY', path: '/manhattan-ny/', phone: '(929) 456-5610', phoneTel: '+19294565610', address: BUSINESS_INFO.addresses[3], mapsUrl: undefined },
 };
 
+/**
+ * Town pages served by the Suffern branch (Rockland, Orange and the NJ towns
+ * just across the line). They show the Suffern line and their schema points at
+ * the Suffern entity. Pearl River keeps its own line (LOCATIONS.pearlRiver).
+ */
+export const SUFFERN_AREA_SLUGS = [
+  'suffern-ny', 'monsey-ny', 'spring-valley-ny', 'new-city-ny', 'nanuet-ny',
+  'chestnut-ridge-ny', 'pomona-ny', 'nyack-ny', 'monroe-ny', 'mahwah-nj', 'ramsey-nj',
+];
+
+export function isSuffernAreaPath(pathname: string): boolean {
+  const key = pathname.replace(/^\/+|\/+$/g, '').split('/')[0] ?? '';
+  return SUFFERN_AREA_SLUGS.includes(key);
+}
+
 export function getLocationContact(pathname: string, search = '') {
   const context = pathname + ' ' + (new URLSearchParams(search).get('location') || '').toLowerCase();
-  if (context.includes('suffern')) return LOCATIONS.suffern;
+  if (context.includes('suffern') || isSuffernAreaPath(pathname)) return LOCATIONS.suffern;
   if (context.includes('pearl-river') || context.includes('pearl river')) return LOCATIONS.pearlRiver;
   if (context.includes('manhattan')) return LOCATIONS.manhattan;
   return LOCATIONS.queens;
