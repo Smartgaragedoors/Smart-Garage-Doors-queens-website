@@ -6,6 +6,54 @@ commit history so the log starts complete.)
 
 ---
 
+## 2026-12-01 — Owner CRO/SEO brief: location-page fixes + full-site audit (preview branch)
+
+Owner brief (pasted 2026-12-01) with business facts: phones answered 24/7,
+appointments Sun–Fri 8–5 (closed Saturday), techs Ben (Suffern) and Amad, NAP per
+location. Branch `feat/suffern-cro-audit-2026-12`, preview only until the owner
+approves; town drafts on `feat/rockland-town-pages-2026-12` (stacked).
+
+**Location pages (LocationPageTemplate, Suffern first):** one service-call line
+from `pricing.ts` `SERVICE_CALL` replaces "Free written estimate" + "ask dispatch
+about any visit charge" (contradiction); book button "Book a Service Visit"; hours
+line (`BUSINESS_INFO.hours`); hero is a real `<img>` (eager, fetchpriority high)
+plus a `heroPhoto` slot for AVIF/WebP srcsets; inline quote form (HeroQuoteForm,
+`location_quote_form`) with a "Text us a photo" `sms:` link — the form pipeline
+takes no file uploads; WhatsApp/SMS location-aware (`LOCATIONS[*].whatsapp/.sms`,
+`SUFFERN_AREA_SLUGS`); Suffern shows Ben + Amad ("Meet the Suffern Team"); Suffern
+GBP map in "Serving All of Suffern"; "How We Compare" table → guarantees block
+(owner facts only) linking the two vs pages; generic "Complete Garage Door Services
+in {city}" block removed. Branch schema: HomeAndConstructionBusiness (same @id),
+logo, geo (Census geocode of 31 Deerwood Rd); Suffern areaServed = Rockland,
+Orange, Westchester, Bergen, Passaic; Sun–Fri 08:00–17:00 hours. One Facebook URL.
+
+**Site-wide from the audit:** FAQ answers stay in the DOM (hidden) in all four FAQ
+accordions — 647 of 785 FAQPage answers were missing from raw HTML; opener page gets
+a visible FAQ; old spring/cable/maintenance forms (no lead event, no SMS consent)
+→ shared quote form (`service_quote_form`); homepage contact form gets the SMS
+consent box; prices back to `pricing.ts` (spring post, wood/custom doors, second
+opinion, Westchester/Nassau ranges); `/blog/garage-door-repair-cost-guide-2025/` →
+`/blog/garage-door-repair-cost-guide/` (301) and past years out of post titles;
+`/services/installation/` 301 → `/garage-door-installation/`; Spanish page
+`<html lang="es">` + hreflang pairs; breadcrumbs with trailing slash and "Town, ST"
+labels; noindex headers for /report/, /book-now/thank-you/, /lp/*; web vitals to GA4
+only; Pearl River footer no longer shows the Queens address.
+
+**Performance:** merged `perf/mobile-lcp-2026-11-gtag-early` (owner's pick) — tags
+deferred and never baked into prerendered HTML (fbevents.js and Clarity loaded twice
+before; events fired once). `vite.config.ts` manualChunks: `app-shared` for
+src/{components,config,utils,hooks,contexts,lib,data}, `blog-content` for blog
+bodies — /suffern-ny/ static JS 1,050 kB → 675 kB raw. Prerender 154 ok.
+
+**Not done / owner decisions:** service-call policy, WhatsApp on the 845 line,
+Pearl River 551 vs 845, Rockland/Westchester/Nassau county HIC licenses, Queens
+schema hours vs GBP "Open 24 hours", Google Ads click-conversion labels, bare-domain
+307 (Vercel domain setting), titles > 60 chars on ~120 pages, brand-orange contrast,
+chat widget a11y, privacy-policy SMS non-sharing line, CRM noindex. Full list in the
+owner report.
+
+---
+
 ## 2026-11-24 — Search Console gap pages: panel replacement, door styles, Manhattan springs
 
 Owner asked for pages for queries the site ranks for with no content behind

@@ -46,6 +46,9 @@ function Footer() {
       const address = contact.address;
       return `${address.streetAddress}, ${address.addressLocality}, ${address.addressRegion} ${address.postalCode}`;
     }
+    // A branch line with no published address (Pearl River's 551 line) must not
+    // pair with the Queens street address — that is a NAP mismatch (audit 2026-12-01).
+    if (contact.id !== 'queens') return null;
     if (currentPath.includes('brooklyn')) return '71st 12th Ave, Dyker Heights, Brooklyn, NY';
     return '141-24 70th Ave, Flushing, NY 11367';
   }, [currentPath, contact]);
@@ -167,10 +170,12 @@ function Footer() {
                   info@smartestgaragedoors.com
                 </a>
               </div>
-              <div className="flex items-start space-x-2">
-                <i className="ri-map-pin-fill text-orange-500 mt-1" aria-hidden="true"></i>
-                <span className="text-gray-200">{currentAddress}</span>
-              </div>
+              {currentAddress && (
+                <div className="flex items-start space-x-2">
+                  <i className="ri-map-pin-fill text-orange-500 mt-1" aria-hidden="true"></i>
+                  <span className="text-gray-200">{currentAddress}</span>
+                </div>
+              )}
             </div>
           </div>
         </div>
