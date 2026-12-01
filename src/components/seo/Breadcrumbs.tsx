@@ -112,9 +112,16 @@ export default function Breadcrumbs() {
       label = 'Scarsdale, NY';
     } else if (segment.includes('new-rochelle-ny')) {
       label = 'New Rochelle, NY';
+    } else if (segment === 'reparacion-de-puertas-de-garaje') {
+      label = 'Reparación de puertas de garaje';
+    } else if (/-(ny|nj|ct)$/.test(segment)) {
+      // Any other town page: "bayside-ny" → "Bayside, NY" (was "Bayside Ny").
+      const state = segment.slice(-2).toUpperCase();
+      label = segment.slice(0, -3).split('-').map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(' ') + `, ${state}`;
     }
 
-    breadcrumbs.push({ label, path: currentPath });
+    // Trailing slash matches the canonical URLs (no 308 hop, e.g. /blog → /blog/).
+    breadcrumbs.push({ label, path: `${currentPath}/` });
   });
 
   // Generate BreadcrumbList schema

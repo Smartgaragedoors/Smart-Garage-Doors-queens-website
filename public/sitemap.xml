@@ -71,11 +71,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.smartestgaragedoors.com/services/installation/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://www.smartestgaragedoors.com/vs-precision-garage-door/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -511,7 +506,7 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://www.smartestgaragedoors.com/blog/garage-door-repair-cost-guide-2025/</loc>
+    <loc>https://www.smartestgaragedoors.com/blog/garage-door-repair-cost-guide/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>

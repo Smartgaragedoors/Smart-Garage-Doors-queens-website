@@ -19,7 +19,7 @@ try {
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   await page.screenshot({path:join(tmpdir(),`sgd-blog-gallery-${width}.png`)});
  }
- for(const slug of ['garage-door-repair-cost-guide-2025','suffern-ny-garage-door-service','modern-glass-garage-door-install-queens','chain-drive-vs-belt-drive-opener']) {
+ for(const slug of ['garage-door-repair-cost-guide','suffern-ny-garage-door-service','modern-glass-garage-door-install-queens','chain-drive-vs-belt-drive-opener']) {
   await page.goto(origin+'/blog/'+slug+'/',{waitUntil:'networkidle0'});
   await page.waitForSelector('figure img');
   assert.equal(await page.$eval('figure img',n=>n.getAttribute('src')),manifest[slug].image);

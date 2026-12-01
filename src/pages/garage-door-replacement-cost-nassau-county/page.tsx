@@ -145,7 +145,7 @@ export default function GarageDoorReplacementCostNassauCountyPage() {
             "Yes — financing and 0% promotional options are available on door replacement projects. Many homeowners use it to step up from a basic steel door to an insulated or carriage-style door without changing their monthly budget much. Ask about current options when you call or book your free estimate.",
         },
       ]}
-      bottomLine="A new garage door in Nassau County runs anywhere from about $800 for a standard steel single to $10,000+ for custom wood or glass — but most homeowners start from $1,200 on a quality insulated door that's quieter, warmer, and better-looking than what it replaces. Text us photos of your current door and we'll give you a straight answer on what fits your home and exactly what it costs, before any work begins."
+      bottomLine="A new garage door in Nassau County starts from $800 for a standard steel single, with custom wood or glass priced on site — but most homeowners start from $1,200 on a quality insulated door that's quieter, warmer, and better-looking than what it replaces. Text us photos of your current door and we'll give you a straight answer on what fits your home and exactly what it costs, before any work begins."
       relatedLinks={{
         title: 'Nassau County Towns We Serve',
         links: [

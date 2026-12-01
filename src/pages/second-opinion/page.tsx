@@ -4,7 +4,7 @@ export default function SecondOpinionPage() {
   return (
     <GuidePageTemplate
       metaTitle="Garage Door Second Opinion | Before You Spend Thousands"
-      metaDescription="Told you need a whole new garage door or opener? Send us photos and the other quote — a real technician will tell you honestly whether a repair starting at $200 solves it or replacement genuinely makes sense. Free."
+      metaDescription="Told you need a whole new garage door or opener? Send us photos and the other quote — a real technician will tell you honestly whether a repair starting at $150 solves it or replacement genuinely makes sense. Free."
       keywords="garage door second opinion, do I really need a new garage door, garage door replacement second opinion, told I need new garage door, garage door quote too high"
       slug="/second-opinion/"
       heroImage="techDanSmiling"
@@ -15,7 +15,7 @@ export default function SecondOpinionPage() {
       whatsAppMessage="Hi! I was quoted for a garage door replacement and I'd like a second opinion. I can send photos and the quote."
       intro={[
         'It’s one of the most common calls we get: another company came out for a noisy door or a snapped spring, and the visit ended with a quote for a full door replacement or a brand-new opener. Sometimes that quote is right. Often, it isn’t.',
-        'Our second opinion is simple: send us photos of your door and the quote you were handed, and a real technician — not a salesperson — tells you what we actually see. If a repair starting at $200 solves it, we’ll say so and quote the repair. If the first company was right and replacement is the smart move, we’ll say that too, plainly, with the reasons.',
+        'Our second opinion is simple: send us photos of your door and the quote you were handed, and a real technician — not a salesperson — tells you what we actually see. If a repair starting at $150 solves it, we’ll say so and quote the repair. If the first company was right and replacement is the smart move, we’ll say that too, plainly, with the reasons.',
         'There’s no fee, no obligation, and no commission-driven incentive to talk you into the bigger ticket. We do this for homeowners across Queens, Brooklyn, Long Island, Westchester, Bergen County, and Fairfield County, and a lot of those second opinions end with a repair instead of a replacement.',
       ]}
       criteria={{

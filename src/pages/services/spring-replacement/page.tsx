@@ -1,15 +1,13 @@
 import { useState } from 'react';
 import Header from '../../../components/feature/Header';
 import Footer from '../../../components/feature/Footer';
-import Button from '../../../components/base/Button';
 import Breadcrumbs from '../../../components/seo/Breadcrumbs';
 import DynamicMetaTags from '../../../components/seo/DynamicMetaTags';
 import FAQSchema from '../../../components/seo/FAQSchema';
 import ServiceAreaLinks from '../../../components/seo/ServiceAreaLinks';
 import { useLocation } from '../../../contexts/LocationContext';
-import { submitForm } from '../../../utils/formSubmission';
+import HeroQuoteForm from '../../../components/conversion/HeroQuoteForm';
 import GuideLinks from '../../../components/seo/GuideLinks';
-import SpamTrap from '../../../components/conversion/SpamTrap';
 
 export default function SpringReplacementPage() {
   const { location, locationName, isLoading } = useLocation();
@@ -82,35 +80,6 @@ export default function SpringReplacementPage() {
     },
   ];
 
-  const handleContactSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    const formData = new FormData(e.currentTarget);
-    const data: Record<string, string> = {};
-    
-    for (const [key, value] of formData.entries()) {
-      data[key] = value.toString();
-    }
-
-    try {
-      const result = await submitForm(data, 'Spring Replacement Form');
-
-      if (result.success) {
-        if (result.usedFallback) {
-          setNotification({ type: 'fallback', message: 'Your email client should open. If it didn\'t, please call (914) 557-6816 to schedule.' });
-        } else {
-          setNotification({ type: 'success', message: 'Spring replacement request submitted! We will contact you to schedule service.' });
-        }
-        (e.target as HTMLFormElement).reset();
-        setTimeout(() => setNotification(null), 5000);
-      } else {
-        setNotification({ type: 'error', message: 'Failed to submit request. Please call us at (914) 557-6816' });
-        setTimeout(() => setNotification(null), 5000);
-      }
-    } catch (error) {
-      setNotification({ type: 'error', message: 'Failed to submit request. Please call us at (914) 557-6816' });
-      setTimeout(() => setNotification(null), 5000);
-    }
-  };
 
   return (
     <div className="min-h-screen bg-gray-50">
@@ -413,115 +382,17 @@ export default function SpringReplacementPage() {
             </p>
           </div>
 
-          <form onSubmit={handleContactSubmit} className="bg-gray-50 rounded-lg p-8" data-readdy-form>
-<SpamTrap />
-            <div className="grid md:grid-cols-2 gap-6 mb-6">
-              <div>
-                <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-2">
-                  Full Name *
-                </label>
-                <input
-                  type="text"
-                  id="name"
-                  name="name"
-                  required
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent"
-                />
-              </div>
-              <div>
-                <label htmlFor="phone" className="block text-sm font-medium text-gray-700 mb-2">
-                  Phone Number *
-                </label>
-                <input
-                  type="tel"
-                  id="phone"
-                  name="phone"
-                  required
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent"
-                />
-              </div>
-            </div>
-
-            <div className="mb-6">
-              <label htmlFor="address" className="block text-sm font-medium text-gray-700 mb-2">
-                Service Address *
-              </label>
-              <input
-                type="text"
-                id="address"
-                name="address"
-                required
-                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent"
-              />
-            </div>
-
-            <div className="grid md:grid-cols-2 gap-6 mb-6">
-              <div>
-                <label htmlFor="spring_type" className="block text-sm font-medium text-gray-700 mb-2">
-                  Spring Type *
-                </label>
-                <select
-                  id="spring_type"
-                  name="spring_type"
-                  required
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent pr-8"
-                >
-                  <option value="">Select Spring Type</option>
-                  <option value="torsion">Torsion Springs</option>
-                  <option value="extension">Extension Springs</option>
-                  <option value="not-sure">Not Sure</option>
-                </select>
-              </div>
-              <div>
-                <label htmlFor="urgency" className="block text-sm font-medium text-gray-700 mb-2">
-                  Service Urgency
-                </label>
-                <select
-                  id="urgency"
-                  name="urgency"
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent pr-8"
-                >
-                  <option value="">Select Urgency</option>
-                  <option value="emergency">Emergency - Door Not Working</option>
-                  <option value="urgent">Urgent</option>
-                  <option value="normal">Normal</option>
-                  <option value="preventive">Preventive - Planning Ahead</option>
-                </select>
-              </div>
-            </div>
-
-            <div className="mb-6">
-              <label htmlFor="problem_description" className="block text-sm font-medium text-gray-700 mb-2">
-                Problem Description *
-              </label>
-              <textarea
-                id="problem_description"
-                name="problem_description"
-                rows={4}
-                required
-                maxLength={500}
-                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-orange-500 focus:border-transparent"
-                placeholder="Describe what happened with your springs (loud bang, door won't open, visible damage, etc.)..."
-              ></textarea>
-            </div>
-
-            <div className="mb-6 p-4 bg-red-50 border border-red-200 rounded-lg">
-              <div className="flex items-start">
-                <i className="ri-alarm-warning-line text-red-600 mr-3 mt-1"></i>
-                <div>
-                  <h4 className="font-semibold text-red-800 mb-1">Safety Reminder</h4>
-                  <p className="text-red-700 text-sm">
-                    If your springs are broken, do not attempt to operate your garage door manually or with the opener. This can cause serious injury or further damage.
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            <Button type="submit" variant="primary" size="lg" className="w-full bg-orange-600 hover:bg-orange-700">
-              <i className="ri-tools-line mr-2"></i>
-              Schedule Spring Replacement
-            </Button>
-          </form>
+          {/* Shared quote form (2026-12-01): the old form recorded no lead and had no SMS consent text. */}
+          <HeroQuoteForm
+            variant="light"
+            heading="Get a Spring Replacement Quote"
+            subheading="Name and phone are all we need. We'll call or text you back with a total price, fees and taxes included."
+            formName="Spring Replacement Form"
+            formType="service_quote_form"
+            defaultService="spring-replacement"
+            messagePlaceholder="e.g. Loud bang, door won't open, spring looks split"
+            submitLabel="Get My Quote"
+          />
         </div>
       </section>
 

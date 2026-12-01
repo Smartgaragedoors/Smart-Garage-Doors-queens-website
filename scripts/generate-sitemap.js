@@ -71,7 +71,6 @@ const coreRoutes = [
   { path: '/opener-repair-installation/', priority: '0.8', changefreq: 'monthly' },
   { path: '/cable-roller-repair/', priority: '0.8', changefreq: 'monthly' },
   { path: '/maintenance/', priority: '0.8', changefreq: 'monthly' },
-  { path: '/services/installation/', priority: '0.8', changefreq: 'monthly' },
   // Competitor comparison pages
   { path: '/vs-precision-garage-door/', priority: '0.7', changefreq: 'monthly' },
   { path: '/vs-overhead-door/', priority: '0.7', changefreq: 'monthly' },
@@ -170,7 +169,7 @@ function extractServiceAreaRoutes() {
 // Blog posts (must match BLOG_POSTS in src/pages/blog/[slug]/page.tsx)
 const blogPosts = [
   { slug: 'signs-your-garage-door-spring-needs-replacement', priority: '0.7', changefreq: 'monthly' },
-  { slug: 'garage-door-repair-cost-guide-2025', priority: '0.7', changefreq: 'monthly' },
+  { slug: 'garage-door-repair-cost-guide', priority: '0.7', changefreq: 'monthly' },
   { slug: 'how-to-fix-garage-door-wont-close', priority: '0.7', changefreq: 'monthly' },
   { slug: 'winter-garage-door-maintenance-tips', priority: '0.7', changefreq: 'monthly' },
   { slug: 'emergency-garage-door-repair-guide', priority: '0.7', changefreq: 'monthly' },

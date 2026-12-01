@@ -82,9 +82,9 @@ const BLOG_POSTS: Record<string, {
       }
     ]
   },
-  'garage-door-repair-cost-guide-2025': {
-    title: "Garage Door Repair Cost Guide (2026): What Repairs Really Cost in NY, NJ & CT",
-    slug: 'garage-door-repair-cost-guide-2025',
+  'garage-door-repair-cost-guide': {
+    title: "Garage Door Repair Cost Guide: What Repairs Really Cost in NY, NJ & CT",
+    slug: 'garage-door-repair-cost-guide',
     description: "Updated 2026 garage door repair costs for the NY tri-state: springs, openers, cables, tracks, panels, and emergency calls — with the factors that move the price.",
     content: `
       <p><em>Updated August 2026.</em> This guide uses the same price ranges we publish on our <a href="/garage-door-repair/">garage door repair page</a> — parts, labor, and tax included — so the numbers here are what you'd actually see on an invoice, not a national average that doesn't apply to Queens, Long Island, or Bergen County.</p>
@@ -135,7 +135,7 @@ const BLOG_POSTS: Record<string, {
       <p><strong>Want a real number for your door?</strong> <a href="/photo-estimate/">Text us a photo</a> or call (914) 557-6816 — we'll tell you what it likely is and what it costs before a truck rolls. Serving Queens, Brooklyn, the Bronx, Long Island, Westchester, northern NJ, and Fairfield County, CT.</p>
     `,
     image: "/blog-images/garage-door-repair-cost-guide-2025.webp",
-    date: "2026-08-23",
+    date: "2026-12-01",
     category: "Cost Guide",
     readTime: "8 min read",
     author: "Smart Garage Doors Team",
@@ -502,7 +502,7 @@ const BLOG_POSTS: Record<string, {
     faqs: [
       {
         question: "How much does garage door opener repair cost?",
-        answer: "Opener repair costs typically range from $150 depending on the issue (starting price; total confirmed before work begins). Simple repairs like sensor alignment cost from $150, while motor repairs or circuit board replacement cost from $250. We provide free estimates before any work begins."
+        answer: "Opener repair costs typically range from $150 depending on the issue (starting price; total confirmed before work begins). Simple repairs like sensor alignment cost from $150, while motor or circuit-board work is quoted after diagnosis. We confirm one total price before any work begins."
       },
       {
         question: "Can I repair my garage door opener myself?",
@@ -515,16 +515,16 @@ const BLOG_POSTS: Record<string, {
     ]
   },
   'cost-of-garage-door-spring-replacement': {
-    title: "Cost of Garage Door Spring Replacement: Complete Pricing Guide 2025",
+    title: "Cost of Garage Door Spring Replacement: Complete Pricing Guide",
     slug: 'cost-of-garage-door-spring-replacement',
-    description: "Comprehensive guide to garage door spring replacement costs in 2025. Learn pricing factors, average costs by spring type, and how to get accurate estimates for your specific situation.",
+    description: "Comprehensive guide to garage door spring replacement costs. Learn pricing factors, average costs by spring type, and how to get accurate estimates for your specific situation.",
     content: `
       <h2>Understanding Garage Door Spring Replacement Costs</h2>
       <p>Garage door spring replacement is one of the most common and important garage door repairs. Springs are under extreme tension and are critical for safe door operation. Understanding replacement costs helps you budget appropriately and avoid surprises when your springs fail.</p>
       
-      <h2>Average Spring Replacement Costs in 2025</h2>
+      <h2>Average Spring Replacement Costs</h2>
       
-      <h3>Torsion Spring Replacement: from $250</h3>
+      <h3>Torsion Spring Replacement: from $175</h3>
       <p>Torsion springs are mounted above the door opening and are the most common type in modern garage doors. Replacement costs typically include:</p>
       <ul>
         <li><strong>Single Spring:</strong> From $250 for standard residential doors</li>
@@ -549,16 +549,16 @@ const BLOG_POSTS: Record<string, {
       <p>Larger, heavier doors require stronger (more expensive) springs. A single-car door (8x7 feet) costs less than a double-car door (16x7 feet) which may need two springs.</p>
       <ul>
         <li><strong>Single Car Door:</strong> Typically from $175</li>
-        <li><strong>Double Car Door:</strong> Typically from $300</li>
-        <li><strong>Oversized Doors:</strong> From $400 for custom or commercial sizes</li>
+        <li><strong>Double Car Door:</strong> Often needs two springs; quoted on site</li>
+        <li><strong>Oversized Doors:</strong> Custom or commercial sizes, quoted on site</li>
       </ul>
       
       <h3>2. Spring Type and Quality</h3>
       <p>Spring quality and cycle rating affect cost:</p>
       <ul>
         <li><strong>Standard Springs:</strong> 10,000 cycles, from $175</li>
-        <li><strong>High-Cycle Springs:</strong> 20,000+ cycles, from $300</li>
-        <li><strong>Commercial Grade:</strong> 30,000+ cycles, from $400</li>
+        <li><strong>High-Cycle Springs:</strong> 20,000+ cycles, quoted on site</li>
+        <li><strong>Commercial Grade:</strong> 30,000+ cycles, quoted on site</li>
       </ul>
       <p>Higher-quality springs cost more initially but last longer, providing better long-term value.</p>
       
@@ -666,7 +666,7 @@ const BLOG_POSTS: Record<string, {
     faqs: [
       {
         question: "How much does it cost to replace both garage door springs?",
-        answer: "Replacing both springs typically costs from $300 for a standard double-car door. This ensures balanced operation and prevents another failure soon after. While replacing just one broken spring costs less (from $175), replacing both is recommended for optimal performance and longevity."
+        answer: "Spring replacement starts from $175; a two-spring door is quoted on site once we see the springs. This ensures balanced operation and prevents another failure soon after. While replacing just one broken spring costs less (from $175), replacing both is recommended for optimal performance and longevity."
       },
       {
         question: "Why is garage door spring replacement so expensive?",
@@ -790,8 +790,8 @@ const BLOG_POSTS: Record<string, {
       <ul>
         <li><strong>Basic Steel Door:</strong> From $800</li>
         <li><strong>Insulated Steel Door:</strong> From $1,200</li>
-        <li><strong>Wood Door:</strong> From $1,500</li>
-        <li><strong>Custom/Designer Door:</strong> From $2,000</li>
+        <li><strong>Wood Door:</strong> From $2,500</li>
+        <li><strong>Custom/Designer Door:</strong> From $2,500</li>
       </ul>
       <p><strong>Rule of Thumb:</strong> If annual repair costs approach 50% of replacement cost, or if you've spent more than the cost of a new door on repairs over 2-3 years, replacement is usually more economical.</p>
       
@@ -918,13 +918,13 @@ const BLOG_POSTS: Record<string, {
     author: "Smart Garage Doors Team"
   },
   'garage-door-roller-replacement-cost': {
-    title: "Garage Door Roller Replacement Cost: Complete Guide 2025",
+    title: "Garage Door Roller Replacement Cost: Complete Guide",
     slug: 'garage-door-roller-replacement-cost',
-    description: "Everything you need to know about garage door roller replacement costs in 2025.",
+    description: "Everything you need to know about garage door roller replacement costs.",
     content: `
       <h2>Why Rollers Matter</h2>
       <p>Rollers allow the door to move smoothly along the tracks. Worn or damaged rollers cause noise, binding, and extra wear on the opener and tracks.</p>
-      <h2>Typical Costs in 2025</h2>
+      <h2>Typical Costs</h2>
       <p>Standard nylon roller replacement: from $150 for a single door. Heavy-duty or sealed steel rollers cost more. Labor is usually included in that range for a typical residential door.</p>
       <h2>When to Replace</h2>
       <p>Replace rollers if you see wear, chips, flat spots, or if the door is noisy or jerky. Replacing all rollers at once is recommended so wear is even.</p>
@@ -959,7 +959,7 @@ const BLOG_POSTS: Record<string, {
   },
   'queens-garage-door-repair-cost': REFRESHED_LOCAL_ARTICLES['queens-garage-door-repair-cost'],
   'brooklyn-garage-door-repair-cost': {
-    title: "Garage Door Repair Cost in Brooklyn NY 2025: Local Pricing Guide",
+    title: "Garage Door Repair Cost in Brooklyn NY: Local Pricing Guide",
     slug: 'brooklyn-garage-door-repair-cost',
     description: "Complete guide to garage door repair costs in Brooklyn with local pricing and service information.",
     content: `

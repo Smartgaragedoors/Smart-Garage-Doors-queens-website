@@ -493,6 +493,7 @@ const LEAD_FORM_TYPES = [
   'installation_quote_form',
   'opener_quote_form',
   'location_quote_form',
+  'service_quote_form',
   'commercial_lead_form',
   'emergency_garage_door_repair',
 ];

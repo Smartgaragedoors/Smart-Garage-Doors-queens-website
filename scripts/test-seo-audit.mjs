@@ -45,7 +45,7 @@ try {
  const img=await page.$('img[alt="Wood-grain raised-panel garage door with windows at an installation site"]');
  await img.evaluate(el=>el.scrollIntoView());
  await page.waitForFunction(()=>document.querySelector('img[alt="Wood-grain raised-panel garage door with windows at an installation site"]').naturalWidth>0);
- await visit('/services/installation/'); assert.equal(await page.$$eval('a[href="/services"]',n=>n.length),0);
+ // /services/installation/ now 301s to /garage-door-installation/ (vercel.json).
  await visit('/blog/'); const blog=(await schemas()).find(s=>s['@type']==='Blog');assert.equal(blog.blogPost.length,44);assert(blog.blogPost.every(p=>p.url && p.datePublished && p.author['@type']==='Organization'));
  for(const slug of ['queens-garage-door-repair-cost','suffern-ny-garage-door-service']) {
   await visit('/blog/'+slug+'/'); const s=(await schemas()).find(s=>s['@type']==='BlogPosting');assert.equal(s.dateModified,'2026-09-08'); assert.equal(s.author['@type'],'Organization');

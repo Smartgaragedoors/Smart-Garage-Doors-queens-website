@@ -185,6 +185,33 @@
       ]
     },
     {
+      "source": "/report/",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    },
+    {
+      "source": "/book-now/thank-you/",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    },
+    {
+      "source": "/lp/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    },
+    {
       "source": "/api/go/:slug",
       "headers": [
         {
@@ -595,6 +622,26 @@
     {
       "source": "/services/maintenance/",
       "destination": "/maintenance/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/garage-door-repair-cost-guide-2025",
+      "destination": "/blog/garage-door-repair-cost-guide/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/garage-door-repair-cost-guide-2025/",
+      "destination": "/blog/garage-door-repair-cost-guide/",
+      "permanent": true
+    },
+    {
+      "source": "/services/installation",
+      "destination": "/garage-door-installation/",
+      "permanent": true
+    },
+    {
+      "source": "/services/installation/",
+      "destination": "/garage-door-installation/",
       "permanent": true
     },
     {

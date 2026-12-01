@@ -91,7 +91,7 @@ export default function CommercialLeadForm() {
         Request a repair, maintenance plan, or backup vendor for your warehouse, service bays, or multiple locations.
       </p>
       <p className="text-sm text-gray-700 mb-4">
-        Door down now? <a href={`tel:${BUSINESS_INFO.phoneFormatted}`} onClick={() => trackPhoneClick('commercial_lead_form_urgent')} className="font-semibold underline">Call {BUSINESS_INFO.phone}</a> for current dispatch availability.
+        Door down now? <a href={`tel:${BUSINESS_INFO.phoneFormatted}`} onClick={() => trackPhoneClick(BUSINESS_INFO.phone, 'commercial_lead_form_urgent')} className="font-semibold underline">Call {BUSINESS_INFO.phone}</a> for current dispatch availability.
       </p>
       <a href="/downloads/smart-garage-doors-commercial-capabilities.pdf" target="_blank" rel="noopener noreferrer" onClick={() => trackEvent('commercial_capability_download', { category: 'Lead Generation', label: window.location.pathname })} className="inline-flex items-center min-h-11 text-sm font-semibold text-gray-700 underline mb-4">
         Download our commercial service overview (PDF)

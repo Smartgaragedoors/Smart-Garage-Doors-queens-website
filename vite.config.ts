@@ -132,6 +132,20 @@ export default defineConfig({
             // All other node_modules - smaller vendor libraries
             return 'vendor';
           }
+          // Blog post bodies (content/blog JSON + the loader) stay in their own
+          // chunk so only blog routes download them.
+          if (/[\\/]content[\\/]blog[\\/]/.test(id) || /contentBlogPosts/.test(id)) {
+            return 'blog-content';
+          }
+          // Shared app code gets ONE named chunk. Without this, Rollup folds a
+          // shared module into the first page chunk that imports it, and every
+          // page then statically loads other pages' chunks (audit 2026-12-01:
+          // /suffern-ny/ pulled in brooklyn → blog-slug → blog, 1,050 kB raw).
+          // src/data rides along (all files < 25 kB; the blog loader is caught above)
+          // — leaving it out made page chunks claim shared data and form cycles.
+          if (/[\\/]src[\\/](components|config|utils|hooks|contexts|lib|data)[\\/]/.test(id)) {
+            return 'app-shared';
+          }
           // Split large page components for better code splitting.
           // Capture the full path between "pages/" and the "page.tsx" filename so
           // nested per-item routes (service-areas/<city>, services/<service>) each

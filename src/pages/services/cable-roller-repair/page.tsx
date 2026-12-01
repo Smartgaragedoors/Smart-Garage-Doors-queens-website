@@ -1,6 +1,5 @@
 import Header from '../../../components/feature/Header';
 import Footer from '../../../components/feature/Footer';
-import Button from '../../../components/base/Button';
 import Breadcrumbs from '../../../components/seo/Breadcrumbs';
 import DynamicMetaTags from '../../../components/seo/DynamicMetaTags';
 import FAQSchema from '../../../components/seo/FAQSchema';
@@ -9,10 +8,9 @@ import { getCFImageUrl } from '../../../data/cloudflareImages';
 import RelatedServices from '../../../components/seo/RelatedServices';
 import ServiceAreaLinks from '../../../components/seo/ServiceAreaLinks';
 import { useLocation } from '../../../contexts/LocationContext';
-import { submitForm } from '../../../utils/formSubmission';
+import HeroQuoteForm from '../../../components/conversion/HeroQuoteForm';
 import { BUSINESS_INFO } from '../../../config/business-info';
 import GuideLinks from '../../../components/seo/GuideLinks';
-import SpamTrap from '../../../components/conversion/SpamTrap';
 
 export default function CableRollerRepairPage() {
   const { location, locationName, isLoading } = useLocation();
@@ -72,32 +70,6 @@ export default function CableRollerRepairPage() {
     },
   ];
 
-  const handleContactSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    const formData = new FormData(e.currentTarget);
-    const data: Record<string, string> = {};
-    
-    for (const [key, value] of formData.entries()) {
-      data[key] = value.toString();
-    }
-
-    try {
-      const result = await submitForm(data, 'Cable & Roller Repair Form');
-
-      if (result.success) {
-        if (result.usedFallback) {
-          alert('Your email client should open to send your request. If it didn\'t open, please call us at (914) 557-6816.');
-        } else {
-          alert('Cable and roller repair request submitted! We will contact you to schedule service.');
-        }
-        (e.target as HTMLFormElement).reset();
-      } else {
-        alert('Failed to submit request. Please call us at (914) 557-6816');
-      }
-    } catch (error) {
-      alert('Failed to submit request. Please call us at (914) 557-6816');
-    }
-  };
 
   return (
     <div className="min-h-screen bg-gray-50">
@@ -445,106 +417,17 @@ export default function CableRollerRepairPage() {
             </p>
           </div>
 
-          <form onSubmit={handleContactSubmit} className="bg-white rounded-lg p-8" data-readdy-form>
-<SpamTrap />
-            <div className="grid md:grid-cols-2 gap-6 mb-6">
-              <div>
-                <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-2">
-                  Full Name *
-                </label>
-                <input
-                  type="text"
-                  id="name"
-                  name="name"
-                  required
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-transparent"
-                />
-              </div>
-              <div>
-                <label htmlFor="phone" className="block text-sm font-medium text-gray-700 mb-2">
-                  Phone Number *
-                </label>
-                <input
-                  type="tel"
-                  id="phone"
-                  name="phone"
-                  required
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-transparent"
-                />
-              </div>
-            </div>
-
-            <div className="mb-6">
-              <label htmlFor="address" className="block text-sm font-medium text-gray-700 mb-2">
-                Service Address *
-              </label>
-              <input
-                type="text"
-                id="address"
-                name="address"
-                required
-                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-transparent"
-              />
-            </div>
-
-            <div className="grid md:grid-cols-2 gap-6 mb-6">
-              <div>
-                <label htmlFor="problem_type" className="block text-sm font-medium text-gray-700 mb-2">
-                  Problem Type *
-                </label>
-                <select
-                  id="problem_type"
-                  name="problem_type"
-                  required
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-transparent pr-8"
-                >
-                  <option value="">Select Problem</option>
-                  <option value="cable-repair">Cable Repair/Replacement</option>
-                  <option value="roller-replacement">Roller Replacement</option>
-                  <option value="track-repair">Track Repair/Alignment</option>
-                  <option value="hardware-replacement">Hardware Replacement</option>
-                  <option value="multiple-issues">Multiple Issues</option>
-                  <option value="not-sure">Not Sure - Need Inspection</option>
-                </select>
-              </div>
-              <div>
-                <label htmlFor="urgency" className="block text-sm font-medium text-gray-700 mb-2">
-                  Service Urgency
-                </label>
-                <select
-                  id="urgency"
-                  name="urgency"
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-transparent pr-8"
-                >
-                  <option value="">Select Urgency</option>
-                  <option value="emergency">Emergency - Door Not Working</option>
-                  <option value="urgent">Urgent</option>
-                  <option value="normal">Normal</option>
-                  <option value="maintenance">Preventive Maintenance</option>
-                </select>
-              </div>
-            </div>
-
-            <div className="mb-6">
-              <label htmlFor="description" className="block text-sm font-medium text-gray-700 mb-2">
-                Problem Description *
-              </label>
-              <textarea
-                id="description"
-                name="description"
-                rows={4}
-                required
-                maxLength={500}
-                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-teal-500 focus:border-transparent"
-                placeholder="Describe the issues you're experiencing with the garage door (noises, movement problems, visible damage, etc.)..."
-              ></textarea>
-            </div>
-
-            <Button type="submit" variant="primary" size="lg" className="w-full bg-teal-600 hover:bg-teal-700">
-              <i className="ri-tools-line mr-2"></i>
-              Schedule Cable & Roller Repair
-            </Button>
-          </form>
+          {/* Shared quote form (2026-12-01): the old form recorded no lead and had no SMS consent text. */}
+          <HeroQuoteForm
+            variant="light"
+            heading="Get a Cable & Roller Repair Quote"
+            subheading="Name and phone are all we need. We'll call or text you back with a total price, fees and taxes included."
+            formName="Cable & Roller Repair Form"
+            formType="service_quote_form"
+            defaultService="cable-roller-repair"
+            messagePlaceholder="e.g. Cable came off the drum, door hangs crooked"
+            submitLabel="Get My Quote"
+          />
         </div>
       </section>
 

@@ -26,7 +26,6 @@ const SpringReplacementPage = lazy(() => import('../pages/services/spring-replac
 const OpenerRepairPage = lazy(() => import('../pages/services/opener-repair/page').then(module => ({ default: module.default })));
 const CableRollerRepairPage = lazy(() => import('../pages/services/cable-roller-repair/page').then(module => ({ default: module.default })));
 const MaintenancePage = lazy(() => import('../pages/services/maintenance/page').then(module => ({ default: module.default })));
-const InstallationPage = lazy(() => import('../pages/services/installation/page').then(module => ({ default: module.default })));
 
 // Service area pages
 const BrooklynNYPage = lazy(() => import('../pages/service-areas/brooklyn-ny/page').then(module => ({ default: module.default })));
@@ -218,10 +217,8 @@ const routes: RouteObject[] = [
     path: '/maintenance/',
     element: <MaintenancePage />
   },
-  {
-    path: '/services/installation/',
-    element: <InstallationPage />
-  },
+  // /services/installation/ duplicated /garage-door-installation/ and had no
+  // internal links (audit 2026-12-01): 301 in vercel.json, route removed.
   
   // Service area pages with exact URLs
   {

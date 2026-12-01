@@ -3,6 +3,7 @@ import PricingNote from '../../components/feature/PricingNote';
 import Footer from '../../components/feature/Footer';
 import Breadcrumbs from '../../components/seo/Breadcrumbs';
 import DynamicMetaTags from '../../components/seo/DynamicMetaTags';
+import LanguageAlternates, { REPAIR_LANGUAGE_PAIR } from '../../components/seo/LanguageAlternates';
 import FAQSchema from '../../components/seo/FAQSchema';
 import { buildCanonical } from '../../config/canonical';
 import { BUSINESS_INFO } from '../../config/business-info';
@@ -32,7 +33,7 @@ import GuideLinks from '../../components/seo/GuideLinks';
 const SERVICIOS = [
   { icon: 'ri-loop-left-line', title: 'Resortes rotos', desc: 'Reemplazo de resortes de torsión y extensión — la falla más común. La puerta no abre o se siente muy pesada.' },
   { icon: 'ri-links-line', title: 'Cables y rodillos', desc: 'Cables deshilachados o reventados, rodillos gastados o atascados. Llámenos para confirmar la disponibilidad de citas.' },
-  { icon: 'ri-settings-4-line', title: 'Motores y openers', desc: 'Reparación e instalación de motores LiftMaster, Chamberlain, Genie y más — incluyendo modelos con WiFi.' },
+  { icon: 'ri-settings-4-line', title: 'Motores y abridores', desc: 'Reparación e instalación de motores LiftMaster, Chamberlain, Genie y más — incluyendo modelos con WiFi.' },
   { icon: 'ri-alert-line', title: 'Puerta fuera de riel', desc: 'Puerta torcida, atascada o fuera de su riel. No intente forzarla — llámenos y la dejamos funcionando con seguridad.' },
   { icon: 'ri-door-open-line', title: 'Instalación de puertas nuevas', desc: 'Puertas de acero, aisladas, estilo carruaje y modernas — medimos, cotizamos por escrito e instalamos.' },
   { icon: 'ri-building-2-line', title: 'Puertas comerciales', desc: 'Cortinas enrollables, puertas de almacén y muelles de carga para negocios, bodegas y edificios.' },
@@ -84,6 +85,7 @@ export default function ReparacionPuertasGarajePage() {
 
   return (
     <div className="min-h-screen bg-white" lang="es">
+      <LanguageAlternates lang="es" alternates={REPAIR_LANGUAGE_PAIR} />
       <DynamicMetaTags
         title="Reparación de Puertas de Garaje | NY · NJ · CT | En Español"
         description="Reparación de puertas de garaje en español — resortes, motores, cables y puertas que no cierran. Servicio en NY, NJ y CT. Precios claros. Llame o escriba por WhatsApp."
@@ -113,7 +115,7 @@ export default function ReparacionPuertasGarajePage() {
               style={{ boxShadow: '0 0 0 4px rgba(63,174,114,0.25)' }}
               aria-hidden="true"
             />
-            Se Habla Español · Con Licencia y Seguro
+            Se habla español · Con licencia y seguro
           </p>
           <h1 className="font-newsreader font-medium text-4xl md:text-5xl lg:text-6xl mb-4 leading-[1.05] tracking-[-0.02em]">
             Reparación de Puertas de Garaje
@@ -152,7 +154,7 @@ export default function ReparacionPuertasGarajePage() {
               className="inline-flex items-center justify-center gap-2 bg-green-600 hover:bg-green-700 text-white px-8 py-4 rounded-xl font-bold text-lg transition-colors shadow-lg"
             >
               <i className="ri-whatsapp-line" aria-hidden="true" />
-              WhatsApp en Español
+              WhatsApp en español
             </a>
           </div>
           <p className="flex flex-wrap justify-center items-center gap-x-3 gap-y-1 mt-5 text-[13px] md:text-sm text-[#cdd9ea]">

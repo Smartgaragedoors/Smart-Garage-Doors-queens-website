@@ -1,5 +1,5 @@
 import Header from '../../../components/feature/Header';
-import { PRICING, fromPrice } from '../../../config/pricing';
+import { PRICING, fromPrice, serviceCallLine } from '../../../config/pricing';
 import Footer from '../../../components/feature/Footer';
 import Breadcrumbs from '../../../components/seo/Breadcrumbs';
 import DynamicMetaTags from '../../../components/seo/DynamicMetaTags';
@@ -32,7 +32,7 @@ export default function OpenerRepair() {
   const faqs = [
     {
       question: `How much does garage door opener repair cost in ${displayLocation}?`,
-      answer: `Opener repair costs depend on what's wrong — sensor alignment and remote programming are simpler jobs, while motor or circuit board replacement involves more parts and labor. We provide a free on-site diagnosis and a clear quote before starting any work, so you know the full cost upfront. Call us to describe the issue and we can give you a general estimate.`,
+      answer: `Opener repair costs depend on what's wrong — sensor alignment and remote programming are simpler jobs, while motor or circuit board replacement involves more parts and labor. We diagnose it on site and give you one total price, fees and taxes included, before starting any work (${serviceCallLine()}). Call us to describe the issue and we can give you a general estimate.`,
     },
     {
       question: 'What types of garage door openers do you repair?',
@@ -399,6 +399,26 @@ export default function OpenerRepair() {
                 <i className="ri-calendar-line mr-2" aria-hidden="true"></i>
                 Schedule Repair
               </a>
+            </div>
+          </div>
+        </section>
+
+        {/* Visible FAQ (2026-12-01): the FAQPage schema above had no visible
+            counterpart on this page. Native <details> keeps every answer in the
+            prerendered HTML and works with the keyboard. */}
+        <section className="py-8 md:py-12 bg-gray-50">
+          <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-6 text-center">Opener Repair &amp; Installation FAQ</h2>
+            <div className="space-y-3">
+              {faqs.map((faq) => (
+                <details key={faq.question} className="group bg-white rounded-xl border border-gray-200 overflow-hidden">
+                  <summary className="cursor-pointer list-none px-6 py-4 flex items-center justify-between gap-4 font-semibold text-gray-900 hover:bg-gray-50">
+                    <span>{faq.question}</span>
+                    <i className="ri-arrow-down-s-line text-xl text-orange-500 flex-shrink-0 transition-transform group-open:rotate-180" aria-hidden="true" />
+                  </summary>
+                  <p className="px-6 pb-5 pt-4 text-gray-600 leading-relaxed border-t border-gray-100">{faq.answer}</p>
+                </details>
+              ))}
             </div>
           </div>
         </section>

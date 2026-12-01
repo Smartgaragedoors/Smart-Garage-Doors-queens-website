@@ -29,7 +29,7 @@ export default function GarageDoorInstallationNewYorkPage() {
   const faqs = [
     {
       question: 'How much does garage door installation cost in New York?',
-      answer: 'New garage door installation in New York starts from $800, depending on door size, material, style, and features. Single-car steel doors start from $800; premium double-car doors with windows, insulation, and custom features from $1,800; wood doors from $1,500. Those are starting prices — your total, with parts, labor, and applicable taxes included, is confirmed with a free on-site estimate and a detailed price breakdown before any work begins.',
+      answer: 'New garage door installation in New York starts from $800, depending on door size, material, style, and features. Single-car steel doors start from $800; premium double-car doors with windows, insulation, and custom features from $1,800; wood or carriage-style doors from $2,500. Those are starting prices — your total, with parts, labor, and applicable taxes included, is confirmed with a free on-site estimate and a detailed price breakdown before any work begins.',
     },
     {
       question: 'How long does garage door installation take?',

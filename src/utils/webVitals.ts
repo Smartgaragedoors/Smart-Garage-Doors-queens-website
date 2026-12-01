@@ -1,5 +1,6 @@
 // Web Vitals tracking for performance monitoring
 import { onCLS, onINP, onLCP, onFCP, onTTFB } from 'web-vitals';
+import { GA_MEASUREMENT_ID } from './analytics';
 
 interface WebVitalsMetric {
   value: number;
@@ -15,8 +16,10 @@ function sendToAnalytics(metric: WebVitalsMetric) {
     return;
   }
 
-  // Send to Google Analytics
+  // Send to GA4 only. Without send_to the Google tag also forwarded these to
+  // both Google Ads accounts (~12 extra beacons per page, audit 2026-12-01).
   window.gtag('event', metric.name, {
+    send_to: GA_MEASUREMENT_ID,
     event_category: 'Web Vitals',
     event_label: metric.id,
     value: Math.round(metric.name === 'CLS' ? metric.value * 1000 : metric.value),

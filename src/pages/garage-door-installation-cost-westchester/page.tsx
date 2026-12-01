@@ -145,7 +145,7 @@ export default function GarageDoorInstallationCostWestchesterPage() {
             "Yes — financing and 0% promotional options are available on installation projects. It's a common route for homeowners moving up to an insulated triple-layer or carriage-style door. Ask about current options when you call or book your free estimate.",
         },
       ]}
-      bottomLine="In Westchester County, a new garage door runs from about $800 for a standard steel single to $10,000+ for true custom work — with most homeowners landing from $1,200 for a quality insulated door, or from $2,500 for a carriage-style door that suits the county's classic architecture. Text us photos of your garage and we'll tell you exactly what fits and exactly what it costs, upfront, before any work begins."
+      bottomLine="In Westchester County, a new garage door starts from $800 for a standard steel single, with true custom work priced on site — most homeowners land from $1,200 for a quality insulated door, or from $2,500 for a carriage-style door that suits the county's classic architecture. Text us photos of your garage and we'll tell you exactly what fits and exactly what it costs, upfront, before any work begins."
       relatedLinks={{
         title: 'Westchester Towns We Serve',
         links: [

@@ -4,6 +4,7 @@ import { PRICING, fromPrice } from '../../config/pricing';
 import Footer from '../../components/feature/Footer';
 import Breadcrumbs from '../../components/seo/Breadcrumbs';
 import DynamicMetaTags from '../../components/seo/DynamicMetaTags';
+import LanguageAlternates, { REPAIR_LANGUAGE_PAIR } from '../../components/seo/LanguageAlternates';
 import FAQSchema from '../../components/seo/FAQSchema';
 import RelatedServices from '../../components/seo/RelatedServices';
 import ServiceAreaLinks from '../../components/seo/ServiceAreaLinks';
@@ -75,6 +76,7 @@ export default function GarageDoorRepairPage() {
   return (
     <div className="min-h-screen bg-white">
       <LcpImagePreload href={getCFImageUrl(getCloudflareImage('techBenCable').id, 'hero')} />
+      <LanguageAlternates lang="en" alternates={REPAIR_LANGUAGE_PAIR} />
       <DynamicMetaTags 
         title={`Garage Door Repair NY NJ CT | Free Estimate Upfront`}
         description={`Free on-site estimate — know the exact price before we start. ${BUSINESS_INFO.aggregateRating.ratingValue}★ (${BUSINESS_INFO.aggregateRating.reviewCount} reviews). Spring, opener & emergency repair across NY, NJ & CT. Licensed & insured.`}
@@ -93,19 +95,7 @@ export default function GarageDoorRepairPage() {
             "name": "Garage Door Repair Services",
             "description": "Professional garage door repair services in NY, NJ & CT. Licensed technicians, all brands.",
             "url": buildCanonical('/garage-door-repair'),
-            "provider": {
-              "@type": "LocalBusiness",
-              "name": "Smart Garage Doors",
-              "telephone": "+19145576816",
-              "address": {
-                "@type": "PostalAddress",
-                "streetAddress": "141-24 70th Ave",
-                "addressLocality": "Flushing",
-                "addressRegion": "NY",
-                "postalCode": "11367",
-                "addressCountry": "US"
-              }
-            },
+            "provider": { "@id": "https://www.smartestgaragedoors.com/#organization" },
             "serviceType": "Garage Door Repair",
             "areaServed": [
               {

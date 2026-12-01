@@ -14,6 +14,9 @@ function Contact() {
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'fallback' | 'error'>('idle');
+  // TCPA SMS consent (2026-12-01): this form collects a phone number but had no
+  // consent box. Optional and unchecked, same wording as book-now/HeroQuoteForm.
+  const [smsConsent, setSmsConsent] = useState(false);
 
   const handleSubmit = useCallback(async (e: React.FormEvent) => {
     e.preventDefault();
@@ -21,7 +24,10 @@ function Contact() {
     setSubmitStatus('idle');
 
     try {
-      const result = await submitForm(formData, 'Contact Form');
+      const result = await submitForm(
+        { ...formData, smsConsent: smsConsent ? 'Yes (opted in to SMS)' : 'No' },
+        'Contact Form'
+      );
 
       if (result.usedFallback) {
         setSubmitStatus('fallback');
@@ -37,7 +43,7 @@ function Contact() {
     } finally {
       setIsSubmitting(false);
     }
-  }, [formData]);
+  }, [formData, smsConsent]);
 
   const handleChange = useCallback((e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     setFormData(prev => ({
@@ -231,11 +237,30 @@ function Contact() {
               )}
 
               {submitStatus === 'error' && (
-                <div className="bg-red-50 border border-red-200 text-red-800 px-4 py-3 rounded-lg">
+                <div className="bg-red-50 border border-red-200 text-red-800 px-4 py-3 rounded-lg" role="alert">
                   <p className="font-semibold">Something went wrong.</p>
-                  <p className="text-sm">Please try again or call us directly.</p>
+                  <p className="text-sm">
+                    Please try again or call us at{' '}
+                    <a href={`tel:${BUSINESS_INFO.phoneFormatted}`} className="underline font-semibold">{BUSINESS_INFO.phone}</a>.
+                  </p>
                 </div>
               )}
+
+              {/* SMS consent — identical wording to book-now/HeroQuoteForm (owner-approved 2026-06-23). */}
+              <label className="flex items-start gap-2.5 text-[11px] leading-snug text-gray-500">
+                <input
+                  type="checkbox"
+                  checked={smsConsent}
+                  onChange={(e) => setSmsConsent(e.target.checked)}
+                  className="mt-0.5 h-4 w-4 shrink-0 rounded border-gray-400 text-orange-500 focus:ring-orange-500"
+                />
+                <span>
+                  By checking this box, I agree to receive text messages from Smartest Garage
+                  Doors about my service request at the number provided. Message frequency varies.
+                  Msg &amp; data rates may apply. Reply STOP to opt out, HELP for help. Consent is
+                  not a condition of purchase.
+                </span>
+              </label>
 
               <button
                 type="submit"

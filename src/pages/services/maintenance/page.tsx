@@ -9,10 +9,9 @@ import FAQSchema from '../../../components/seo/FAQSchema';
 import RelatedServices from '../../../components/seo/RelatedServices';
 import ServiceAreaLinks from '../../../components/seo/ServiceAreaLinks';
 import { useLocation } from '../../../contexts/LocationContext';
-import { submitForm } from '../../../utils/formSubmission';
+import HeroQuoteForm from '../../../components/conversion/HeroQuoteForm';
 import { BUSINESS_INFO } from '../../../config/business-info';
 import GuideLinks from '../../../components/seo/GuideLinks';
-import SpamTrap from '../../../components/conversion/SpamTrap';
 
 export default function MaintenancePage() {
   const { location, locationName, isLoading } = useLocation();
@@ -53,31 +52,6 @@ export default function MaintenancePage() {
     },
   ];
 
-  const handleContactSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    const formData = new FormData(e.currentTarget);
-    const data: Record<string, string> = {};
-    
-    for (const [key, value] of formData.entries()) {
-      data[key] = value.toString();
-    }
-
-    try {
-      const result = await submitForm(data, 'Maintenance Form');
-
-      if (result.success) {
-        setNotification({ type: 'success', message: 'Maintenance plan request submitted! We will contact you to schedule your service.' });
-        (e.target as HTMLFormElement).reset();
-        setTimeout(() => setNotification(null), 5000);
-      } else {
-        setNotification({ type: 'error', message: 'Failed to submit request. Please call us at (914) 557-6816' });
-        setTimeout(() => setNotification(null), 5000);
-      }
-    } catch (error) {
-      setNotification({ type: 'error', message: 'Failed to submit request. Please call us at (914) 557-6816' });
-      setTimeout(() => setNotification(null), 5000);
-    }
-  };
 
   return (
     <div className="min-h-screen bg-gray-50">
@@ -432,115 +406,17 @@ export default function MaintenancePage() {
             </p>
           </div>
 
-          <form onSubmit={handleContactSubmit} className="bg-white rounded-lg p-8" data-readdy-form>
-<SpamTrap />
-            <div className="grid md:grid-cols-2 gap-6 mb-6">
-              <div>
-                <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-2">
-                  Full Name *
-                </label>
-                <input
-                  type="text"
-                  id="name"
-                  name="name"
-                  required
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent"
-                />
-              </div>
-              <div>
-                <label htmlFor="phone" className="block text-sm font-medium text-gray-700 mb-2">
-                  Phone Number *
-                </label>
-                <input
-                  type="tel"
-                  id="phone"
-                  name="phone"
-                  required
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent"
-                />
-              </div>
-            </div>
-
-            <div className="mb-6">
-              <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-2">
-                Email Address
-              </label>
-              <input
-                type="email"
-                id="email"
-                name="email"
-                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent"
-              />
-            </div>
-
-            <div className="mb-6">
-              <label htmlFor="address" className="block text-sm font-medium text-gray-700 mb-2">
-                Service Address *
-              </label>
-              <input
-                type="text"
-                id="address"
-                name="address"
-                required
-                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent"
-              />
-            </div>
-
-            <div className="grid md:grid-cols-2 gap-6 mb-6">
-              <div>
-                <label htmlFor="plan" className="block text-sm font-medium text-gray-700 mb-2">
-                  Maintenance Plan *
-                </label>
-                <select
-                  id="plan"
-                  name="plan"
-                  required
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent pr-8"
-                >
-                  <option value="">Select Plan</option>
-                  <option value="basic">Basic Plan - from $99/year</option>
-                  <option value="premium">Premium Plan - from $179/year</option>
-                  <option value="elite">Elite Plan - from $299/year</option>
-                </select>
-              </div>
-              <div>
-                <label htmlFor="door_age" className="block text-sm font-medium text-gray-700 mb-2">
-                  Door Age
-                </label>
-                <select
-                  id="door_age"
-                  name="door_age"
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent pr-8"
-                >
-                  <option value="">Select Age</option>
-                  <option value="new">Less than 1 year</option>
-                  <option value="1-3">1-3 years</option>
-                  <option value="3-5">3-5 years</option>
-                  <option value="5-10">5-10 years</option>
-                  <option value="10+">Over 10 years</option>
-                </select>
-              </div>
-            </div>
-
-            <div className="mb-6">
-              <label htmlFor="notes" className="block text-sm font-medium text-gray-700 mb-2">
-                Additional Notes
-              </label>
-              <textarea
-                id="notes"
-                name="notes"
-                rows={4}
-                maxLength={500}
-                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent"
-                placeholder="Any specific concerns or requests for your maintenance service..."
-              ></textarea>
-            </div>
-
-            <Button type="submit" variant="primary" size="lg" className="w-full bg-green-600 hover:bg-green-700">
-              <i className="ri-calendar-check-line mr-2"></i>
-              Schedule Maintenance Service
-            </Button>
-          </form>
+          {/* Shared quote form (2026-12-01): the old form recorded no lead and had no SMS consent text. */}
+          <HeroQuoteForm
+            variant="light"
+            heading="Get a Maintenance Quote"
+            subheading="Name and phone are all we need. We'll call or text you back with a total price, fees and taxes included."
+            formName="Maintenance Form"
+            formType="service_quote_form"
+            defaultService="maintenance"
+            messagePlaceholder="e.g. Door is noisy, want a yearly tune-up"
+            submitLabel="Get My Quote"
+          />
         </div>
       </section>
 

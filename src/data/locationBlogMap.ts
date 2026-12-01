@@ -8,7 +8,7 @@ export interface BlogGuideLink {
 }
 
 const GENERAL_GUIDES: BlogGuideLink[] = [
-  { slug: 'garage-door-repair-cost-guide-2025', title: 'Garage Door Repair Cost Guide' },
+  { slug: 'garage-door-repair-cost-guide', title: 'Garage Door Repair Cost Guide' },
   { slug: 'signs-your-garage-door-spring-needs-replacement', title: 'Signs Your Spring Needs Replacement' },
   { slug: 'emergency-garage-door-repair-guide', title: 'Emergency Garage Door Repair Guide' },
 ];
