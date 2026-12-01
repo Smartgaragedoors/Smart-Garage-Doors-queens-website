@@ -61,6 +61,14 @@ export const existingLocations: Location[] = [
   { slug: 'yonkers-ny', city: 'Yonkers', state: 'New York', stateAbbr: 'NY', county: 'Westchester County' },
   { slug: 'suffern-ny', city: 'Suffern', state: 'New York', stateAbbr: 'NY', county: 'Rockland County' },
   { slug: 'pearl-river-ny', city: 'Pearl River', state: 'New York', stateAbbr: 'NY', county: 'Rockland County' },
+  { slug: 'monsey-ny', city: 'Monsey', state: 'New York', stateAbbr: 'NY', county: 'Rockland County' },
+  { slug: 'spring-valley-ny', city: 'Spring Valley', state: 'New York', stateAbbr: 'NY', county: 'Rockland County' },
+  { slug: 'new-city-ny', city: 'New City', state: 'New York', stateAbbr: 'NY', county: 'Rockland County' },
+  { slug: 'nanuet-ny', city: 'Nanuet', state: 'New York', stateAbbr: 'NY', county: 'Rockland County' },
+  { slug: 'chestnut-ridge-ny', city: 'Chestnut Ridge', state: 'New York', stateAbbr: 'NY', county: 'Rockland County' },
+  { slug: 'pomona-ny', city: 'Pomona', state: 'New York', stateAbbr: 'NY', county: 'Rockland County' },
+  { slug: 'nyack-ny', city: 'Nyack', state: 'New York', stateAbbr: 'NY', county: 'Rockland County' },
+  { slug: 'monroe-ny', city: 'Monroe', state: 'New York', stateAbbr: 'NY', county: 'Orange County' },
   { slug: 'manhattan-ny', city: 'Manhattan', state: 'New York', stateAbbr: 'NY', county: 'New York County' },
   { slug: 'hauppauge-ny', city: 'Hauppauge', state: 'New York', stateAbbr: 'NY', county: 'Suffolk County' },
   { slug: 'smithtown-ny', city: 'Smithtown', state: 'New York', stateAbbr: 'NY', county: 'Suffolk County' },
@@ -78,6 +86,8 @@ export const existingLocations: Location[] = [
   { slug: 'fairfield-ct', city: 'Fairfield', state: 'Connecticut', stateAbbr: 'CT', county: 'Fairfield County' },
   
   // New Jersey
+  { slug: 'mahwah-nj', city: 'Mahwah', state: 'New Jersey', stateAbbr: 'NJ', county: 'Bergen County' },
+  { slug: 'ramsey-nj', city: 'Ramsey', state: 'New Jersey', stateAbbr: 'NJ', county: 'Bergen County' },
   { slug: 'teaneck-nj', city: 'Teaneck', state: 'New Jersey', stateAbbr: 'NJ', county: 'Bergen County' },
   { slug: 'elizabeth-nj', city: 'Elizabeth', state: 'New Jersey', stateAbbr: 'NJ', county: 'Union County' },
   { slug: 'bergen-county-nj', city: 'Bergen County', state: 'New Jersey', stateAbbr: 'NJ', county: 'Bergen County' },

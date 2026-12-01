@@ -1,4 +1,4 @@
-import { LOCATIONS } from '../../config/branchContacts';
+import { LOCATIONS, isSuffernAreaPath } from '../../config/branchContacts';
 import React from 'react';
 import { BUSINESS_INFO } from '../../config/business-info';
 
@@ -163,8 +163,16 @@ const LocalBusinessSchema: React.FC<LocalBusinessSchemaProps> = ({
     serviceType: "Garage door repair and installation",
     areaServed: { "@type": "Place", name: serviceArea || locationName },
     // /flushing-ny/ is the Queens profile's own locality: its Service is provided
-    // by the Queens entity (emitted alongside). Other town pages stay Service-only.
-    provider: { "@id": branch ? entityId : `${BUSINESS_INFO.website}/#organization` },
+    // by the Queens entity (emitted alongside). Suffern-area town pages (Monsey,
+    // Mahwah, …) reference the Suffern entity by @id — no new addresses. Other
+    // town pages stay Service-only under the Organization.
+    provider: {
+      "@id": branch
+        ? entityId
+        : slug && isSuffernAreaPath(slug)
+          ? `${BUSINESS_INFO.website}${LOCATIONS.suffern.path}#localbusiness`
+          : `${BUSINESS_INFO.website}/#organization`,
+    },
   };
   const emitService = Boolean(slug) && (!branch || slug === '/flushing-ny/');
   const emitBusiness = Boolean(branch);

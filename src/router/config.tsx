@@ -36,6 +36,17 @@ const BergenCountyNJPage = lazy(() => import('../pages/service-areas/bergen-coun
 const DarienCTPage = lazy(() => import('../pages/service-areas/darien-ct/page').then(module => ({ default: module.default })));
 const SuffernNYPage = lazy(() => import('../pages/service-areas/suffern-ny/page').then(module => ({ default: module.default })));
 const PearlRiverNYPage = lazy(() => import('../pages/service-areas/pearl-river-ny/page').then(module => ({ default: module.default })));
+// Suffern-branch town pages — DRAFT until the owner approves (2026-12-01).
+const MonseyNYPage = lazy(() => import('../pages/service-areas/monsey-ny/page').then(module => ({ default: module.default })));
+const SpringValleyNYPage = lazy(() => import('../pages/service-areas/spring-valley-ny/page').then(module => ({ default: module.default })));
+const NewCityNYPage = lazy(() => import('../pages/service-areas/new-city-ny/page').then(module => ({ default: module.default })));
+const NanuetNYPage = lazy(() => import('../pages/service-areas/nanuet-ny/page').then(module => ({ default: module.default })));
+const ChestnutRidgeNYPage = lazy(() => import('../pages/service-areas/chestnut-ridge-ny/page').then(module => ({ default: module.default })));
+const PomonaNYPage = lazy(() => import('../pages/service-areas/pomona-ny/page').then(module => ({ default: module.default })));
+const NyackNYPage = lazy(() => import('../pages/service-areas/nyack-ny/page').then(module => ({ default: module.default })));
+const MonroeNYPage = lazy(() => import('../pages/service-areas/monroe-ny/page').then(module => ({ default: module.default })));
+const MahwahNJPage = lazy(() => import('../pages/service-areas/mahwah-nj/page').then(module => ({ default: module.default })));
+const RamseyNJPage = lazy(() => import('../pages/service-areas/ramsey-nj/page').then(module => ({ default: module.default })));
 const ManhattanNYPage = lazy(() => import('../pages/service-areas/manhattan-ny/page').then(module => ({ default: module.default })));
 const YonkersNYPage = lazy(() => import('../pages/service-areas/yonkers-ny/page').then(module => ({ default: module.default })));
 const WhitePlainsNYPage = lazy(() => import('../pages/service-areas/white-plains-ny/page').then(module => ({ default: module.default })));
@@ -244,6 +255,46 @@ const routes: RouteObject[] = [
   {
     path: '/pearl-river-ny/',
     element: <PearlRiverNYPage />
+  },
+  {
+    path: '/monsey-ny/',
+    element: <MonseyNYPage />
+  },
+  {
+    path: '/spring-valley-ny/',
+    element: <SpringValleyNYPage />
+  },
+  {
+    path: '/new-city-ny/',
+    element: <NewCityNYPage />
+  },
+  {
+    path: '/nanuet-ny/',
+    element: <NanuetNYPage />
+  },
+  {
+    path: '/chestnut-ridge-ny/',
+    element: <ChestnutRidgeNYPage />
+  },
+  {
+    path: '/pomona-ny/',
+    element: <PomonaNYPage />
+  },
+  {
+    path: '/nyack-ny/',
+    element: <NyackNYPage />
+  },
+  {
+    path: '/monroe-ny/',
+    element: <MonroeNYPage />
+  },
+  {
+    path: '/mahwah-nj/',
+    element: <MahwahNJPage />
+  },
+  {
+    path: '/ramsey-nj/',
+    element: <RamseyNJPage />
   },
   {
     path: '/manhattan-ny/',
