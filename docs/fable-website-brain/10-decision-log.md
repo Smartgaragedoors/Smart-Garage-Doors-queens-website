@@ -836,3 +836,123 @@ already treats as Business Profile traffic.
 2026-07-26), and Business Profile and Search Console are not connected there.
 Google Ads structure was readable: only Local Services is enabled; three Smart
 campaigns are paused; no Search campaign exists; nothing targets Rockland.
+
+## 2026-11-16 — Mobile LCP: tag scripts deferred, prerendered page kept on screen
+
+Trigger: PageSpeed mobile homepage 56 — LCP 12.8 s, CLS 0.21, with the hero image
+itself loading in 170 ms. Branch `perf/mobile-lcp-2026-11`.
+
+> **This branch is variant B (`perf/mobile-lcp-2026-11-gtag-early`).** Everything
+> below applies except one thing: the Google tag script (AW-17709307308) is *not*
+> deferred — it is a static eager `<script async>` at the top of `<head>`, exactly
+> as on main. Only Clarity and the Meta Pixel go through the loader. Where the
+> text says "the tag scripts", read "Clarity and the Meta Pixel"; the tracking
+> trade-off paragraph then applies to those two only. The three-state numbers
+> are at the end of this entry.
+
+**What was actually wrong (measured, slow 4G + 4x CPU, and unthrottled):**
+1. *The spinner swap.* `createRoot` + `React.lazy` routes: React's first commit
+   replaced the prerendered page with the "Loading page..." spinner and the hero
+   came back only when the page chunk arrived — on all 153 prerendered routes.
+   Throttled homepage: page at 1.8 s, spinner at 4.7 s, page again at 7.0 s. The
+   hero image cannot paint while the hero does not exist, so the LCP paint was the
+   client-rendered hero. Unthrottled (the kind of trace PageSpeed records) the
+   spinner arrives with the first paint and the hero paints ~0.4 s later — the
+   likely source of its "element render delay 740 ms".
+2. *The hero image queued behind ~1.4 MB.* Requested at 0.5 s, finished at 8.4 s:
+   eager tags (gtag 193 KB, fbevents 99, Meta config 85, Clarity 26), three
+   desktop-only RecentWork photos (274 KB, `loading="eager"` inside a
+   `hidden md:block` carousel that the 800 px prerender bakes into every page),
+   Newsreader (273 KB), app JS (~290 KB), Remix Icon font (152 KB).
+3. *The prerender baked the tags.* `page.content()` froze the snippets' injected
+   `<script>` elements into every static page — fbevents.js, the Clarity tag and a
+   pinned `clarity.js` build — so they were fetched from the HTML and again by
+   the snippet, and Clarity started collecting two seconds into the load.
+4. *GA4 is not what the code suggests.* The "deferred" block in index.html is an
+   empty placeholder. `analytics.ts` requests `gtag/js?id=G-GBBR220BZD` the moment
+   the bundle runs (deliberately, since 2026-08-12) — and that URL **returns 404**
+   (checked 2026-11-16, also with a browser user agent). GA4 hits do go out, to
+   `tid=G-GBBR220BZD`, but they are sent by the AW-17709307308 tag, whose own
+   script lists GA4 as a destination: they fire even on localhost, where the
+   `analytics.ts` path is switched off. So GA4's timing is the Ads tag's timing.
+
+**Decisions:**
+- Tag queues stay inline at the top of `<head>` (same ids, commands and order);
+  the script files load on the first interaction (pointerdown, touchstart,
+  keydown, wheel, page scroll, mousemove) or at window load + idle (3 s cap),
+  whichever is first. `analytics.ts` hands its (404) GA4 request to the same
+  trigger through `window.__sgdDeferTag` — nothing measurable today, but if that
+  URL ever serves the Google tag library, requesting it at bundle time would
+  pull the deferred Ads tag forward with it. A preconnect to
+  googletagmanager.com keeps the first-tap fetch short.
+- `scripts/prerender.mjs` sets `window.__SGD_PRERENDER__`; the loader then
+  appends nothing (additive — the empty-root retry and the build gate are
+  untouched).
+- Routes use `router/lazyWithPreload.ts`; `main.tsx` loads the page chunk before
+  mounting when the root already holds prerendered HTML. One commit, no spinner.
+  **Not** `hydrateRoot`: the prerender is a desktop-width DOM snapshot of a
+  client render, so mismatches are expected; worth a separate, tested change.
+- RecentWork's desktop carousel images are always `loading="lazy"`.
+- Remix Icon boxes reserved at 1em in index.css (zero-specificity `:where()`).
+  Final rendering compared by full-page screenshot on six pages: at 1280 px at
+  most 28 pixels differ per page (four pages: none); at 412 px only the sticky
+  bar's text antialiasing differs, with identical element geometry.
+
+**Tracking trade-off (this reverses part of 2026-08-12 — the owner should know):**
+a visitor who never touches, scrolls or moves the mouse and leaves before
+load + idle is not counted; before, the tags were requested at 0.5 s. On slow 4G
+the first GA4 page_view left *earlier* on two of the three pages (9.4 → 8.1 s,
+9.0 → 8.1 s, 5.4 → 5.9 s) because the tags no longer fight the page for
+bandwidth; on a fast connection it is 0.2–0.6 s later. The first tap starts the
+download itself, which is what the August failure (idle + 2 s, no interaction
+trigger) lacked. The bounce-to-call race, simulated (tap the instant the real
+page is up, push an event the way `call_click` is pushed): on slow 4G the event's
+GA4 hit left 2.1 s after the tap before and 3.2 s after it now — but the page is
+tappable 2.6 s sooner and the hit leaves 1.6 s sooner on the clock; unthrottled,
+1.6 s before and 1.9 s now. Not tested on real phones, where the dialer may
+suspend the page. Likely from the deploy date: slightly lower GA4 engagement
+time (counted from tag load) and Clarity recordings that begin at the first
+interaction. Possible: if a visitor's very first tap is an in-site link, the
+tags read gclid / fbclid from the second URL rather than the landing URL.
+
+**Lab result (same harness before and after, medians of 3, cold cache):** LCP
+`/` 8.46 → 4.92 s, `/flushing-ny/` 9.23 → 5.49 s, `/spring-replacement/`
+4.26 → 2.54 s; FCP 1.79 → 1.63, 2.23 → 1.52, 2.15 → 1.30 s; CLS 0.018 → 0.001,
+0.001 → 0.001, 0.001 → 0; window load 10.8 → 5.6 s on the homepage. Applied
+throttling, not Lighthouse's simulation — do not compare with PageSpeed's
+absolute numbers. PageSpeed itself not re-run (no quota; needs the deploy).
+
+**Follow-up:** remaining levers and open CLS items are in `09` under the
+2026-09-10 mobile-speed note.
+
+**Variant B — Google tag eager (this branch) against the all-deferred variant.**
+Built so the owner can choose with numbers: the Google tag carries every call
+conversion (Ads, LSA and the GA4 destination), and 2026-08-12 moved analytics
+earlier because quick tap-to-call visits were losing them. Same harness and
+settings, medians of 3, slow 4G + 4x CPU, cold cache; main and variant B measured
+back to back, the all-deferred build re-measured the next day within 2% of its
+first run.
+
+| | main | variant B: Google tag eager | all deferred (`ae5f234`) |
+|---|---|---|---|
+| LCP `/` | 8.60 s | 6.14 s | 4.92 s |
+| LCP `/flushing-ny/` | 9.23 s | 6.76 s | 5.48 s |
+| LCP `/spring-replacement/` | 4.31 s | 2.98 s | 2.59 s |
+| FCP (three pages) | 1.65 / 1.44 / 2.17 s | 1.76 / 1.44 / 1.73 s | 1.68 / 1.58 / 1.35 s |
+| CLS (three pages) | 0.018 / 0.001 / 0.001 | 0.001 / 0.001 / 0 | 0.001 / 0.001 / 0 |
+| Google tag requested | 0.5 s | 0.5 s | 5.7 / 5.6 / 3.5 s |
+| Clarity and Pixel requested | 0.5 s | 8.4 / 8.1 / 6.3 s | 5.7 / 5.6 / 3.5 s |
+| First GA4 page_view | 9.4 / 9.0 / 5.6 s | 6.8 / 6.4 / 4.5 s | 8.1 / 8.0 / 6.0 s |
+| Call tap, slow 4G: page tappable at | 7.27 s | 5.41 s | 4.67 s |
+| … tap → GA4 hit / Ads ping | 2.15 / 2.07 s | 1.86 / 1.74 s | 3.17 / 3.08 s |
+| Call tap, unthrottled: tap → GA4 hit / Ads ping | 1.59 s / at once | 1.75 s / at once | 1.88 / 0.42 s |
+
+Reading it: variant B keeps about two thirds of the LCP gain (the eager 193 KB
+script downloads alongside the hero image and finishes with it) and gives the
+shortest tap-to-hit time of the three on a slow connection. Two things worth
+knowing: on slow 4G even the eager Google tag is not there yet when the page
+becomes tappable (page at 5.2 s, script at 6.2 s on the homepage), so the first
+second after an instant tap is a wait in every variant; and in variant B Clarity
+and the Pixel start *later* than when everything is deferred, because the
+Google tag and its second container hold window load back (8.2 s on the
+homepage against 5.6 s).
