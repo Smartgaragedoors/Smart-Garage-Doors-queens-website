@@ -138,7 +138,8 @@ export default function ChatWidget() {
       const res = await fetch('/api/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ messages: updated }),
+        // Page + referrer let the CRM credit the right source (Google profile, ads).
+        body: JSON.stringify({ messages: updated, page_url: window.location.href, referrer: document.referrer }),
       });
 
       if (!res.ok) throw new Error('api error');
