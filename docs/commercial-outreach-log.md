@@ -34,28 +34,33 @@ day. Emails came from search snippets, so watch for bounces.
 | Ramsey Fire Department | Ramsey NJ | sent |
 | Allendale Vol. Fire Dept | Allendale NJ | sent |
 | Nanuet Community Ambulance Corps | Nanuet | sent |
-| South Orangetown Ambulance Corps | Orangetown | sent |
+| South Orangetown Ambulance Corps | Orangetown | BOUNCED - do not contact |
 | West Nyack Fire Department | West Nyack | sent |
-| Werwaiss Properties | Long Island City | sent |
+| Werwaiss Properties | Long Island City | REPLIED 2026-12-01: partner referred us to their Director of Commercial Property Management and asked for insurance info; owner to follow up |
 | Otter Moving and Storage | Ridgewood | sent |
 
 No bounces from the 2026-11-30 batch as of this round.
+
+## Sent 2026-12-02
+
+| Prospect | Town | Status |
+|---|---|---|
+| Becker Corp Builders | Suffern | sent |
+| Peter Brega Inc. | Valley Cottage | sent |
+| Royal Coach Lines | Yonkers | sent |
+| All County Bus | Yonkers | sent |
+| Diamond Properties | Mount Kisco | sent |
+| The Baker Companies | White Plains | sent |
+| Realtegrity Property Management | Sunnyside | sent |
+| DELKAP Management | Queens | sent |
 
 ## Queue (published email found, not yet sent)
 
 | Prospect | Town | Email | Confidence | Note |
 |---|---|---|---|---|
-| Becker Corp Builders | Suffern | Office@beckercorp.com | high | builder; pitch as door install sub |
-| Peter Brega Inc. | Valley Cottage | info@peterbregainc.com | medium | bus garage |
-| Royal Coach Lines | Yonkers | Steven@RoyalCoachLines.com | medium | bus depot, 1010 Nepperhan Ave |
-| All County Bus | Yonkers | dispatch@allcountybus.com | medium | bus depot, 70 Fernbrook St |
 | United Supply Co. | Elmsford | roberte@uscoinc.com | medium | 300 Executive Blvd |
-| Diamond Properties | Mount Kisco | jdiamond@dpmgt.com | medium (2019 source) | flex/industrial landlord |
-| The Baker Companies | White Plains | properties@thebakercompanies.com | medium | industrial/flex owner |
 | Safe Haven Self Storage | Elmsford | sales@safehavenselfstorage.com | medium (2017 source) | 3 sites |
 | V. Santini Inc. | Mount Vernon | info@vsantini.com | medium | commercial mover |
-| Realtegrity Property Management | Sunnyside | Info@RealTegrityNY.com | medium | co-op/condo manager |
-| DELKAP Management | Queens | Pamela@Delkap.com | medium | co-op/condo manager |
 | Piece of Cake Moving | Long Island City | gm@mypieceofcakemove.com | high | large mover |
 
 ## Needs a phone call first (no published email)
