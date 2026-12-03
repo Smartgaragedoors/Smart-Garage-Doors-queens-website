@@ -62,6 +62,10 @@ No bounces from the 2026-11-30 batch as of this round.
 | Safe Haven Self Storage | Elmsford | sent |
 | V. Santini Inc. | Mount Vernon | sent |
 | Piece of Cake Moving | Long Island City | sent |
+| Graphite Metallizing (Graphalloy) | Yonkers | sent |
+| Greyston Bakery | Yonkers | sent |
+| Brothers Supply Corp | Long Island City | sent |
+| Aluf Plastics | Orangeburg | sent |
 
 Also on 2026-12-03: day-3 bump sent to every unanswered 2026-11-30 prospect.
 Next: bump the 2026-12-01 batch on 12-04, the 12-02 batch on 12-05; last notes
@@ -69,7 +73,22 @@ to the 11-30 batch on 12-08.
 
 ## Queue (published email found, not yet sent)
 
-Empty as of 2026-12-03. New prospects with a published email are needed.
+Found 2026-12-03 from search snippets (not confirmed by opening the page).
+
+| Prospect | Town | Email | Confidence | Note |
+|---|---|---|---|---|
+| ADM Tronics | Northvale NJ | andre@admtronics.com | high | 224S Pegasus Ave; Andre DiMino |
+| Magnetic Analysis Corp | Elmsford | info@mac-ndt.com | medium | 103 Fairview Park Dr |
+| S&L Aerospace Metals | Flushing | info@slaerospace.com | medium | 120-12 28th Ave |
+| Rosco Inc | Jamaica | Info@Roscomirrors.com | medium | 90-21 144th Place |
+| Liberty Brass Turning | Long Island City | info@libertybrass.com | medium | |
+| Monsey Lumber & Supply | Spring Valley | orders@monseylumber.com | medium | site not confirmed official |
+| Sussman-Automatic / Mr. Steam | Long Island City | hello@mrsteam.com | medium-low | 43-20 34th St |
+| East Side Movers (ESM) | Mount Vernon | sales@moveesm.com | low (2015 source) | 525 S 4th Ave, five docks |
+| Tremont Electric Supply | Orangeburg | sales@tremontelectric.com | low (2015 source) | 37 Ramland Rd |
+
+Skipped: Sid Harvey's (address is an HQ individual, not the branch), AERCO
+(old listing, may have moved), Liffey Van Lines (outside our area).
 
 ## Needs a phone call first (no published email)
 
