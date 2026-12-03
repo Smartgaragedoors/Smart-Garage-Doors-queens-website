@@ -9,22 +9,22 @@ day. Emails came from search snippets, so watch for bounces.
 
 | Prospect | Town | Type | Status |
 |---|---|---|---|
-| Rockland Bakery | Nanuet | Wholesale bakery | sent |
-| Liberty Coca-Cola | Elmsford | Beverage plant | sent |
-| Plaxall | Long Island City | Landlord | sent |
-| 3 past commercial customers (see Gmail Sent; names kept out of the repo) | Queens / LIC / Northvale NJ | Co-op, commercial, industrial | sent; the Queens co-op REPLIED 2026-12-01 (interested, asked cost; owner is handling) |
-| Fischer Foods | Congers | Food distributor | sent |
-| Big Tows | Spring Valley / Ramsey | Towing, truck repair | sent |
-| Precision Fleet Maintenance | Suffern / Congers | Fleet repair | sent |
-| Route 303 Auto Body | Valley Cottage | Body shop | sent |
-| Bernhardt Moving & Storage | Pearl River | Mover | sent |
-| R-Way Moving & Storage | Pearl River | Mover | sent |
-| Suffern Fire Department | Suffern | Fire dept | sent |
-| Ramapo Valley Ambulance Corps | Suffern | Ambulance | sent |
-| Nanuet Fire Engine Co. | Nanuet | Fire dept | sent (auto-reply received) |
-| Blauvelt Fire Company | Blauvelt | Fire dept | sent |
-| Dain's Lumber | Peekskill | Lumber yard | sent |
-| Way Fong | Maspeth | Food wholesale warehouse | sent |
+| Rockland Bakery | Nanuet | Wholesale bakery | sent; bumped 2026-12-03 |
+| Liberty Coca-Cola | Elmsford | Beverage plant | sent; bumped 2026-12-03 |
+| Plaxall | Long Island City | Landlord | sent; bumped 2026-12-03 |
+| 3 past commercial customers (see Gmail Sent; names kept out of the repo) | Queens / LIC / Northvale NJ | Co-op, commercial, industrial | sent; the Queens co-op REPLIED 2026-12-01 (interested, asked cost; owner is handling; still waiting on his opener quote and answers); the LIC and Northvale ones bumped 2026-12-03 |
+| Fischer Foods | Congers | Food distributor | sent; bumped 2026-12-03 |
+| Big Tows | Spring Valley / Ramsey | Towing, truck repair | sent; bumped 2026-12-03 |
+| Precision Fleet Maintenance | Suffern / Congers | Fleet repair | sent; bumped 2026-12-03 |
+| Route 303 Auto Body | Valley Cottage | Body shop | sent; bumped 2026-12-03 |
+| Bernhardt Moving & Storage | Pearl River | Mover | sent; bumped 2026-12-03 |
+| R-Way Moving & Storage | Pearl River | Mover | sent; bumped 2026-12-03 |
+| Suffern Fire Department | Suffern | Fire dept | sent; bumped 2026-12-03 |
+| Ramapo Valley Ambulance Corps | Suffern | Ambulance | sent; bumped 2026-12-03 |
+| Nanuet Fire Engine Co. | Nanuet | Fire dept | sent (auto-reply received); bumped 2026-12-03 |
+| Blauvelt Fire Company | Blauvelt | Fire dept | sent; bumped 2026-12-03 |
+| Dain's Lumber | Peekskill | Lumber yard | sent; bumped 2026-12-03 |
+| Way Fong | Maspeth | Food wholesale warehouse | sent; bumped 2026-12-03 |
 
 ## Sent 2026-12-01
 
@@ -36,7 +36,7 @@ day. Emails came from search snippets, so watch for bounces.
 | Nanuet Community Ambulance Corps | Nanuet | sent |
 | South Orangetown Ambulance Corps | Orangetown | BOUNCED - do not contact |
 | West Nyack Fire Department | West Nyack | sent |
-| Werwaiss Properties | Long Island City | REPLIED 2026-12-01: partner referred us to their Director of Commercial Property Management and asked for insurance info; owner to follow up |
+| Werwaiss Properties | Long Island City | REPLIED 2026-12-01: partner referred us to their Director of Commercial Property Management and Controller. Owner sent COI 2026-12-03; Controller replied with their Master Service Agreement: they also need auto liability, umbrella/excess and workers' comp, GL per project/location. Director out of office until 2026-12-14. Owner to speak to his insurance broker |
 | Otter Moving and Storage | Ridgewood | sent |
 
 No bounces from the 2026-11-30 batch as of this round.
@@ -47,21 +47,29 @@ No bounces from the 2026-11-30 batch as of this round.
 |---|---|---|
 | Becker Corp Builders | Suffern | sent |
 | Peter Brega Inc. | Valley Cottage | sent |
-| Royal Coach Lines | Yonkers | sent |
+| Royal Coach Lines | Yonkers | BOUNCED - do not contact |
 | All County Bus | Yonkers | sent |
 | Diamond Properties | Mount Kisco | sent |
-| The Baker Companies | White Plains | sent |
-| Realtegrity Property Management | Sunnyside | sent |
+| The Baker Companies | White Plains | BOUNCED - do not contact |
+| Realtegrity Property Management | Sunnyside | replied "No thanks" 2026-12-03 - do not contact |
 | DELKAP Management | Queens | sent |
+
+## Sent 2026-12-03
+
+| Prospect | Town | Status |
+|---|---|---|
+| United Supply Co. | Elmsford | sent |
+| Safe Haven Self Storage | Elmsford | sent |
+| V. Santini Inc. | Mount Vernon | sent |
+| Piece of Cake Moving | Long Island City | sent |
+
+Also on 2026-12-03: day-3 bump sent to every unanswered 2026-11-30 prospect.
+Next: bump the 2026-12-01 batch on 12-04, the 12-02 batch on 12-05; last notes
+to the 11-30 batch on 12-08.
 
 ## Queue (published email found, not yet sent)
 
-| Prospect | Town | Email | Confidence | Note |
-|---|---|---|---|---|
-| United Supply Co. | Elmsford | roberte@uscoinc.com | medium | 300 Executive Blvd |
-| Safe Haven Self Storage | Elmsford | sales@safehavenselfstorage.com | medium (2017 source) | 3 sites |
-| V. Santini Inc. | Mount Vernon | info@vsantini.com | medium | commercial mover |
-| Piece of Cake Moving | Long Island City | gm@mypieceofcakemove.com | high | large mover |
+Empty as of 2026-12-03. New prospects with a published email are needed.
 
 ## Needs a phone call first (no published email)
 
