@@ -12,7 +12,7 @@ day. Emails came from search snippets, so watch for bounces.
 | Rockland Bakery | Nanuet | Wholesale bakery | sent; bumped 2026-12-03 |
 | Liberty Coca-Cola | Elmsford | Beverage plant | sent; bumped 2026-12-03 |
 | Plaxall | Long Island City | Landlord | sent; bumped 2026-12-03 |
-| 3 past commercial customers (see Gmail Sent; names kept out of the repo) | Queens / LIC / Northvale NJ | Co-op, commercial, industrial | sent; the Queens co-op REPLIED 2026-12-01 (interested, asked cost; owner is handling; still waiting on his opener quote and answers); the LIC and Northvale ones bumped 2026-12-03 |
+| 3 past commercial customers (see Gmail Sent; names kept out of the repo) | Queens / LIC / Northvale NJ | Co-op, commercial, industrial | sent; the Queens co-op REPLIED 2026-12-01 (interested, asked cost; owner is handling; still waiting on his opener quote and answers); the LIC and Northvale ones bumped 2026-12-03; Northvale replied 2026-12-03 "everything great" (no further emails) |
 | Fischer Foods | Congers | Food distributor | sent; bumped 2026-12-03 |
 | Big Tows | Spring Valley / Ramsey | Towing, truck repair | sent; bumped 2026-12-03 |
 | Precision Fleet Maintenance | Suffern / Congers | Fleet repair | sent; bumped 2026-12-03 |
@@ -30,14 +30,14 @@ day. Emails came from search snippets, so watch for bounces.
 
 | Prospect | Town | Status |
 |---|---|---|
-| Mahwah Fire Department | Mahwah NJ | sent |
-| Ramsey Fire Department | Ramsey NJ | sent |
-| Allendale Vol. Fire Dept | Allendale NJ | sent |
-| Nanuet Community Ambulance Corps | Nanuet | sent |
+| Mahwah Fire Department | Mahwah NJ | sent; bumped 2026-12-04 |
+| Ramsey Fire Department | Ramsey NJ | sent; bumped 2026-12-04 |
+| Allendale Vol. Fire Dept | Allendale NJ | sent; bumped 2026-12-04 |
+| Nanuet Community Ambulance Corps | Nanuet | sent; bumped 2026-12-04 |
 | South Orangetown Ambulance Corps | Orangetown | BOUNCED - do not contact |
-| West Nyack Fire Department | West Nyack | sent |
+| West Nyack Fire Department | West Nyack | sent; bumped 2026-12-04 |
 | Werwaiss Properties | Long Island City | REPLIED 2026-12-01: partner referred us to their Director of Commercial Property Management and Controller. Owner sent COI 2026-12-03; Controller replied with their Master Service Agreement: they also need auto liability, umbrella/excess and workers' comp, GL per project/location. Director out of office until 2026-12-14. Owner to speak to his insurance broker |
-| Otter Moving and Storage | Ridgewood | sent |
+| Otter Moving and Storage | Ridgewood | sent; bumped 2026-12-04 |
 
 No bounces from the 2026-11-30 batch as of this round.
 
@@ -71,20 +71,27 @@ Also on 2026-12-03: day-3 bump sent to every unanswered 2026-11-30 prospect.
 Next: bump the 2026-12-01 batch on 12-04, the 12-02 batch on 12-05; last notes
 to the 11-30 batch on 12-08.
 
-## Queue (published email found, not yet sent)
+## Sent 2026-12-04
 
-Found 2026-12-03 from search snippets (not confirmed by opening the page).
+| Prospect | Town | Status |
+|---|---|---|
+| ADM Tronics | Northvale NJ | sent |
+| Magnetic Analysis Corp | Elmsford | sent |
+| S&L Aerospace Metals | Flushing | sent |
+| Rosco Inc | Jamaica | sent |
+| Liberty Brass Turning | Long Island City | sent |
+| Monsey Lumber & Supply | Spring Valley | sent |
+| Sussman-Automatic / Mr. Steam | Long Island City | sent |
+| East Side Movers (ESM) | Mount Vernon | sent |
+
+No new bounces or prospect replies as of this round. Next: bump the 12-02
+batch on 12-07 (Mon), the 12-03 batch on 12-07; last notes to the 11-30 batch
+on 12-08.
+
+## Queue (published email found, not yet sent)
 
 | Prospect | Town | Email | Confidence | Note |
 |---|---|---|---|---|
-| ADM Tronics | Northvale NJ | andre@admtronics.com | high | 224S Pegasus Ave; Andre DiMino |
-| Magnetic Analysis Corp | Elmsford | info@mac-ndt.com | medium | 103 Fairview Park Dr |
-| S&L Aerospace Metals | Flushing | info@slaerospace.com | medium | 120-12 28th Ave |
-| Rosco Inc | Jamaica | Info@Roscomirrors.com | medium | 90-21 144th Place |
-| Liberty Brass Turning | Long Island City | info@libertybrass.com | medium | |
-| Monsey Lumber & Supply | Spring Valley | orders@monseylumber.com | medium | site not confirmed official |
-| Sussman-Automatic / Mr. Steam | Long Island City | hello@mrsteam.com | medium-low | 43-20 34th St |
-| East Side Movers (ESM) | Mount Vernon | sales@moveesm.com | low (2015 source) | 525 S 4th Ave, five docks |
 | Tremont Electric Supply | Orangeburg | sales@tremontelectric.com | low (2015 source) | 37 Ramland Rd |
 
 Skipped: Sid Harvey's (address is an HQ individual, not the branch), AERCO
