@@ -45,27 +45,27 @@ No bounces from the 2026-11-30 batch as of this round.
 
 | Prospect | Town | Status |
 |---|---|---|
-| Becker Corp Builders | Suffern | sent |
-| Peter Brega Inc. | Valley Cottage | sent |
+| Becker Corp Builders | Suffern | sent; bumped 2026-12-07 |
+| Peter Brega Inc. | Valley Cottage | sent; bumped 2026-12-07 |
 | Royal Coach Lines | Yonkers | BOUNCED - do not contact |
-| All County Bus | Yonkers | sent |
-| Diamond Properties | Mount Kisco | sent |
+| All County Bus | Yonkers | sent; bumped 2026-12-07 |
+| Diamond Properties | Mount Kisco | sent; bumped 2026-12-07 |
 | The Baker Companies | White Plains | BOUNCED - do not contact |
 | Realtegrity Property Management | Sunnyside | replied "No thanks" 2026-12-03 - do not contact |
-| DELKAP Management | Queens | sent |
+| DELKAP Management | Queens | sent; bumped 2026-12-07 |
 
 ## Sent 2026-12-03
 
 | Prospect | Town | Status |
 |---|---|---|
-| United Supply Co. | Elmsford | sent |
-| Safe Haven Self Storage | Elmsford | sent |
-| V. Santini Inc. | Mount Vernon | sent |
-| Piece of Cake Moving | Long Island City | sent |
-| Graphite Metallizing (Graphalloy) | Yonkers | sent |
-| Greyston Bakery | Yonkers | sent |
-| Brothers Supply Corp | Long Island City | sent |
-| Aluf Plastics | Orangeburg | sent |
+| United Supply Co. | Elmsford | sent; bumped 2026-12-07 |
+| Safe Haven Self Storage | Elmsford | sent; bumped 2026-12-07 |
+| V. Santini Inc. | Mount Vernon | sent; bumped 2026-12-07 |
+| Piece of Cake Moving | Long Island City | sent; bumped 2026-12-07 |
+| Graphite Metallizing (Graphalloy) | Yonkers | sent; bumped 2026-12-07 |
+| Greyston Bakery | Yonkers | sent; bumped 2026-12-07 |
+| Brothers Supply Corp | Long Island City | sent; bumped 2026-12-07 |
+| Aluf Plastics | Orangeburg | sent; bumped 2026-12-07 |
 
 Also on 2026-12-03: day-3 bump sent to every unanswered 2026-11-30 prospect.
 Next: bump the 2026-12-01 batch on 12-04, the 12-02 batch on 12-05; last notes
@@ -80,7 +80,7 @@ to the 11-30 batch on 12-08.
 | S&L Aerospace Metals | Flushing | sent |
 | Rosco Inc | Jamaica | sent |
 | Liberty Brass Turning | Long Island City | sent |
-| Monsey Lumber & Supply | Spring Valley | sent |
+| Monsey Lumber & Supply | Spring Valley | BOUNCED - do not contact |
 | Sussman-Automatic / Mr. Steam | Long Island City | sent |
 | East Side Movers (ESM) | Mount Vernon | sent |
 
@@ -88,14 +88,19 @@ No new bounces or prospect replies as of this round. Next: bump the 12-02
 batch on 12-07 (Mon), the 12-03 batch on 12-07; last notes to the 11-30 batch
 on 12-08.
 
+## Sent 2026-12-07
+
+| Prospect | Town | Status |
+|---|---|---|
+| Tremont Electric Supply | Orangeburg | sent |
+
+One bounce (Monsey Lumber); no prospect replies since 12-04. Next: last notes
+to the 11-30 batch on 12-08, bump the 12-04 batch on 12-08, last notes to the
+12-01 batch on 12-09.
+
 ## Queue (published email found, not yet sent)
 
-| Prospect | Town | Email | Confidence | Note |
-|---|---|---|---|---|
-| Tremont Electric Supply | Orangeburg | sales@tremontelectric.com | low (2015 source) | 37 Ramland Rd |
-
-Skipped: Sid Harvey's (address is an HQ individual, not the branch), AERCO
-(old listing, may have moved), Liffey Van Lines (outside our area).
+Empty as of 2026-12-07.
 
 ## Needs a phone call first (no published email)
 
