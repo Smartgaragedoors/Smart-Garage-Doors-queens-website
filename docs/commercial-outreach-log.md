@@ -9,22 +9,22 @@ day. Emails came from search snippets, so watch for bounces.
 
 | Prospect | Town | Type | Status |
 |---|---|---|---|
-| Rockland Bakery | Nanuet | Wholesale bakery | sent; bumped 2026-12-03 |
-| Liberty Coca-Cola | Elmsford | Beverage plant | sent; bumped 2026-12-03 |
-| Plaxall | Long Island City | Landlord | sent; bumped 2026-12-03 |
-| 3 past commercial customers (see Gmail Sent; names kept out of the repo) | Queens / LIC / Northvale NJ | Co-op, commercial, industrial | sent; the Queens co-op REPLIED 2026-12-01 (interested, asked cost; owner is handling; still waiting on his opener quote and answers); the LIC and Northvale ones bumped 2026-12-03; Northvale replied 2026-12-03 "everything great" (no further emails) |
-| Fischer Foods | Congers | Food distributor | sent; bumped 2026-12-03 |
-| Big Tows | Spring Valley / Ramsey | Towing, truck repair | sent; bumped 2026-12-03 |
-| Precision Fleet Maintenance | Suffern / Congers | Fleet repair | sent; bumped 2026-12-03 |
-| Route 303 Auto Body | Valley Cottage | Body shop | sent; bumped 2026-12-03 |
-| Bernhardt Moving & Storage | Pearl River | Mover | sent; bumped 2026-12-03 |
-| R-Way Moving & Storage | Pearl River | Mover | sent; bumped 2026-12-03 |
-| Suffern Fire Department | Suffern | Fire dept | sent; bumped 2026-12-03 |
-| Ramapo Valley Ambulance Corps | Suffern | Ambulance | sent; bumped 2026-12-03 |
-| Nanuet Fire Engine Co. | Nanuet | Fire dept | sent (auto-reply received); bumped 2026-12-03 |
-| Blauvelt Fire Company | Blauvelt | Fire dept | sent; bumped 2026-12-03 |
-| Dain's Lumber | Peekskill | Lumber yard | sent; bumped 2026-12-03 |
-| Way Fong | Maspeth | Food wholesale warehouse | sent; bumped 2026-12-03 |
+| Rockland Bakery | Nanuet | Wholesale bakery | sent; bumped 2026-12-03; last note 2026-12-08 - done |
+| Liberty Coca-Cola | Elmsford | Beverage plant | sent; bumped 2026-12-03; last note 2026-12-08 - done |
+| Plaxall | Long Island City | Landlord | sent; bumped 2026-12-03; last note 2026-12-08 - done |
+| 3 past commercial customers (see Gmail Sent; names kept out of the repo) | Queens / LIC / Northvale NJ | Co-op, commercial, industrial | sent; the Queens co-op REPLIED 2026-12-01 (interested, asked cost; owner is handling; still waiting on his opener quote and answers); the LIC one bumped 2026-12-03 and last note 2026-12-08 (done); Northvale bumped 2026-12-03; Northvale replied 2026-12-03 "everything great" (no further emails) |
+| Fischer Foods | Congers | Food distributor | sent; bumped 2026-12-03; last note 2026-12-08 - done |
+| Big Tows | Spring Valley / Ramsey | Towing, truck repair | sent; bumped 2026-12-03; last note 2026-12-08 - done |
+| Precision Fleet Maintenance | Suffern / Congers | Fleet repair | sent; bumped 2026-12-03; last note 2026-12-08 - done |
+| Route 303 Auto Body | Valley Cottage | Body shop | sent; bumped 2026-12-03; last note 2026-12-08 - done |
+| Bernhardt Moving & Storage | Pearl River | Mover | sent; bumped 2026-12-03; last note 2026-12-08 - done |
+| R-Way Moving & Storage | Pearl River | Mover | sent; bumped 2026-12-03; last note 2026-12-08 - done |
+| Suffern Fire Department | Suffern | Fire dept | sent; bumped 2026-12-03; last note 2026-12-08 - done |
+| Ramapo Valley Ambulance Corps | Suffern | Ambulance | sent; bumped 2026-12-03; last note 2026-12-08 - done |
+| Nanuet Fire Engine Co. | Nanuet | Fire dept | sent (auto-reply received); bumped 2026-12-03; last note 2026-12-08 - done |
+| Blauvelt Fire Company | Blauvelt | Fire dept | sent; bumped 2026-12-03; last note 2026-12-08 - done |
+| Dain's Lumber | Peekskill | Lumber yard | sent; bumped 2026-12-03; last note 2026-12-08 - done |
+| Way Fong | Maspeth | Food wholesale warehouse | sent; bumped 2026-12-03; last note 2026-12-08 - done |
 
 ## Sent 2026-12-01
 
@@ -75,14 +75,14 @@ to the 11-30 batch on 12-08.
 
 | Prospect | Town | Status |
 |---|---|---|
-| ADM Tronics | Northvale NJ | sent |
-| Magnetic Analysis Corp | Elmsford | sent |
-| S&L Aerospace Metals | Flushing | sent |
-| Rosco Inc | Jamaica | sent |
-| Liberty Brass Turning | Long Island City | sent |
+| ADM Tronics | Northvale NJ | sent; bumped 2026-12-08 |
+| Magnetic Analysis Corp | Elmsford | sent; bumped 2026-12-08 |
+| S&L Aerospace Metals | Flushing | sent; bumped 2026-12-08 |
+| Rosco Inc | Jamaica | sent; bumped 2026-12-08 |
+| Liberty Brass Turning | Long Island City | sent; bumped 2026-12-08 |
 | Monsey Lumber & Supply | Spring Valley | BOUNCED - do not contact |
-| Sussman-Automatic / Mr. Steam | Long Island City | sent |
-| East Side Movers (ESM) | Mount Vernon | sent |
+| Sussman-Automatic / Mr. Steam | Long Island City | sent; bumped 2026-12-08 |
+| East Side Movers (ESM) | Mount Vernon | sent; bumped 2026-12-08 |
 
 No new bounces or prospect replies as of this round. Next: bump the 12-02
 batch on 12-07 (Mon), the 12-03 batch on 12-07; last notes to the 11-30 batch
@@ -94,9 +94,12 @@ on 12-08.
 |---|---|---|
 | Tremont Electric Supply | Orangeburg | sent |
 
-One bounce (Monsey Lumber); no prospect replies since 12-04. Next: last notes
-to the 11-30 batch on 12-08, bump the 12-04 batch on 12-08, last notes to the
-12-01 batch on 12-09.
+One bounce (Monsey Lumber); no prospect replies since 12-04.
+
+2026-12-08: no replies, no bounces. Last notes sent to the whole 11-30 batch
+(finished); 12-04 batch bumped. Next: last notes to the 12-01 batch on 12-09,
+to the 12-02 batch on 12-10, to the 12-03 batch on 12-11; bump Tremont 12-10;
+last notes to the 12-04 batch on 12-14.
 
 ## Queue (published email found, not yet sent)
 
