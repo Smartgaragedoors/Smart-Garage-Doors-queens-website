@@ -30,14 +30,14 @@ day. Emails came from search snippets, so watch for bounces.
 
 | Prospect | Town | Status |
 |---|---|---|
-| Mahwah Fire Department | Mahwah NJ | sent; bumped 2026-12-04 |
-| Ramsey Fire Department | Ramsey NJ | sent; bumped 2026-12-04 |
-| Allendale Vol. Fire Dept | Allendale NJ | sent; bumped 2026-12-04 |
-| Nanuet Community Ambulance Corps | Nanuet | sent; bumped 2026-12-04 |
+| Mahwah Fire Department | Mahwah NJ | sent; bumped 2026-12-04; last note 2026-12-09 - done |
+| Ramsey Fire Department | Ramsey NJ | sent; bumped 2026-12-04; last note 2026-12-09 - done |
+| Allendale Vol. Fire Dept | Allendale NJ | sent; bumped 2026-12-04; last note 2026-12-09 - done |
+| Nanuet Community Ambulance Corps | Nanuet | sent; bumped 2026-12-04; last note 2026-12-09 - done |
 | South Orangetown Ambulance Corps | Orangetown | BOUNCED - do not contact |
-| West Nyack Fire Department | West Nyack | sent; bumped 2026-12-04 |
-| Werwaiss Properties | Long Island City | REPLIED 2026-12-01: partner referred us to their Director of Commercial Property Management and Controller. Owner sent COI 2026-12-03; Controller replied with their Master Service Agreement: they also need auto liability, umbrella/excess and workers' comp, GL per project/location. Director out of office until 2026-12-14. Owner to speak to his insurance broker |
-| Otter Moving and Storage | Ridgewood | sent; bumped 2026-12-04 |
+| West Nyack Fire Department | West Nyack | sent; bumped 2026-12-04; last note 2026-12-09 - done |
+| Werwaiss Properties | Long Island City | REPLIED 2026-12-01: partner referred us to their Director of Commercial Property Management and Controller. Owner sent COI 2026-12-03; Controller replied with their Master Service Agreement: they also need auto liability, umbrella/excess and workers' comp, GL per project/location. Director out of office until 2026-12-14. Owner asked 2026-12-09 whether personal auto is enough; Controller replied the minimum is hired and non-owned auto liability, $1M, and that their broker says it should be cheap. Owner to get that from his broker |
+| Otter Moving and Storage | Ridgewood | sent; bumped 2026-12-04; last note 2026-12-09 - done |
 
 No bounces from the 2026-11-30 batch as of this round.
 
@@ -100,6 +100,9 @@ One bounce (Monsey Lumber); no prospect replies since 12-04.
 (finished); 12-04 batch bumped. Next: last notes to the 12-01 batch on 12-09,
 to the 12-02 batch on 12-10, to the 12-03 batch on 12-11; bump Tremont 12-10;
 last notes to the 12-04 batch on 12-14.
+
+2026-12-09: Werwaiss replied (see above); no bounces. Last notes sent to the
+12-01 batch (finished).
 
 ## Queue (published email found, not yet sent)
 
