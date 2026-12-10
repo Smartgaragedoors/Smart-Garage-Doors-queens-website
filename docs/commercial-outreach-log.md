@@ -108,9 +108,43 @@ last notes to the 12-04 batch on 12-14.
 (finished); Tremont bumped. Left: last notes to the 12-03 batch on 12-11, the
 12-04 batch on 12-14, Tremont on 12-15.
 
+## Sent 2026-12-10
+
+| Prospect | Town | Status |
+|---|---|---|
+| Kepco Inc. | Flushing | sent |
+| Marval Industries | Mamaroneck | sent |
+| Hausmann Industries | Northvale NJ | sent |
+| Maspeth Recycling | Maspeth | sent |
+| New Style Recycling | Maspeth | sent |
+| Empire State Cardboard Paper Recycling | Maspeth | sent |
+| Tully Environmental | Flushing | sent |
+| Westchester Recycling / Brookfield | Elmsford | sent |
+
+Bump these on 12-14, last note on 12-18.
+
 ## Queue (published email found, not yet sent)
 
-Empty as of 2026-12-07.
+Found 2026-12-10 from search snippets. Most are the contact the business filed
+in its NYS DEC annual report (public record), not its website.
+
+| Prospect | Town | Email | Confidence | Note |
+|---|---|---|---|---|
+| Cogent Recycling of NY | Maspeth | aziz@cogentwaste.com | medium | 58-35 47th St |
+| Crown Container Transfer Station | Flushing | Office@gogreentransferstation.com | medium | 126-46 34th Ave; Eliana Arcila |
+| Sims Metal, Queens plant | Long Island City | suat.cayli@simsmm.com | medium | 30-27 Greenpoint Ave |
+| EWG Glass Recovery | Jamaica | eddie@ewgglass.com | medium | 94-54 158th St |
+| Thomas Novelli Contracting | Jamaica | dnovelli@thomasnovelli.com | medium | 94-20 Merrick Blvd |
+| Firecom Inc. | Woodside | firecom-service@firecominc.com | medium | 39-27 59th St; service inbox |
+| Interstate Waste Services | Airmont | rrueger@interstatewaste.com | medium | 25 N. Airmont Rd; Ron Rueger |
+| Queen City Recycling | New Rochelle | qcrecycle@yahoo.com | medium | 19 Cliff St; Steven Sauro |
+| Teplitz Metal Processing | Nanuet | tteplitz@aol.com | medium | 108 West Nyack Rd; Tony Teplitz |
+| A&J Towing & Auto Body | Yonkers | WILLYAJ@AOL.COM | medium | 21 Saw Mill River Rd |
+| American Recycling Mgmt. | Jamaica | rbuffolino@yahoo.com | medium | 172-33 Douglas Ave; Robert Buffolino |
+
+Skipped: Royal Waste (acquired, 2021 contact), Jamaica Recycling (2019
+address), Al's Moving (pre-2019), Rockland Green (public authority), Edison
+Price (left LIC), Multimatic (wrong company's inbox).
 
 ## Needs a phone call first (no published email)
 
