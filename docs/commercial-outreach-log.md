@@ -45,14 +45,14 @@ No bounces from the 2026-11-30 batch as of this round.
 
 | Prospect | Town | Status |
 |---|---|---|
-| Becker Corp Builders | Suffern | sent; bumped 2026-12-07 |
-| Peter Brega Inc. | Valley Cottage | sent; bumped 2026-12-07 |
+| Becker Corp Builders | Suffern | sent; bumped 2026-12-07; last note 2026-12-10 - done |
+| Peter Brega Inc. | Valley Cottage | sent; bumped 2026-12-07; last note 2026-12-10 - done |
 | Royal Coach Lines | Yonkers | BOUNCED - do not contact |
-| All County Bus | Yonkers | sent; bumped 2026-12-07 |
-| Diamond Properties | Mount Kisco | sent; bumped 2026-12-07 |
+| All County Bus | Yonkers | sent; bumped 2026-12-07; last note 2026-12-10 - done |
+| Diamond Properties | Mount Kisco | sent; bumped 2026-12-07; last note 2026-12-10 - done |
 | The Baker Companies | White Plains | BOUNCED - do not contact |
 | Realtegrity Property Management | Sunnyside | replied "No thanks" 2026-12-03 - do not contact |
-| DELKAP Management | Queens | sent; bumped 2026-12-07 |
+| DELKAP Management | Queens | sent; bumped 2026-12-07; last note 2026-12-10 - done |
 
 ## Sent 2026-12-03
 
@@ -92,7 +92,7 @@ on 12-08.
 
 | Prospect | Town | Status |
 |---|---|---|
-| Tremont Electric Supply | Orangeburg | sent |
+| Tremont Electric Supply | Orangeburg | sent; bumped 2026-12-10 |
 
 One bounce (Monsey Lumber); no prospect replies since 12-04.
 
@@ -103,6 +103,10 @@ last notes to the 12-04 batch on 12-14.
 
 2026-12-09: Werwaiss replied (see above); no bounces. Last notes sent to the
 12-01 batch (finished).
+
+2026-12-10: no replies, no bounces. Last notes sent to the 12-02 batch
+(finished); Tremont bumped. Left: last notes to the 12-03 batch on 12-11, the
+12-04 batch on 12-14, Tremont on 12-15.
 
 ## Queue (published email found, not yet sent)
 
