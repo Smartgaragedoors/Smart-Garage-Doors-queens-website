@@ -48,7 +48,7 @@ No bounces from the 2026-11-30 batch as of this round.
 | Becker Corp Builders | Suffern | sent; bumped 2026-12-07; last note 2026-12-10 - done |
 | Peter Brega Inc. | Valley Cottage | sent; bumped 2026-12-07; last note 2026-12-10 - done |
 | Royal Coach Lines | Yonkers | BOUNCED - do not contact |
-| All County Bus | Yonkers | sent; bumped 2026-12-07; last note 2026-12-10 - done |
+| All County Bus | Yonkers | REPLIED 2026-12-10 - President Don Gregory: moved to a new facility, upgrading garage doors January 2027, asked to be contacted directly the second week of January. Owner to call. |
 | Diamond Properties | Mount Kisco | sent; bumped 2026-12-07; last note 2026-12-10 - done |
 | The Baker Companies | White Plains | BOUNCED - do not contact |
 | Realtegrity Property Management | Sunnyside | replied "No thanks" 2026-12-03 - do not contact |
@@ -58,14 +58,14 @@ No bounces from the 2026-11-30 batch as of this round.
 
 | Prospect | Town | Status |
 |---|---|---|
-| United Supply Co. | Elmsford | sent; bumped 2026-12-07 |
-| Safe Haven Self Storage | Elmsford | sent; bumped 2026-12-07 |
-| V. Santini Inc. | Mount Vernon | sent; bumped 2026-12-07 |
-| Piece of Cake Moving | Long Island City | sent; bumped 2026-12-07 |
-| Graphite Metallizing (Graphalloy) | Yonkers | sent; bumped 2026-12-07 |
-| Greyston Bakery | Yonkers | sent; bumped 2026-12-07 |
-| Brothers Supply Corp | Long Island City | sent; bumped 2026-12-07 |
-| Aluf Plastics | Orangeburg | sent; bumped 2026-12-07 |
+| United Supply Co. | Elmsford | sent; bumped 2026-12-07; last note 2026-12-11 - done |
+| Safe Haven Self Storage | Elmsford | sent; bumped 2026-12-07; last note 2026-12-11 - done |
+| V. Santini Inc. | Mount Vernon | sent; bumped 2026-12-07; last note 2026-12-11 - done |
+| Piece of Cake Moving | Long Island City | sent; bumped 2026-12-07; last note 2026-12-11 - done |
+| Graphite Metallizing (Graphalloy) | Yonkers | sent; bumped 2026-12-07; last note 2026-12-11 - done |
+| Greyston Bakery | Yonkers | sent; bumped 2026-12-07; last note 2026-12-11 - done |
+| Brothers Supply Corp | Long Island City | sent; bumped 2026-12-07; last note 2026-12-11 - done |
+| Aluf Plastics | Orangeburg | sent; bumped 2026-12-07; last note 2026-12-11 - done |
 
 Also on 2026-12-03: day-3 bump sent to every unanswered 2026-11-30 prospect.
 Next: bump the 2026-12-01 batch on 12-04, the 12-02 batch on 12-05; last notes
@@ -114,7 +114,7 @@ last notes to the 12-04 batch on 12-14.
 |---|---|---|
 | Kepco Inc. | Flushing | sent |
 | Marval Industries | Mamaroneck | sent |
-| Hausmann Industries | Northvale NJ | sent |
+| Hausmann Industries | Northvale NJ | BOUNCED (address rejected) - do not contact |
 | Maspeth Recycling | Maspeth | sent |
 | New Style Recycling | Maspeth | sent |
 | Empire State Cardboard Paper Recycling | Maspeth | sent |
@@ -123,28 +123,28 @@ last notes to the 12-04 batch on 12-14.
 
 Bump these on 12-14, last note on 12-18.
 
-## Queue (published email found, not yet sent)
+## Sent 2026-12-11
 
-Found 2026-12-10 from search snippets. Most are the contact the business filed
-in its NYS DEC annual report (public record), not its website.
+| Prospect | Town | Status |
+|---|---|---|
+| Cogent Recycling of NY | Maspeth | sent |
+| Crown Container Transfer Station | Flushing | sent |
+| Sims Metal, Queens plant | Long Island City | sent |
+| EWG Glass Recovery | Jamaica | sent |
+| Thomas Novelli Contracting | Jamaica | sent |
+| Interstate Waste Services | Airmont | sent |
+| Teplitz Metal Processing | Nanuet | sent |
+| Queen City Recycling | New Rochelle | sent |
+
+Bump these on 12-15, last note on 12-21.
+
+## Queue (published email found, not yet sent)
 
 | Prospect | Town | Email | Confidence | Note |
 |---|---|---|---|---|
-| Cogent Recycling of NY | Maspeth | aziz@cogentwaste.com | medium | 58-35 47th St |
-| Crown Container Transfer Station | Flushing | Office@gogreentransferstation.com | medium | 126-46 34th Ave; Eliana Arcila |
-| Sims Metal, Queens plant | Long Island City | suat.cayli@simsmm.com | medium | 30-27 Greenpoint Ave |
-| EWG Glass Recovery | Jamaica | eddie@ewgglass.com | medium | 94-54 158th St |
-| Thomas Novelli Contracting | Jamaica | dnovelli@thomasnovelli.com | medium | 94-20 Merrick Blvd |
 | Firecom Inc. | Woodside | firecom-service@firecominc.com | medium | 39-27 59th St; service inbox |
-| Interstate Waste Services | Airmont | rrueger@interstatewaste.com | medium | 25 N. Airmont Rd; Ron Rueger |
-| Queen City Recycling | New Rochelle | qcrecycle@yahoo.com | medium | 19 Cliff St; Steven Sauro |
-| Teplitz Metal Processing | Nanuet | tteplitz@aol.com | medium | 108 West Nyack Rd; Tony Teplitz |
 | A&J Towing & Auto Body | Yonkers | WILLYAJ@AOL.COM | medium | 21 Saw Mill River Rd |
 | American Recycling Mgmt. | Jamaica | rbuffolino@yahoo.com | medium | 172-33 Douglas Ave; Robert Buffolino |
-
-Skipped: Royal Waste (acquired, 2021 contact), Jamaica Recycling (2019
-address), Al's Moving (pre-2019), Rockland Green (public authority), Edison
-Price (left LIC), Multimatic (wrong company's inbox).
 
 ## Needs a phone call first (no published email)
 
