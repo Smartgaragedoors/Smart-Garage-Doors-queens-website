@@ -6,6 +6,44 @@ commit history so the log starts complete.)
 
 ---
 
+## 2026-12-13 — AI visibility: IndexNow and llms.txt refresh
+
+Owner asked to make sure the site shows up in every AI tool and appears more often.
+
+**Baseline (checked 2026-12-13):**
+- All 13 AI crawlers tested (GPTBot, OAI-SearchBot, ChatGPT-User, PerplexityBot,
+  ClaudeBot, Claude-SearchBot, Applebot, Bingbot, Googlebot, meta-externalagent,
+  Bytespider, DuckAssistBot, MistralAI-User) get HTTP 200 with full prerendered
+  HTML. robots.txt blocks none of them.
+- ChatGPT (temporary chat, web search) ranks SGD **#1 for Queens**, citing Angi,
+  BestInHood and ContractorsRanked, not the site. SGD is **absent** from its top 5
+  for Westchester, Bergen County, Stamford, Long Island and NYC commercial
+  warehouse doors. Its only non-Queens mention: ContractorsRanked #2 for Paramus.
+  Those answers are built from third-party "best of" lists and local review profiles.
+- GSC conversational queries, 180 days: 299 AI-shaped queries, 1,923 impressions,
+  0 clicks, mostly landing on the homepage via the GBP UTM URL (for example
+  "certified installer for LiftMaster smart openers" with 99 impressions).
+- ChatGPT now offers **"Claim your business"** (Businesses in ChatGPT). Owner action.
+- Bing Webmaster Tools is not set up in the owner's Chrome. Bing feeds ChatGPT
+  search and Copilot. Owner action: sign in and import from Search Console.
+
+**Shipped on `feat/ai-visibility-2026-12`:**
+- IndexNow: key file `public/99b61b76821cf3e503e8d2ad693885a8.txt` plus
+  `npm run indexnow [paths]` (`scripts/indexnow.mjs`). The script refuses to run until
+  the key file is live, then pings Bing, Yandex, Seznam and Naver. Run it **after**
+  a production deploy, never during the build. Do not change the key.
+- `public/llms.txt`: 500+ reviews (December 2026), street address, hours (owner
+  facts 2026-12-01), Spanish, the 2-year opener motor warranty (owner fact),
+  about 45 live pages it did not list, and Q&As for the AI queries in GSC. It does
+  not list the Valley Dock Doors PA page, which is a separate brand.
+
+**Not duplicated:** visible FAQ answers on location pages, `BUSINESS_INFO.hours` and
+spring "from $175" are already on the unmerged branches `feat/suffern-cro-audit-2026-12`
+and `feat/ai-readable-facts-2026-11`. The full off-site list (directory fixes,
+"best of" lists) is in `marketing/2026-11-google-ranking/ai-answers-research.md` §7.
+
+---
+
 ## 2026-11-24 — Search Console gap pages: panel replacement, door styles, Manhattan springs
 
 Owner asked for pages for queries the site ranks for with no content behind

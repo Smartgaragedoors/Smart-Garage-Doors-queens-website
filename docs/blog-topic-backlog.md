@@ -14,7 +14,8 @@ anywhere, reorder freely — the agent always takes the top unchecked one.
 - Titles ≤60 chars where possible, meta descriptions ≤160.
 - Full verification loop before push: `npx tsc --noEmit` → `npm run build` →
   `npm run prerender` (must end "N ok, 0 failed" — the gate enforces it).
-- After deploy: submit the new URL via the GSC Indexing API if available.
+- After deploy: submit the new URL via the GSC Indexing API if available, and
+  run `npm run indexnow -- /blog/<slug>/` (Bing, which feeds ChatGPT search and Copilot).
 - If nothing in this list fits or the list is empty: pull GSC quick-wins
   (positions 5–15) and add 3 new topics to this file INSTEAD of publishing.
 
