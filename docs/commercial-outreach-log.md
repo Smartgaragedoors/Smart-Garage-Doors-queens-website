@@ -75,14 +75,14 @@ to the 11-30 batch on 12-08.
 
 | Prospect | Town | Status |
 |---|---|---|
-| ADM Tronics | Northvale NJ | sent; bumped 2026-12-08 |
-| Magnetic Analysis Corp | Elmsford | sent; bumped 2026-12-08 |
-| S&L Aerospace Metals | Flushing | sent; bumped 2026-12-08 |
-| Rosco Inc | Jamaica | sent; bumped 2026-12-08 |
-| Liberty Brass Turning | Long Island City | sent; bumped 2026-12-08 |
+| ADM Tronics | Northvale NJ | sent; bumped 2026-12-08; last note 2026-12-14 - done |
+| Magnetic Analysis Corp | Elmsford | sent; bumped 2026-12-08; last note 2026-12-14 - done |
+| S&L Aerospace Metals | Flushing | sent; bumped 2026-12-08; last note 2026-12-14 - done |
+| Rosco Inc | Jamaica | sent; bumped 2026-12-08; last note 2026-12-14 - done |
+| Liberty Brass Turning | Long Island City | sent; bumped 2026-12-08; last note 2026-12-14 - done |
 | Monsey Lumber & Supply | Spring Valley | BOUNCED - do not contact |
-| Sussman-Automatic / Mr. Steam | Long Island City | sent; bumped 2026-12-08 |
-| East Side Movers (ESM) | Mount Vernon | sent; bumped 2026-12-08 |
+| Sussman-Automatic / Mr. Steam | Long Island City | sent; bumped 2026-12-08; last note 2026-12-14 - done |
+| East Side Movers (ESM) | Mount Vernon | sent; bumped 2026-12-08; last note 2026-12-14 - done |
 
 No new bounces or prospect replies as of this round. Next: bump the 12-02
 batch on 12-07 (Mon), the 12-03 batch on 12-07; last notes to the 11-30 batch
@@ -112,22 +112,22 @@ last notes to the 12-04 batch on 12-14.
 
 | Prospect | Town | Status |
 |---|---|---|
-| Kepco Inc. | Flushing | sent |
-| Marval Industries | Mamaroneck | sent |
+| Kepco Inc. | Flushing | sent; bumped 2026-12-14 |
+| Marval Industries | Mamaroneck | sent; bumped 2026-12-14 |
 | Hausmann Industries | Northvale NJ | BOUNCED (address rejected) - do not contact |
-| Maspeth Recycling | Maspeth | sent |
-| New Style Recycling | Maspeth | sent |
-| Empire State Cardboard Paper Recycling | Maspeth | sent |
-| Tully Environmental | Flushing | sent |
-| Westchester Recycling / Brookfield | Elmsford | sent |
+| Maspeth Recycling | Maspeth | sent; bumped 2026-12-14 |
+| New Style Recycling | Maspeth | sent; bumped 2026-12-14 |
+| Empire State Cardboard Paper Recycling | Maspeth | sent; bumped 2026-12-14 |
+| Tully Environmental | Flushing | sent; bumped 2026-12-14 |
+| Westchester Recycling / Brookfield | Elmsford | sent; bumped 2026-12-14 |
 
-Bump these on 12-14, last note on 12-18.
+Last note on 12-18.
 
 ## Sent 2026-12-11
 
 | Prospect | Town | Status |
 |---|---|---|
-| Cogent Recycling of NY | Maspeth | sent |
+| Cogent Recycling of NY | Maspeth | "No thanks" 2026-12-11 - do not contact |
 | Crown Container Transfer Station | Flushing | sent |
 | Sims Metal, Queens plant | Long Island City | sent |
 | EWG Glass Recovery | Jamaica | sent |
@@ -138,13 +138,19 @@ Bump these on 12-14, last note on 12-18.
 
 Bump these on 12-15, last note on 12-21.
 
-## Queue (published email found, not yet sent)
+## Sent 2026-12-14
 
-| Prospect | Town | Email | Confidence | Note |
-|---|---|---|---|---|
-| Firecom Inc. | Woodside | firecom-service@firecominc.com | medium | 39-27 59th St; service inbox |
-| A&J Towing & Auto Body | Yonkers | WILLYAJ@AOL.COM | medium | 21 Saw Mill River Rd |
-| American Recycling Mgmt. | Jamaica | rbuffolino@yahoo.com | medium | 172-33 Douglas Ave; Robert Buffolino |
+| Prospect | Town | Status |
+|---|---|---|
+| Firecom Inc. | Woodside | sent |
+| A&J Towing & Auto Body | Yonkers | sent |
+| American Recycling Mgmt. | Jamaica | sent |
+
+Bump these on 12-17, last note on 12-22.
+
+## Queue
+
+Empty as of 2026-12-14. Needs new research before more first emails can go out.
 
 ## Needs a phone call first (no published email)
 
