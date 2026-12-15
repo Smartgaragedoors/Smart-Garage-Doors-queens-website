@@ -92,7 +92,7 @@ on 12-08.
 
 | Prospect | Town | Status |
 |---|---|---|
-| Tremont Electric Supply | Orangeburg | sent; bumped 2026-12-10 |
+| Tremont Electric Supply | Orangeburg | sent; bumped 2026-12-10; last note 2026-12-15 - done |
 
 One bounce (Monsey Lumber); no prospect replies since 12-04.
 
@@ -128,15 +128,15 @@ Last note on 12-18.
 | Prospect | Town | Status |
 |---|---|---|
 | Cogent Recycling of NY | Maspeth | "No thanks" 2026-12-11 - do not contact |
-| Crown Container Transfer Station | Flushing | sent |
-| Sims Metal, Queens plant | Long Island City | sent |
-| EWG Glass Recovery | Jamaica | sent |
-| Thomas Novelli Contracting | Jamaica | sent |
-| Interstate Waste Services | Airmont | sent |
-| Teplitz Metal Processing | Nanuet | sent |
-| Queen City Recycling | New Rochelle | sent |
+| Crown Container Transfer Station | Flushing | sent; bumped 2026-12-15 |
+| Sims Metal, Queens plant | Long Island City | sent; bumped 2026-12-15 |
+| EWG Glass Recovery | Jamaica | sent; bumped 2026-12-15 |
+| Thomas Novelli Contracting | Jamaica | sent; bumped 2026-12-15 |
+| Interstate Waste Services | Airmont | sent; bumped 2026-12-15 |
+| Teplitz Metal Processing | Nanuet | sent; bumped 2026-12-15 |
+| Queen City Recycling | New Rochelle | sent; bumped 2026-12-15 |
 
-Bump these on 12-15, last note on 12-21.
+Last note on 12-21.
 
 ## Sent 2026-12-14
 
