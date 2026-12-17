@@ -142,11 +142,11 @@ Last note on 12-21.
 
 | Prospect | Town | Status |
 |---|---|---|
-| Firecom Inc. | Woodside | sent |
-| A&J Towing & Auto Body | Yonkers | sent |
-| American Recycling Mgmt. | Jamaica | sent |
+| Firecom Inc. | Woodside | sent; bumped 2026-12-17 |
+| A&J Towing & Auto Body | Yonkers | sent; bumped 2026-12-17 |
+| American Recycling Mgmt. | Jamaica | sent; bumped 2026-12-17 |
 
-Bump these on 12-17, last note on 12-22.
+Bumped 12-17. Last note on 12-22.
 
 ## Queue
 
