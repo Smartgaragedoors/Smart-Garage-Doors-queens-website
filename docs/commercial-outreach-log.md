@@ -112,14 +112,14 @@ last notes to the 12-04 batch on 12-14.
 
 | Prospect | Town | Status |
 |---|---|---|
-| Kepco Inc. | Flushing | sent; bumped 2026-12-14 |
-| Marval Industries | Mamaroneck | sent; bumped 2026-12-14 |
+| Kepco Inc. | Flushing | sent; bumped 2026-12-14; last note 2026-12-18 - done |
+| Marval Industries | Mamaroneck | sent; bumped 2026-12-14; last note 2026-12-18 - done |
 | Hausmann Industries | Northvale NJ | BOUNCED (address rejected) - do not contact |
-| Maspeth Recycling | Maspeth | sent; bumped 2026-12-14 |
-| New Style Recycling | Maspeth | sent; bumped 2026-12-14 |
-| Empire State Cardboard Paper Recycling | Maspeth | sent; bumped 2026-12-14 |
-| Tully Environmental | Flushing | sent; bumped 2026-12-14 |
-| Westchester Recycling / Brookfield | Elmsford | sent; bumped 2026-12-14 |
+| Maspeth Recycling | Maspeth | sent; bumped 2026-12-14; last note 2026-12-18 - done |
+| New Style Recycling | Maspeth | sent; bumped 2026-12-14; last note 2026-12-18 - done |
+| Empire State Cardboard Paper Recycling | Maspeth | sent; bumped 2026-12-14; last note 2026-12-18 - done |
+| Tully Environmental | Flushing | sent; bumped 2026-12-14; last note 2026-12-18 - done |
+| Westchester Recycling / Brookfield | Elmsford | sent; bumped 2026-12-14; last note 2026-12-18 - done |
 
 Last note on 12-18.
 
