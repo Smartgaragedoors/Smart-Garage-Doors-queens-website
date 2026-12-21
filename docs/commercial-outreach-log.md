@@ -116,7 +116,7 @@ last notes to the 12-04 batch on 12-14.
 | Marval Industries | Mamaroneck | sent; bumped 2026-12-14; last note 2026-12-18 - done |
 | Hausmann Industries | Northvale NJ | BOUNCED (address rejected) - do not contact |
 | Maspeth Recycling | Maspeth | sent; bumped 2026-12-14; last note 2026-12-18 - done |
-| New Style Recycling | Maspeth | sent; bumped 2026-12-14; last note 2026-12-18 - done |
+| New Style Recycling | Maspeth | REPLIED 2026-12-18 - reply came from a Boro-Wide address (Recruiting & Safety): "will keep you in mind", asked for website, left a voicemail. Owner answered 2026-12-19 with the link and offered a call back. Owner handling. |
 | Empire State Cardboard Paper Recycling | Maspeth | sent; bumped 2026-12-14; last note 2026-12-18 - done |
 | Tully Environmental | Flushing | sent; bumped 2026-12-14; last note 2026-12-18 - done |
 | Westchester Recycling / Brookfield | Elmsford | sent; bumped 2026-12-14; last note 2026-12-18 - done |
@@ -128,13 +128,13 @@ Last note on 12-18.
 | Prospect | Town | Status |
 |---|---|---|
 | Cogent Recycling of NY | Maspeth | "No thanks" 2026-12-11 - do not contact |
-| Crown Container Transfer Station | Flushing | sent; bumped 2026-12-15 |
-| Sims Metal, Queens plant | Long Island City | sent; bumped 2026-12-15 |
-| EWG Glass Recovery | Jamaica | sent; bumped 2026-12-15 |
-| Thomas Novelli Contracting | Jamaica | sent; bumped 2026-12-15 |
-| Interstate Waste Services | Airmont | sent; bumped 2026-12-15 |
-| Teplitz Metal Processing | Nanuet | sent; bumped 2026-12-15 |
-| Queen City Recycling | New Rochelle | sent; bumped 2026-12-15 |
+| Crown Container Transfer Station | Flushing | sent; bumped 2026-12-15; last note 2026-12-21 - done |
+| Sims Metal, Queens plant | Long Island City | sent; bumped 2026-12-15; last note 2026-12-21 - done |
+| EWG Glass Recovery | Jamaica | sent; bumped 2026-12-15; last note 2026-12-21 - done |
+| Thomas Novelli Contracting | Jamaica | sent; bumped 2026-12-15; last note 2026-12-21 - done |
+| Interstate Waste Services | Airmont | sent; bumped 2026-12-15; last note 2026-12-21 - done |
+| Teplitz Metal Processing | Nanuet | sent; bumped 2026-12-15; last note 2026-12-21 - done |
+| Queen City Recycling | New Rochelle | sent; bumped 2026-12-15; last note 2026-12-21 - done |
 
 Last note on 12-21.
 
